@@ -1,0 +1,39 @@
+host: "{{listen_address}}:{{listen_port}}"
+{{#contains "forwarded" tags}}
+# Keeps the Agent from adding the host.name of its own host to events that come from CUCM.
+publisher_pipeline.disable_host: true
+{{/contains}}
+framing: rfc6587
+# A line longer than this is dropped and the Agent closes the connection. A CUCM alarm has a few KB.
+max_message_size: 64KiB
+{{#if preserve_original_event}}
+tags:
+  - preserve_original_event
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{else}}
+{{#if tags}}
+tags:
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{/if}}
+{{/if}}
+{{#unless alerts_via_syslog}}
+# Alerts come through the API: RTMT alerts received by syslog are dropped, so no alert is stored twice.
+# Only the first % counts, so a line that quotes an RTMT line (for example from ServiceManager) is kept.
+processors:
+- drop_event:
+    when:
+      regexp:
+        message: '^[^%]*%UC_RTMT-[0-7]-RTMT_ALERT: '
+{{#if processors}}
+{{processors}}
+{{/if}}
+{{else}}
+{{#if processors}}
+processors:
+{{processors}}
+{{/if}}
+{{/unless}}

@@ -1,0 +1,744 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "hello world",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "hello world",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "garbage with type=X msg=audit(1.2:3): a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "garbage with type=X msg=audit(1.2:3): a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL msg=audit(17631144000.123:5): a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL msg=audit(17631144000.123:5): a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL msg=audit(1763114400.1234:5): a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL msg=audit(1763114400.1234:5): a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL msg=audit(1763114400:5): a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL msg=audit(1763114400:5): a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL msg=audit(.123:5): a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL msg=audit(.123:5): a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL msg=audit(1763114400.123:): a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL msg=audit(1763114400.123:): a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL msg=audit(1763114400.123:5) a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL msg=audit(1763114400.123:5) a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL msg=audit(1763114400.123:5):a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL msg=audit(1763114400.123:5):a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type= msg=audit(1763114400.123:5): a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type= msg=audit(1763114400.123:5): a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "TYPE=SYSCALL msg=audit(1763114400.123:5): a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "TYPE=SYSCALL msg=audit(1763114400.123:5): a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": " type=SYSCALL msg=audit(1763114400.123:5): a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": " type=SYSCALL msg=audit(1763114400.123:5): a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL  msg=audit(1763114400.123:5): a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL  msg=audit(1763114400.123:5): a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL msg=audit(1763114400.123:5",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL msg=audit(1763114400.123:5",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL msg=audit(1763114400.123:5x): a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL msg=audit(1763114400.123:5x): a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL msg=audit(17x.123:5): a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL msg=audit(17x.123:5): a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "node=cucm1 hello",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "node=cucm1 hello",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "node=cucm1 type=SYSCALL",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "node=cucm1 type=SYSCALL",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "pid=1 type=SYSCALL msg=audit(1763114400.123:5): a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "pid=1 type=SYSCALL msg=audit(1763114400.123:5): a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL msg=audit(١٢٣.123:5): a=b",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL msg=audit(١٢٣.123:5): a=b",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        }
+    ]
+}

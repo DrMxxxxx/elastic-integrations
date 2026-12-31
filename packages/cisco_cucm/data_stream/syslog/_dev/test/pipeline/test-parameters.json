@@ -1,0 +1,52 @@
+{
+    "events": [
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[Foo=bar][ Spaced Key =v  ][Num=1][Dotted.Key=x]: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[Foo=1][Foo=2][NodeID=a][NodeID=b]: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[Foo= x][Bar=y ]",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[Empty=][Foo=a]: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[a=b=c][d=e]: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[Url=http://x/y?a=b][z=1]: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[Foo=a]b][Bar=c]: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[UserID=admin][ClientAddress=192.0.2.1]: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        }
+    ]
+}

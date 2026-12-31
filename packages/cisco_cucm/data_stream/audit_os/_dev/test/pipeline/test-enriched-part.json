@@ -1,0 +1,59 @@
+{
+    "events": [
+        {
+            "message": "type=USER_LOGIN msg=audit(1763114400.123:130): pid=1 msg='op=login acct=\"admin\" addr=192.0.2.20 res=success'\u001dUID=\"root\" AUID=\"admin\"",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=SYSCALL msg=audit(1763114400.123:131): pid=1 uid=1\u001duid=2 UID=\"root\" success=no",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=SYSCALL msg=audit(1763114400.123:132): \u001dUID=\"root\"",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=SYSCALL msg=audit(1763114400.123:133): pid=1\u001d",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=SYSCALL msg=audit(1763114400.123:134): pid=1\u001dres=1 addr=198.51.100.9",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        }
+    ]
+}

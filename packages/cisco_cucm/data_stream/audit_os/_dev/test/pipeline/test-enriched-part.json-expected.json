@@ -1,0 +1,259 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2025-11-14T10:00:00.123Z",
+            "cisco_cucm": {
+                "audit_os": {
+                    "fields": {
+                        "AUID": "admin",
+                        "UID": "root",
+                        "msg": {
+                            "acct": "admin",
+                            "addr": "192.0.2.20",
+                            "op": "login",
+                            "res": "success"
+                        },
+                        "pid": "1"
+                    },
+                    "serial": 130
+                },
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "action": "USER_LOGIN",
+                "category": [
+                    "authentication"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=USER_LOGIN msg=audit(1763114400.123:130): pid=1 msg='op=login acct=\"admin\" addr=192.0.2.20 res=success'\u001dUID=\"root\" AUID=\"admin\"",
+                "outcome": "success",
+                "type": [
+                    "start"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=USER_LOGIN msg=audit(1763114400.123:130): pid=1 msg='op=login acct=\"admin\" addr=192.0.2.20 res=success'\u001dUID=\"root\" AUID=\"admin\"",
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20"
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2025-11-14T10:00:00.123Z",
+            "cisco_cucm": {
+                "audit_os": {
+                    "fields": {
+                        "UID": "root",
+                        "pid": "1",
+                        "success": "no",
+                        "uid": "1"
+                    },
+                    "serial": 131
+                },
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "action": "SYSCALL",
+                "category": [
+                    "process"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL msg=audit(1763114400.123:131): pid=1 uid=1\u001duid=2 UID=\"root\" success=no",
+                "outcome": "failure",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL msg=audit(1763114400.123:131): pid=1 uid=1\u001duid=2 UID=\"root\" success=no",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2025-11-14T10:00:00.123Z",
+            "cisco_cucm": {
+                "audit_os": {
+                    "fields": {
+                        "UID": "root"
+                    },
+                    "serial": 132
+                },
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "action": "SYSCALL",
+                "category": [
+                    "process"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL msg=audit(1763114400.123:132): \u001dUID=\"root\"",
+                "outcome": "unknown",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL msg=audit(1763114400.123:132): \u001dUID=\"root\"",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2025-11-14T10:00:00.123Z",
+            "cisco_cucm": {
+                "audit_os": {
+                    "fields": {
+                        "pid": "1"
+                    },
+                    "serial": 133
+                },
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "action": "SYSCALL",
+                "category": [
+                    "process"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL msg=audit(1763114400.123:133): pid=1\u001d",
+                "outcome": "unknown",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL msg=audit(1763114400.123:133): pid=1\u001d",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2025-11-14T10:00:00.123Z",
+            "cisco_cucm": {
+                "audit_os": {
+                    "fields": {
+                        "addr": "198.51.100.9",
+                        "pid": "1",
+                        "res": "1"
+                    },
+                    "serial": 134
+                },
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "action": "SYSCALL",
+                "category": [
+                    "process"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=SYSCALL msg=audit(1763114400.123:134): pid=1\u001dres=1 addr=198.51.100.9",
+                "outcome": "success",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=SYSCALL msg=audit(1763114400.123:134): pid=1\u001dres=1 addr=198.51.100.9",
+            "related": {
+                "ip": [
+                    "198.51.100.9"
+                ]
+            },
+            "source": {
+                "ip": "198.51.100.9"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

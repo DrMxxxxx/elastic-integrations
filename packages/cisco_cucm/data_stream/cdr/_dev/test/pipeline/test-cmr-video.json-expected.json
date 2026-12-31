@@ -1,0 +1,1543 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration": 220,
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,v21,220,230,240,250,260,270,280,290,300,v31,v32,v33,340,350,360,370,380,390,400,410,420,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration": 220,
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,v21,220,230,240,250,260,270,280,290,300,v31,v32,v33,340,350,360,370,380,390,400,410,420,v43,v44",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration": 220,
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cmr.numberVideoOctetsSent"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,v21,220,230,abc,250,260,270,280,290,300,v31,v32,v33,340,350,360,370,380,390,400,410,420,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cmr.videoDuration",
+                    "cisco_cucm.cmr.videoRoundTripTime_channel2"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,v21,n/a,230,240,250,260,270,280,290,300,v31,v32,v33,340,350,360,370,380,390,400,x,420,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration": 220,
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cmr.videoOneWayDelay"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,v21,220,230,240,250,260,270,280,290,1.5,v31,v32,v33,340,350,360,370,380,390,400,410,420,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 9223372036854775807,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration": 220,
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cmr.numberVideoPacketsLost"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,v21,220,230,240,250,9223372036854775807,9223372036854775808,280,290,300,v31,v32,v33,340,350,360,370,380,390,400,410,420,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cmr.videoDuration",
+                    "cisco_cucm.cmr.numberVideoPacketsSent",
+                    "cisco_cucm.cmr.numberVideoOctetsSent",
+                    "cisco_cucm.cmr.numberVideoPacketsReceived",
+                    "cisco_cucm.cmr.numberVideoOctetsReceived",
+                    "cisco_cucm.cmr.numberVideoPacketsLost",
+                    "cisco_cucm.cmr.videoAverageJitter",
+                    "cisco_cucm.cmr.videoRoundTripTime",
+                    "cisco_cucm.cmr.videoOneWayDelay",
+                    "cisco_cucm.cmr.videoDuration_channel2",
+                    "cisco_cucm.cmr.numberVideoPacketsSent_channel2",
+                    "cisco_cucm.cmr.numberVideoOctetsSent_channel2",
+                    "cisco_cucm.cmr.numberVideoPacketsReceived_channel2",
+                    "cisco_cucm.cmr.numberVideoOctetsReceived_channel2",
+                    "cisco_cucm.cmr.numberVideoPacketsLost_channel2",
+                    "cisco_cucm.cmr.videoAverageJitter_channel2",
+                    "cisco_cucm.cmr.videoRoundTripTime_channel2",
+                    "cisco_cucm.cmr.videoOneWayDelay_channel2"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,v21,bad,bad,bad,bad,bad,bad,bad,bad,bad,v31,v32,v33,bad,bad,bad,bad,bad,bad,bad,bad,bad,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": -5,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration": 220,
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,v21,220,-5,240,250,260,270,280,290,300,v31,v32,v33,340,350,360,370,380,390,400,410,420,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration": 220,
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cmr.videoAverageJitter"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,v21,220,230,240,250,260,270,1e3,290,300,v31,v32,v33,340,350,360,370,380,390,400,410,420,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "7",
+                    "videoContentType_channel2": "7",
+                    "videoDuration": 220,
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "7",
+                    "videoReceptionMetrics_channel2": "7",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "7",
+                    "videoTransmissionMetrics_channel2": "7"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,7,220,230,240,250,260,270,280,290,300,7,7,7,340,350,360,370,380,390,400,410,420,7,7,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration": 220,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cmr.videoDuration_channel2",
+                    "cisco_cucm.cmr.numberVideoPacketsSent_channel2"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,v21,220,230,240,250,260,270,280,290,300,v31,v32,v33,0x10,1e3,360,370,380,390,400,410,420,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration": 220,
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cmr.numberVideoPacketsLost_channel2"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,v21,220,230,240,250,260,270,280,290,300,v31,v32,v33,340,350,360,370,380,-,400,410,420,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration": 220,
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,0,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,v21,220,230,240,250,260,270,280,290,300,v31,v32,v33,340,350,360,370,380,390,400,410,420,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,\"\",8,9,10,11,12,\"\",14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,v21,\" \",230,240,250,260,270,280,290,300,v31,v32,v33,340,350,360,370,380,390,400,410,420,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration": 220,
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cmr.nodeId",
+                    "cisco_cucm.cmr.dateTimeStamp"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,x,v05,6,soon,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,v21,220,230,240,250,260,270,280,290,300,v31,v32,v33,340,350,360,370,380,390,400,410,420,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration": 220,
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record (cmr)2,2,3,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90,20,v21,220,230,240,250,260,270,280,290,300,v31,v32,v33,340,350,360,370,380,390,400,410,420,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=abc;MLQKav=4.4;ICR=NaN;CS=Infinity;CCR=-Infinity;ICRmx=0.5;Ver=0.90",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration": 220,
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {
+                    "icrmx": 0.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cmr_vq.mlqk",
+                    "cisco_cucm.cmr_vq.icr",
+                    "cisco_cucm.cmr_vq.cs",
+                    "cisco_cucm.cmr_vq.ccr"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,MLQK=abc;MLQKav=4.4;ICR=NaN;CS=Infinity;CCR=-Infinity;ICRmx=0.5;Ver=0.90,20,v21,220,230,240,250,260,270,280,290,300,v31,v32,v33,340,350,360,370,380,390,400,410,420,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 3,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 20,
+                    "globalCallID_callId": 3,
+                    "globalCallID_callManagerId": 2,
+                    "globalCallId_ClusterID": "v17",
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "numberVideoOctetsReceived": 260,
+                    "numberVideoOctetsReceived_channel2": 380,
+                    "numberVideoOctetsSent": 240,
+                    "numberVideoOctetsSent_channel2": 360,
+                    "numberVideoPacketsLost": 270,
+                    "numberVideoPacketsLost_channel2": 390,
+                    "numberVideoPacketsReceived": 250,
+                    "numberVideoPacketsReceived_channel2": 370,
+                    "numberVideoPacketsSent": 230,
+                    "numberVideoPacketsSent_channel2": 350,
+                    "pkid": "v15",
+                    "varVQMetrics": "MLQK=x",
+                    "videoAverageJitter": 280,
+                    "videoAverageJitter_channel2": 400,
+                    "videoContentType": "v21",
+                    "videoContentType_channel2": "v33",
+                    "videoDuration": 220,
+                    "videoDuration_channel2": 340,
+                    "videoOneWayDelay": 300,
+                    "videoOneWayDelay_channel2": 420,
+                    "videoReceptionMetrics": "v31",
+                    "videoReceptionMetrics_channel2": "v43",
+                    "videoRoundTripTime": 290,
+                    "videoRoundTripTime_channel2": 410,
+                    "videoTransmissionMetrics": "v32",
+                    "videoTransmissionMetrics_channel2": "v44"
+                },
+                "cmr_vq": {},
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cmr.jitter",
+                    "cisco_cucm.cmr_vq.mlqk"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,3,4,v05,6,1793966460,8,9,10,11,12,j,14,v15,v16,v17,v18,MLQK=x,20,v21,220,230,240,250,260,270,280,290,300,v31,v32,v33,340,350,360,370,380,390,400,410,420,v43,v44,v45,v46,v47,v48",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        }
+    ]
+}

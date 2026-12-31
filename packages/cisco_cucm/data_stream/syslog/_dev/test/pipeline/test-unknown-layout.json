@@ -1,0 +1,190 @@
+{
+    "events": [
+        {
+            "message": "Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-X: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<192>Nov 18 2026 10:15:30 UTC :  %UC_CALLMANAGER-3-X: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<abc>Nov 18 2026 10:15:30 UTC :  %UC_CALLMANAGER-3-X: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<>Nov 18 2026 10:15:30 UTC :  %UC_CALLMANAGER-3-X: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<1234>Nov 18 2026 10:15:30 UTC :  %UC_CALLMANAGER-3-X: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<-1>Nov 18 2026 10:15:30 UTC :  %UC_CALLMANAGER-3-X: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187 Nov 18 2026 10:15:30 UTC :  %UC_CALLMANAGER-3-X: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": " <187>Nov 18 2026 10:15:30 UTC :  %UC_CALLMANAGER-3-X: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<١٢>Nov 18 2026 10:15:30 UTC :  %UC_CALLMANAGER-3-X: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<13>just some text",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<13>25: just some text",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<13>cucm1: just some text",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<13>99999999999999999999: garbage",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<13>cucm1.example.com: Nov 18 garbage",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[UserID=a][Severity=6",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[a=b: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[=a]: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[a[b=c]: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[UserID][Severity=6]: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-8-X: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-6: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %A-3-Mn-x: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-6-: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 10:00 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 202 10:00:00 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 10:00:00.12 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>99999999999999999999: nov 18 2026 10:15:30 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>25: cucm1: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[UserID=a][Severity=6",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>:",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        }
+    ]
+}

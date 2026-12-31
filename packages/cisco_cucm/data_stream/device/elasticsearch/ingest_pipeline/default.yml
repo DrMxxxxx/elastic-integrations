@@ -1,0 +1,237 @@
+---
+description: Converts one CUCM device from the device inventory.
+processors:
+  - set:
+      tag: set_ecs_version
+      field: ecs.version
+      value: "9.3.0"
+  - date:
+      tag: poll_time_to_timestamp
+      description: >-
+        One time for all documents of a poll. The program sends it in event.created, because
+        the Agent publishes its own timestamp, which differs a little per event. A missing or
+        malformed value keeps the Agent time, adds the tag cucm_value_not_converted and the field
+        name to cisco_cucm.unconverted_fields.
+      field: event.created
+      formats:
+        - ISO8601
+      target_field: '@timestamp'
+      on_failure:
+        - append:
+            tag: poll_time_to_timestamp_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: poll_time_to_timestamp_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: event.created
+            allow_duplicates: false
+  - set:
+      tag: set_event_module
+      field: event.module
+      value: cisco_cucm
+  - set:
+      tag: set_event_kind
+      field: event.kind
+      value: metric
+  - rename:
+      tag: rename_device_name
+      description: The name is the dimension of the time series.
+      field: cisco_cucm.raw.device.name
+      target_field: cisco_cucm.device.name
+      if: ctx.cisco_cucm?.raw?.device != null && ctx.cisco_cucm.raw.device.name != null && ctx.cisco_cucm.raw.device.name != ''
+  - set:
+      tag: record_without_device_name
+      description: >-
+        A document without its dimension is rejected by the time series index. A record without a
+        name is shown as an error event and its other values are not kept.
+      field: cisco_cucm.device.name
+      value: _error
+      if: ctx.error?.code == null && ctx.cisco_cucm?.device?.name == null
+  - set:
+      tag: record_without_device_name_code
+      field: error.code
+      value: ast_error
+      if: ctx.cisco_cucm?.device?.name == '_error' && ctx.error?.code == null
+  - set:
+      tag: record_without_device_name_message
+      field: error.message
+      value: 'QueryDevicePort: record without Name'
+      if: ctx.cisco_cucm?.device?.name == '_error' && ctx.error?.message == null
+  - set:
+      tag: set_device_key
+      description: The key joins cluster and name. The transform and the lookup of the dashboards use it.
+      field: cisco_cucm.device.key
+      value: '{{{cisco_cucm.cluster}}}|{{{cisco_cucm.device.name}}}'
+      if: ctx.error?.code == null && ctx.cisco_cucm?.cluster != null && ctx.cisco_cucm?.device?.name != null
+  - rename:
+      tag: rename_device_node
+      field: cisco_cucm.raw.device.node
+      target_field: cisco_cucm.node
+      if: ctx.error?.code == null && ctx.cisco_cucm?.raw?.device != null && ctx.cisco_cucm.raw.device.node != null && ctx.cisco_cucm.raw.device.node != ''
+  - rename:
+      tag: rename_device_firmware
+      field: cisco_cucm.raw.device.firmware
+      target_field: cisco_cucm.device.firmware
+      if: ctx.error?.code == null && ctx.cisco_cucm?.raw?.device != null && ctx.cisco_cucm.raw.device.firmware != null && ctx.cisco_cucm.raw.device.firmware != ''
+  - rename:
+      tag: rename_device_user
+      field: cisco_cucm.raw.device.user
+      target_field: cisco_cucm.device.user
+      if: ctx.error?.code == null && ctx.cisco_cucm?.raw?.device != null && ctx.cisco_cucm.raw.device.user != null && ctx.cisco_cucm.raw.device.user != ''
+  - convert:
+      tag: convert_device_ip
+      description: >-
+        An empty address is not stored. An address that does not convert is not stored, the record
+        gets the tag cucm_value_not_converted, and the field name is added to cisco_cucm.unconverted_fields.
+      field: cisco_cucm.raw.device.ip
+      target_field: cisco_cucm.device.ip
+      type: ip
+      if: ctx.error?.code == null && ctx.cisco_cucm?.raw?.device?.ip != null && ctx.cisco_cucm.raw.device.ip != ''
+      on_failure:
+        - append:
+            tag: convert_device_ip_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: convert_device_ip_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: cisco_cucm.device.ip
+            allow_duplicates: false
+  - append:
+      tag: append_related_ip
+      field: related.ip
+      value: '{{{cisco_cucm.device.ip}}}'
+      allow_duplicates: false
+      if: ctx.cisco_cucm?.device?.ip != null
+  - script:
+      tag: convert_device_values
+      description: >-
+        The class, the status, the reason and the status time. The class code and the status
+        code of CUCM are mapped to their text, any other integer code to code_<n>. The model is the
+        name from ListDeviceInfo, else code_<id>. The status time is epoch seconds; 0 leaves it unset without a tag, and a value after the year 9999 is not a date that the index accepts. A value that does
+        not convert is not stored, the record gets the tag cucm_value_not_converted, and the field
+        name is added to cisco_cucm.unconverted_fields, because Elasticsearch would reject the whole
+        document for a wrong type. A missing or empty attribute leaves the field unset without a tag.
+      lang: painless
+      if: ctx.error?.code == null && ctx.cisco_cucm?.raw?.device != null
+      params:
+        classes:
+          '0': n/a
+          '1': Phone
+          '2': Gateway
+          '3': H.323
+          '4': CTI
+          '5': Voice Mail
+          '6': Media Resources
+          '7': Hunt List
+          '8': SIP
+        statuses:
+          '1': Registered
+          '2': Unregistered
+        other_prefix: code_
+        max_digits_code: 9
+        max_digits_epoch: 12
+        max_epoch: 253402300799
+      source: |
+        void unconverted(Map ctx, String field) {
+          if (ctx.tags == null) {
+            ctx.tags = new ArrayList();
+          }
+          if (!ctx.tags.contains('cucm_value_not_converted')) {
+            ctx.tags.add('cucm_value_not_converted');
+          }
+          if (ctx.cisco_cucm.unconverted_fields == null) {
+            ctx.cisco_cucm.unconverted_fields = new ArrayList();
+          }
+          if (!ctx.cisco_cucm.unconverted_fields.contains(field)) {
+            ctx.cisco_cucm.unconverted_fields.add(field);
+          }
+        }
+
+        boolean isInteger(def value, int maxDigits) {
+          if (!(value instanceof String) || value.length() == 0 || value.length() > maxDigits) {
+            return false;
+          }
+          for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (c < (char) '0' || c > (char) '9') {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        String labelOf(Map labels, long code, String prefix) {
+          String key = String.valueOf(code);
+          return labels.containsKey(key) ? labels.get(key) : prefix + key;
+        }
+
+        Map raw = ctx.cisco_cucm.raw.device;
+        if (ctx.cisco_cucm.device == null) {
+          ctx.cisco_cucm.device = new HashMap();
+        }
+        def deviceClass = raw.get('class');
+        if (deviceClass != null && deviceClass != '') {
+          if (isInteger(deviceClass, params.max_digits_code)) {
+            ctx.cisco_cucm.device['class'] = labelOf(params.classes, Long.parseLong(deviceClass), params.other_prefix);
+          } else {
+            unconverted(ctx, 'cisco_cucm.device.class');
+          }
+        }
+        def status = raw.get('status');
+        if (status != null && status != '') {
+          if (isInteger(status, params.max_digits_code)) {
+            ctx.cisco_cucm.device.status = labelOf(params.statuses, Long.parseLong(status), params.other_prefix);
+          } else {
+            unconverted(ctx, 'cisco_cucm.device.status');
+          }
+        }
+        def reason = raw.get('status_reason');
+        if (reason != null && reason != '') {
+          if (isInteger(reason, params.max_digits_code)) {
+            ctx.cisco_cucm.device.status_reason = Long.parseLong(reason);
+          } else {
+            unconverted(ctx, 'cisco_cucm.device.status_reason');
+          }
+        }
+        def stamp = raw.get('status_time');
+        if (stamp != null && stamp != '') {
+          long epoch = isInteger(stamp, params.max_digits_epoch) ? Long.parseLong(stamp) : -1L;
+          if (epoch < 0 || epoch > params.max_epoch) {
+            unconverted(ctx, 'cisco_cucm.device.status_time');
+          } else if (epoch > 0) {
+            ctx.cisco_cucm.device.status_time = Instant.ofEpochSecond(epoch).toString();
+          }
+        }
+        def modelName = raw.get('model');
+        def modelId = raw.get('model_id');
+        if (modelName != null && modelName != '') {
+          ctx.cisco_cucm.device.model = modelName;
+        } else if (modelId != null && modelId != '') {
+          ctx.cisco_cucm.device.model = params.other_prefix + modelId;
+        }
+  - remove:
+      tag: remove_raw
+      field: cisco_cucm.raw
+      ignore_missing: true
+on_failure:
+  - append:
+      tag: append_pipeline_error_message
+      field: error.message
+      value: >-
+        Processor '{{{ _ingest.on_failure_processor_type }}}'
+        {{{#_ingest.on_failure_processor_tag}}}with tag '{{{ _ingest.on_failure_processor_tag }}}'
+        {{{/_ingest.on_failure_processor_tag}}}in pipeline '{{{ _ingest.pipeline }}}'
+        failed with message '{{{ _ingest.on_failure_message }}}'
+  - set:
+      tag: set_pipeline_error_to_event_kind
+      field: event.kind
+      value: pipeline_error
+  - append:
+      tag: append_preserve_original_event_on_failure
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false

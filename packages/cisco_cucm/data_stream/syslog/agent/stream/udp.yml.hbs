@@ -1,0 +1,38 @@
+host: "{{listen_address}}:{{listen_port}}"
+{{#contains "forwarded" tags}}
+# Keeps the Agent from adding the host.name of its own host to events that come from CUCM.
+publisher_pipeline.disable_host: true
+{{/contains}}
+# The default (10 KiB) cuts a longer datagram without a sign. 64 KiB is the largest UDP datagram (65507 bytes).
+max_message_size: 64KiB
+{{#if preserve_original_event}}
+tags:
+  - preserve_original_event
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{else}}
+{{#if tags}}
+tags:
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{/if}}
+{{/if}}
+{{#unless alerts_via_syslog}}
+# Alerts come through the API: RTMT alerts received by syslog are dropped, so no alert is stored twice.
+# Only the first % counts, so a line that quotes an RTMT line (for example from ServiceManager) is kept.
+processors:
+- drop_event:
+    when:
+      regexp:
+        message: '^[^%]*%UC_RTMT-[0-7]-RTMT_ALERT: '
+{{#if processors}}
+{{processors}}
+{{/if}}
+{{else}}
+{{#if processors}}
+processors:
+{{processors}}
+{{/if}}
+{{/unless}}

@@ -1,0 +1,70 @@
+{
+    "@timestamp": "2026-12-23T10:29:55.680Z",
+    "agent": {
+        "ephemeral_id": "f76c03f3-8240-479b-97c2-547637c3aae1",
+        "id": "9fcf8be9-62a3-4f50-830e-5c3fde56d3ac",
+        "name": "elastic-agent-81276",
+        "type": "filebeat",
+        "version": "9.6.0"
+    },
+    "cisco_cucm": {
+        "ast": {
+            "server": "publisher"
+        },
+        "cluster": "example-cluster",
+        "node": "cucm-ast-mock",
+        "service": {
+            "collected_at": "2023-11-14T22:13:20.000Z",
+            "name": "Example Service B",
+            "running": 1,
+            "status": "Started",
+            "uptime": 3600
+        }
+    },
+    "data_stream": {
+        "dataset": "cisco_cucm.service",
+        "namespace": "70990",
+        "type": "metrics"
+    },
+    "ecs": {
+        "version": "9.3.0"
+    },
+    "elastic_agent": {
+        "id": "9fcf8be9-62a3-4f50-830e-5c3fde56d3ac",
+        "snapshot": false,
+        "version": "9.6.0"
+    },
+    "event": {
+        "agent_id_status": "verified",
+        "created": "2026-12-23T10:29:55.680Z",
+        "dataset": "cisco_cucm.service",
+        "ingested": "2026-12-23T10:29:59Z",
+        "kind": "metric",
+        "module": "cisco_cucm"
+    },
+    "host": {
+        "architecture": "x86_64",
+        "containerized": false,
+        "hostname": "elastic-agent-81276",
+        "ip": [
+            "192.0.2.101",
+            "192.0.2.102"
+        ],
+        "mac": [
+            "00-00-5E-00-53-01",
+            "00-00-5E-00-53-02"
+        ],
+        "name": "elastic-agent-81276",
+        "os": {
+            "family": "",
+            "kernel": "6.18.58.1-microsoft-standard-WSL2",
+            "name": "Wolfi",
+            "platform": "wolfi",
+            "type": "linux",
+            "version": "20230201"
+        }
+    },
+    "input": {
+        "type": "cel"
+    }
+}

@@ -1,0 +1,60 @@
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: cluster
+      type: keyword
+      description: Cluster name, taken from the file path.
+    - name: node
+      type: keyword
+      description: Node name, taken from the file path.
+    - name: service
+      type: keyword
+      description: CUCM service, taken from the file path.
+    - name: log_dir
+      type: keyword
+      description: Folder of the file on the node below the log root of its service, taken from the part of the file path between the day folder and the file name. Missing when the file lies directly in the day folder.
+    - name: file_header
+      type: group
+      fields:
+        - name: kind
+          type: keyword
+          description: Mark that the source pipeline sets on an AuditApp HDR line so that the routing rule moves it to logs-cisco_cucm.file_header. A record that stays in this stream never has it.
+    - name: unconverted_fields
+      type: keyword
+      description: Fields whose value could not be converted to the mapped type. The value was removed, and the record has the tag cucm_value_not_converted.
+    - name: audit_app
+      type: group
+      fields:
+        - name: severity
+          type: long
+          description: Value of Severity in a record. Not set if the value is empty or is not a number that fits a long.
+        - name: resource_accessed
+          type: keyword
+          description: Value of ResourceAccessed in a record, the resource that the audit event refers to. Not set if the value is empty.
+        - name: event_status
+          type: keyword
+          description: Value of EventStatus in a record as written, for example Success or Failure. Not set if the value is empty, which is usual. event.outcome is success for Success, failure for Failure or Failed (any case), and unknown otherwise.
+        - name: compulsory_event
+          type: keyword
+          description: Value of CompulsoryEvent in a record as written. Not set if the value is empty.
+        - name: audit_category
+          type: keyword
+          description: Value of AuditCategory in a record as written. Not set if the value is empty.
+        - name: component_id
+          type: keyword
+          description: Value of ComponentID in a record, the CUCM component that wrote the event. Not set if the value is empty.
+        - name: correlation_id
+          type: keyword
+          description: Value of CorrelationID in a record. Not set if the value is empty, which is usual.
+        - name: audit_details
+          type: match_only_text
+          description: Value of AuditDetails in a record, the free text that describes the event. Not set if the value is empty.
+        - name: app_id
+          type: keyword
+          description: Value of App ID in a record, the application that wrote the event. Not set if the value is empty.
+        - name: cluster_id
+          type: keyword
+          description: Cluster ID of a record. Not set if the value is empty.
+        - name: node_id
+          type: keyword
+          description: Node ID of a record. Not set if the value is empty.

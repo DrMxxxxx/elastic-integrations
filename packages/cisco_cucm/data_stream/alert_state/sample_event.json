@@ -1,0 +1,74 @@
+{
+    "@timestamp": "2026-12-23T10:25:46.537Z",
+    "agent": {
+        "ephemeral_id": "7875fb59-edff-4a0d-9cd0-161c95c578ac",
+        "id": "ea1af2d3-02d0-4f1f-a691-3c330a6c0657",
+        "name": "elastic-agent-50288",
+        "type": "filebeat",
+        "version": "9.6.0"
+    },
+    "cisco_cucm": {
+        "alert": {
+            "description": "At Thu Dec 03 08:03:52 CET 2026 on node , the following ExampleAlarm events generated: \nAppID : Example Tool\nClusterID : \nNodeID : cucm-sub1.example.com\n TimeStamp : Thu Dec 03 08:02:59 CET 2026",
+            "display_name": "Example Alarm",
+            "enabled": 1,
+            "group": "CallManager",
+            "last_triggered": "2023-11-14T22:16:40.000Z",
+            "name": "Example Service:EXAMPLECATALOG:ExampleAlarm",
+            "node": "cucm-sub1.example.com",
+            "triggered": 1,
+            "within_safe_range": 0
+        },
+        "ast": {
+            "server": "publisher"
+        },
+        "cluster": "example-cluster",
+        "node": "cucm-sub1.example.com"
+    },
+    "data_stream": {
+        "dataset": "cisco_cucm.alert_state",
+        "namespace": "52018",
+        "type": "metrics"
+    },
+    "ecs": {
+        "version": "9.3.0"
+    },
+    "elastic_agent": {
+        "id": "ea1af2d3-02d0-4f1f-a691-3c330a6c0657",
+        "snapshot": false,
+        "version": "9.6.0"
+    },
+    "event": {
+        "agent_id_status": "verified",
+        "created": "2026-12-23T10:25:46.537Z",
+        "dataset": "cisco_cucm.alert_state",
+        "ingested": "2026-12-23T10:25:50Z",
+        "kind": "metric",
+        "module": "cisco_cucm"
+    },
+    "host": {
+        "architecture": "x86_64",
+        "containerized": false,
+        "hostname": "elastic-agent-50288",
+        "ip": [
+            "192.0.2.101",
+            "192.0.2.102"
+        ],
+        "mac": [
+            "00-00-5E-00-53-01",
+            "00-00-5E-00-53-02"
+        ],
+        "name": "elastic-agent-50288",
+        "os": {
+            "family": "",
+            "kernel": "6.18.58.1-microsoft-standard-WSL2",
+            "name": "Wolfi",
+            "platform": "wolfi",
+            "type": "linux",
+            "version": "20230201"
+        }
+    },
+    "input": {
+        "type": "cel"
+    }
+}

@@ -1,0 +1,70 @@
+{
+    "events": [
+        {
+            "message": "<187>Dec 31 23:59:59 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: y",
+            "event": {
+                "created": "2026-01-02T10:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Jan 1 00:00:05 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: y",
+            "event": {
+                "created": "2025-12-31T23:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Jan 1 00:00:05 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: y",
+            "event": {
+                "created": "2026-01-01T00:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Dec 31 12:00:00 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: y",
+            "event": {
+                "created": "2026-12-31T00:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Jun 15 12:00:00 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: y",
+            "event": {
+                "created": "2026-06-15T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Mar 1 00:00:00 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: y",
+            "event": {
+                "created": "2027-08-31T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Mar 1 00:00:00 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: y",
+            "event": {
+                "created": "2027-09-01T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Mar 1 00:00:00 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: y",
+            "event": {
+                "created": "2027-08-30T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Mar 1 00:00:00 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: y",
+            "event": {
+                "created": "2027-09-01T00:30:00.000+02:00"
+            }
+        },
+        {
+            "message": "<187>Mar 1 00:00:00 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: y",
+            "event": {
+                "created": "2027-08-31T23:30:00.000-02:00"
+            }
+        },
+        {
+            "message": "<187>Jan 1 00:00:00 +0100 :  %UC_CALLMANAGER-3-DeviceUnregistered: y",
+            "event": {
+                "created": "2025-12-31T23:30:00.000Z"
+            }
+        }
+    ]
+}

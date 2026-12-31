@@ -1,0 +1,386 @@
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: cluster
+      type: keyword
+      description: Cluster name, taken from the file path.
+    - name: node
+      type: keyword
+      description: Node name, taken from the file path.
+    - name: service
+      type: keyword
+      description: CUCM service, taken from the file path.
+    - name: log_dir
+      type: keyword
+      description: Folder of the file on the node below the log root of its service, taken from the part of the file path between the day folder and the file name. Missing when the file lies directly in the day folder.
+    - name: unconverted_fields
+      type: keyword
+      description: Fields whose value could not be converted to the mapped type. The value was removed, and the record has the tag cucm_value_not_converted.
+    - name: call_identifier
+      type: long
+      description: Call Identifier (CI) of the digit analysis request. The same name and type as in the streams sip and cdr, so one term finds the digit analysis of a call. Set on request records only; not set if the CI is 0 or not digits.
+    - name: sdl
+      type: group
+      fields:
+        - name: sequence
+          type: keyword
+          description: Sequence field at the start of the record. Orders records within one millisecond. Keyword, because of leading zeros.
+        - name: signal_number
+          type: long
+          description: Integer part of sequence, the SDL signal number. All records of one signal and its digit analysis share it, while the part after the dot differs. Not set if the integer part is not digits or does not fit a long.
+        - name: type
+          type: keyword
+          description: Record type, such as AppInfo or SdlSig.
+        - name: node_id
+          type: long
+          description: Node ID from the file name, the first number of SDL<node>_<process>_<file>. Process references such as (10,100,167,52412) start with it. Not set if the file name does not have this form.
+        - name: process_id
+          type: long
+          description: Process ID from the file name, the second number of SDL<node>_<process>_<file>. Not set if the file name does not have this form.
+        - name: file_number
+          type: long
+          description: File number from the file name, the third number of SDL<node>_<process>_<file>. Not set if the file name does not have this form.
+    - name: dna
+      type: group
+      fields:
+        - name: record
+          type: keyword
+          description: "Kind of record: request (the DaReq signal of a digit analysis), match (the Digit analysis: match line), mode (the star_DaReq line Matching ...) or result (the analysis results block). The records of one digit analysis share cisco_cucm.sdl.signal_number."
+        - name: match_mode
+          type: keyword
+          description: "How CUCM matched the number, from the star_DaReq line: numeric (Matching Legacy Numeric, as a number) or sip_url (Matching SIP URL, Numeric User, as a SIP URI). Any other wording is other; no text of the line is stored. Set on records of kind mode only."
+        - name: request
+          type: group
+          fields:
+            - name: calling
+              type: keyword
+              description: Calling number of the request (nd of Cgpn). Keyword, because digits can start with 0 or +.
+            - name: dialed
+              type: keyword
+              description: Dialed number of the request (nd of DialedNum). Keyword, because digits can start with 0 or +.
+        - name: partition_search_space
+          type: keyword
+          description: Partitions of the calling search space of the match line (pss), one value per name. Use it to filter. A query returns a keyword array sorted and without duplicates, so it does not carry the search order; see partition_search_space_ordered.
+        - name: partition_search_space_ordered
+          type: keyword
+          ignore_above: 8191
+          description: The pss string of the match line as it is, with the ":" separators and in the search order. Longer than 8191 characters is not indexed (it stays in the document source).
+        - name: tod_filtered_partition_search_space
+          type: keyword
+          description: Partitions that remain after the time-of-day filter (TodFilteredPss), one value per name. Use it to filter. A query returns it sorted and without duplicates; see tod_filtered_partition_search_space_ordered.
+        - name: tod_filtered_partition_search_space_ordered
+          type: keyword
+          ignore_above: 8191
+          description: The TodFilteredPss string of the match line as it is, with the ":" separators and in order. Longer than 8191 characters is not indexed.
+        - name: match
+          type: group
+          fields:
+            - name: calling
+              type: keyword
+              description: Calling number of the match line (cn). Keyword, because digits can start with 0 or +.
+            - name: fully_qualified_calling
+              type: keyword
+              description: Fully qualified calling number of the match line (fqcn).
+            - name: dialed
+              type: keyword
+              description: Dialed digits of the match line (dd).
+        - name: pretransform_calling_party_number
+          type: keyword
+          description: Value of PretransformCallingPartyNumber. Keyword, because digits can start with 0 or +.
+        - name: calling_party_number
+          type: keyword
+          description: Value of CallingPartyNumber. Keyword, because digits can start with 0 or +.
+        - name: dialing_partition
+          type: keyword
+          description: Value of DialingPartition.
+        - name: dialing_pattern
+          type: keyword
+          description: Value of DialingPattern.
+        - name: fully_qualified_called_party_number
+          type: keyword
+          description: Value of FullyQualifiedCalledPartyNumber. Keyword, because digits can start with 0 or +.
+        - name: dialing_pattern_regular_expression
+          type: keyword
+          description: Value of DialingPatternRegularExpression.
+        - name: dialing_where
+          type: keyword
+          description: Value of DialingWhere.
+        - name: pattern_type
+          type: keyword
+          description: Value of PatternType. Keyword, because the value range is not known.
+        - name: potential_matches
+          type: keyword
+          description: Value of PotentialMatches.
+        - name: dialing_sdl_process_id
+          type: keyword
+          description: Value of DialingSdlProcessId. Keyword, because the value range is not known.
+        - name: pretransform_digit_string
+          type: keyword
+          description: Value of PretransformDigitString. Keyword, because digits can start with 0 or +.
+        - name: collected_digits
+          type: keyword
+          description: Value of CollectedDigits. Keyword, because digits can start with 0 or +.
+        - name: unconsumed_digits
+          type: keyword
+          description: Value of UnconsumedDigits. Keyword, because digits can start with 0 or +.
+        - name: voice_mailbox
+          type: keyword
+          description: Value of VoiceMailbox. Keyword, because the value range is not known.
+        - name: voice_mail_calling_search_space
+          type: keyword
+          description: Value of VoiceMailCallingSearchSpace. Keyword, because the value range is not known.
+        - name: voice_mail_pilot_number
+          type: keyword
+          description: Value of VoiceMailPilotNumber. Keyword, because the value range is not known.
+        - name: route_block_flag
+          type: keyword
+          description: Value of RouteBlockFlag.
+        - name: alerting_name
+          type: keyword
+          description: Value of AlertingName. Keyword, because the value range is not known.
+        - name: unicode_display_name
+          type: keyword
+          description: Value of UnicodeDisplayName. Keyword, because the value range is not known.
+        - name: display_name_locale
+          type: keyword
+          description: Value of DisplayNameLocale. Keyword, because the value range is not known.
+        - name: overlap_sending_flag_enabled
+          type: keyword
+          description: Value of OverlapSendingFlagEnabled. Keyword, because the value range is not known.
+        - name: calling_party_number_pi
+          type: keyword
+          description: Value of CallingPartyNumberPi. Keyword, because the value range is not known.
+        - name: connected_party_number_pi
+          type: keyword
+          description: Value of ConnectedPartyNumberPi. Keyword, because the value range is not known.
+        - name: calling_party_name_pi
+          type: keyword
+          description: Value of CallingPartyNamePi. Keyword, because the value range is not known.
+        - name: connected_party_name_pi
+          type: keyword
+          description: Value of ConnectedPartyNamePi. Keyword, because the value range is not known.
+        - name: call_manager_device_type
+          type: keyword
+          description: Value of CallManagerDeviceType. Keyword, because the value range is not known.
+        - name: pattern_precedence_level
+          type: keyword
+          description: Value of PatternPrecedenceLevel. Keyword, because the value range is not known.
+        - name: callable_end_point_name
+          type: keyword
+          description: Value of CallableEndPointName. Keyword, because the value range is not known.
+        - name: pattern_node_id
+          type: keyword
+          description: Value of PatternNodeId. Keyword, because the value range is not known.
+        - name: aar_neighborhood
+          type: keyword
+          description: Value of AARNeighborhood. Keyword, because the value range is not known.
+        - name: aar_destination_mask
+          type: keyword
+          description: Value of AARDestinationMask. Keyword, because the value range is not known.
+        - name: aar_keep_call_history
+          type: keyword
+          description: Value of AARKeepCallHistory. Keyword, because the value range is not known.
+        - name: aar_voice_mail_enabled
+          type: keyword
+          description: Value of AARVoiceMailEnabled. Keyword, because the value range is not known.
+        - name: network_location
+          type: keyword
+          description: Value of NetworkLocation. Keyword, because the value range is not known.
+        - name: calling_party_number_type
+          type: keyword
+          description: Value of Calling Party Number Type. Keyword, because the value range is not known.
+        - name: calling_party_numbering_plan
+          type: keyword
+          description: Value of Calling Party Numbering Plan. Keyword, because the value range is not known.
+        - name: called_party_number_type
+          type: keyword
+          description: Value of Called Party Number Type. Keyword, because the value range is not known.
+        - name: called_party_numbering_plan
+          type: keyword
+          description: Value of Called Party Numbering Plan. Keyword, because the value range is not known.
+        - name: provide_outside_dialtone
+          type: keyword
+          description: Value of ProvideOutsideDialtone. Keyword, because the value range is not known.
+        - name: is_emergency_number
+          type: keyword
+          description: Value of IsEmergencyNumber. Keyword, because the value range is not known.
+        - name: resource_priority_namespace
+          type: keyword
+          description: Value of ResourcePriorityNamespace. Keyword, because the value range is not known.
+        - name: alternate_matches
+          type: nested
+          description: One element per entry of the AlternateMatches block, in the order of the record. Keyword values, because the value range is not known. Read it in Discover with KQL or the Query DSL, ES|QL does not return nested fields.
+          fields:
+            - name: partition
+              type: keyword
+              description: Partition of the group that holds the entry.
+            - name: pattern
+              type: keyword
+              description: Pattern of the entry.
+            - name: pattern_type
+              type: keyword
+              description: Pattern type of the entry.
+            - name: network_location
+              type: keyword
+              description: Network location of the entry.
+            - name: call_manager_device_type
+              type: keyword
+              description: Call Manager device type of the entry.
+            - name: pattern_precedence_level
+              type: keyword
+              description: Pattern precedence level of the entry.
+            - name: pattern_route_class
+              type: keyword
+              description: Pattern route class of the entry.
+        - name: translation_pattern_details
+          type: group
+          description: Second block of a record that translated the number, after TranslationPatternDetails. Same keys as the main block. Not set if the record has one block.
+          fields:
+            - name: pretransform_calling_party_number
+              type: keyword
+              description: Value of PretransformCallingPartyNumber. Keyword, because digits can start with 0 or +.
+            - name: calling_party_number
+              type: keyword
+              description: Value of CallingPartyNumber. Keyword, because digits can start with 0 or +.
+            - name: dialing_partition
+              type: keyword
+              description: Value of DialingPartition.
+            - name: dialing_pattern
+              type: keyword
+              description: Value of DialingPattern.
+            - name: fully_qualified_called_party_number
+              type: keyword
+              description: Value of FullyQualifiedCalledPartyNumber. Keyword, because digits can start with 0 or +.
+            - name: dialing_pattern_regular_expression
+              type: keyword
+              description: Value of DialingPatternRegularExpression.
+            - name: dialing_where
+              type: keyword
+              description: Value of DialingWhere.
+            - name: pattern_type
+              type: keyword
+              description: Value of PatternType. Keyword, because the value range is not known.
+            - name: potential_matches
+              type: keyword
+              description: Value of PotentialMatches.
+            - name: dialing_sdl_process_id
+              type: keyword
+              description: Value of DialingSdlProcessId. Keyword, because the value range is not known.
+            - name: pretransform_digit_string
+              type: keyword
+              description: Value of PretransformDigitString. Keyword, because digits can start with 0 or +.
+            - name: collected_digits
+              type: keyword
+              description: Value of CollectedDigits. Keyword, because digits can start with 0 or +.
+            - name: unconsumed_digits
+              type: keyword
+              description: Value of UnconsumedDigits. Keyword, because digits can start with 0 or +.
+            - name: voice_mailbox
+              type: keyword
+              description: Value of VoiceMailbox. Keyword, because the value range is not known.
+            - name: voice_mail_calling_search_space
+              type: keyword
+              description: Value of VoiceMailCallingSearchSpace. Keyword, because the value range is not known.
+            - name: voice_mail_pilot_number
+              type: keyword
+              description: Value of VoiceMailPilotNumber. Keyword, because the value range is not known.
+            - name: route_block_flag
+              type: keyword
+              description: Value of RouteBlockFlag.
+            - name: alerting_name
+              type: keyword
+              description: Value of AlertingName. Keyword, because the value range is not known.
+            - name: unicode_display_name
+              type: keyword
+              description: Value of UnicodeDisplayName. Keyword, because the value range is not known.
+            - name: display_name_locale
+              type: keyword
+              description: Value of DisplayNameLocale. Keyword, because the value range is not known.
+            - name: overlap_sending_flag_enabled
+              type: keyword
+              description: Value of OverlapSendingFlagEnabled. Keyword, because the value range is not known.
+            - name: calling_party_number_pi
+              type: keyword
+              description: Value of CallingPartyNumberPi. Keyword, because the value range is not known.
+            - name: connected_party_number_pi
+              type: keyword
+              description: Value of ConnectedPartyNumberPi. Keyword, because the value range is not known.
+            - name: calling_party_name_pi
+              type: keyword
+              description: Value of CallingPartyNamePi. Keyword, because the value range is not known.
+            - name: connected_party_name_pi
+              type: keyword
+              description: Value of ConnectedPartyNamePi. Keyword, because the value range is not known.
+            - name: call_manager_device_type
+              type: keyword
+              description: Value of CallManagerDeviceType. Keyword, because the value range is not known.
+            - name: pattern_precedence_level
+              type: keyword
+              description: Value of PatternPrecedenceLevel. Keyword, because the value range is not known.
+            - name: callable_end_point_name
+              type: keyword
+              description: Value of CallableEndPointName. Keyword, because the value range is not known.
+            - name: pattern_node_id
+              type: keyword
+              description: Value of PatternNodeId. Keyword, because the value range is not known.
+            - name: aar_neighborhood
+              type: keyword
+              description: Value of AARNeighborhood. Keyword, because the value range is not known.
+            - name: aar_destination_mask
+              type: keyword
+              description: Value of AARDestinationMask. Keyword, because the value range is not known.
+            - name: aar_keep_call_history
+              type: keyword
+              description: Value of AARKeepCallHistory. Keyword, because the value range is not known.
+            - name: aar_voice_mail_enabled
+              type: keyword
+              description: Value of AARVoiceMailEnabled. Keyword, because the value range is not known.
+            - name: network_location
+              type: keyword
+              description: Value of NetworkLocation. Keyword, because the value range is not known.
+            - name: calling_party_number_type
+              type: keyword
+              description: Value of Calling Party Number Type. Keyword, because the value range is not known.
+            - name: calling_party_numbering_plan
+              type: keyword
+              description: Value of Calling Party Numbering Plan. Keyword, because the value range is not known.
+            - name: called_party_number_type
+              type: keyword
+              description: Value of Called Party Number Type. Keyword, because the value range is not known.
+            - name: called_party_numbering_plan
+              type: keyword
+              description: Value of Called Party Numbering Plan. Keyword, because the value range is not known.
+            - name: provide_outside_dialtone
+              type: keyword
+              description: Value of ProvideOutsideDialtone. Keyword, because the value range is not known.
+            - name: is_emergency_number
+              type: keyword
+              description: Value of IsEmergencyNumber. Keyword, because the value range is not known.
+            - name: resource_priority_namespace
+              type: keyword
+              description: Value of ResourcePriorityNamespace. Keyword, because the value range is not known.
+            - name: alternate_matches
+              type: nested
+              description: One element per entry of the AlternateMatches block, in the order of the record. Keyword values, because the value range is not known. Read it in Discover with KQL or the Query DSL, ES|QL does not return nested fields.
+              fields:
+                - name: partition
+                  type: keyword
+                  description: Partition of the group that holds the entry.
+                - name: pattern
+                  type: keyword
+                  description: Pattern of the entry.
+                - name: pattern_type
+                  type: keyword
+                  description: Pattern type of the entry.
+                - name: network_location
+                  type: keyword
+                  description: Network location of the entry.
+                - name: call_manager_device_type
+                  type: keyword
+                  description: Call Manager device type of the entry.
+                - name: pattern_precedence_level
+                  type: keyword
+                  description: Pattern precedence level of the entry.
+                - name: pattern_route_class
+                  type: keyword
+                  description: Pattern route class of the entry.

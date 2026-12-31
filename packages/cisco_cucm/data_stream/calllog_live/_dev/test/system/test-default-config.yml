@@ -1,0 +1,11 @@
+service: cucm-logs
+input: filestream
+policy_template: cisco_cucm
+skip:
+  reason: "Every record is routed to cisco_cucm.calllog by routing_rules.yml; elastic-package counts only the tested stream and reroute processors of its own pipelines, so this stream never has a hit. Parsing is covered by the calllog system test and the pipeline tests."
+  link: https://github.com/elastic/elastic-package/blob/v0.128.0/internal/testrunner/runners/system/tester.go
+data_stream:
+  vars:
+    paths:
+      - "{{SERVICE_LOGS_DIR}}/live/*/*/CiscoCallManager/calllogs_*~g*.txt"
+wait_for_data_timeout: 2m

@@ -1,0 +1,455 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "CLASS_0",
+                        "node": "node-a",
+                        "class": "0"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "CLASS_1",
+                        "node": "node-a",
+                        "class": "1"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "CLASS_2",
+                        "node": "node-a",
+                        "class": "2"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "CLASS_3",
+                        "node": "node-a",
+                        "class": "3"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "CLASS_4",
+                        "node": "node-a",
+                        "class": "4"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "CLASS_5",
+                        "node": "node-a",
+                        "class": "5"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "CLASS_6",
+                        "node": "node-a",
+                        "class": "6"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "CLASS_7",
+                        "node": "node-a",
+                        "class": "7"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "CLASS_8",
+                        "node": "node-a",
+                        "class": "8"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "CLASS_9",
+                        "node": "node-a",
+                        "class": "9"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "CLASS_10",
+                        "node": "node-a",
+                        "class": "10"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "CLASS_000",
+                        "node": "node-a",
+                        "class": "000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "CLASS_007",
+                        "node": "node-a",
+                        "class": "007"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "STATUS_1",
+                        "node": "node-a",
+                        "status": "1"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "STATUS_2",
+                        "node": "node-a",
+                        "status": "2"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "STATUS_0",
+                        "node": "node-a",
+                        "status": "0"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "STATUS_3",
+                        "node": "node-a",
+                        "status": "3"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "STATUS_42",
+                        "node": "node-a",
+                        "status": "42"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "STATUS_999999999",
+                        "node": "node-a",
+                        "status": "999999999"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "REASON_0",
+                        "node": "node-a",
+                        "status_reason": "0"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "REASON_13",
+                        "node": "node-a",
+                        "status_reason": "13"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "REASON_999999999",
+                        "node": "node-a",
+                        "status_reason": "999999999"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "MODEL_ID_ONLY",
+                        "node": "node-a",
+                        "model_id": "999"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "MODEL_NAME_WINS",
+                        "node": "node-a",
+                        "model": "Example Phone 100",
+                        "model_id": "100"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "STATUS_TIME_11_DIGITS",
+                        "node": "node-a",
+                        "status_time": "99999999999"
+                    }
+                }
+            }
+        }
+    ]
+}

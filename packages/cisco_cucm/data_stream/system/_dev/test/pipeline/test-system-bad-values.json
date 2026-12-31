@@ -1,0 +1,217 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-1",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "system": {
+                        "object": "Cisco CallManager",
+                        "counters": [
+                            {
+                                "name": "CallsActive",
+                                "value": "soon"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-2",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "system": {
+                        "object": "Cisco CallManager",
+                        "counters": [
+                            {
+                                "name": "CallsActive",
+                                "value": "1.5"
+                            },
+                            {
+                                "name": "CallsAttempted",
+                                "value": ""
+                            },
+                            {
+                                "name": "CallsCompleted",
+                                "value": " 5"
+                            },
+                            {
+                                "name": "RegisteredHardwarePhones",
+                                "value": "+5"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-3",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "system": {
+                        "object": "Cisco CallManager",
+                        "counters": [
+                            {
+                                "name": "CallsActive",
+                                "value": "-"
+                            },
+                            {
+                                "name": "CallsAttempted",
+                                "value": "1000000000000000000"
+                            },
+                            {
+                                "name": "CallsCompleted",
+                                "value": "0x10"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-4",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "system": {
+                        "object": "Memory",
+                        "counters": [
+                            {
+                                "name": "% Mem Used",
+                                "value": "88.5"
+                            },
+                            {
+                                "name": "% VM Used",
+                                "value": "12"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-5",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "system": {
+                        "object": "Memory",
+                        "counters": [
+                            {
+                                "name": "% Swap Used",
+                                "value": "3"
+                            },
+                            {
+                                "name": "% Mem Used",
+                                "value": "50"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-6",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "system": {
+                        "object": "Process",
+                        "instance": "example",
+                        "counters": [
+                            {
+                                "name": "% CPU Time",
+                                "value": "3"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-7",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "system": {
+                        "object": "Processor",
+                        "instance": "_Total",
+                        "counters": [
+                            {
+                                "name": "% CPU Time",
+                                "value": "x"
+                            },
+                            {
+                                "name": "% CPU Time",
+                                "value": "y"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-8",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "system": {
+                        "object": "Memory",
+                        "counters": []
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,43 @@
+{
+    "events": [
+        {
+            "@timestamp": "2026-11-18T09:00:00.000Z",
+            "message": "garbage",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "garbage",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "@timestamp": "2026-11-18T09:30:00.000+01:00",
+            "message": "<13>garbage",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<13>garbage",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "@timestamp": "2026-11-18T09:00:00.000Z",
+            "message": "<187>Nov 18 2026 10:15:30 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "garbage",
+            "event": {
+                "created": "2025-01-31T23:59:59.999+02:00"
+            }
+        }
+    ]
+}

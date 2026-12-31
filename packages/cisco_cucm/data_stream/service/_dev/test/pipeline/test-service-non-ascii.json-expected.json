@@ -1,0 +1,32 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-na",
+                "service": {
+                    "collected_at": "2026-11-06T21:20:00Z",
+                    "name": "Café Dienst",
+                    "running": 1,
+                    "status": "Started",
+                    "uptime": 7
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

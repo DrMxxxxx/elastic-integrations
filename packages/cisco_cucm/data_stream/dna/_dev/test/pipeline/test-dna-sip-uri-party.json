@@ -1,0 +1,56 @@
+{
+    "events": [
+        {
+            "message": "DaReq                                  |wait                           |Da(1,100,47,1)                   |Cdcc(1,100,39,20001)             |1,200,21,77.1001^192.0.2.10^SEP0000AAAA0001 |[R:N-H:0,N:0,L:0,V:0,Z:0,D:0]  CI=40000101 Fqdn=ti=1nd=+4930123456pi=0si1 Cgpn=tn=0npi=0ti=1nd=0030123456pi=1si0 DialedNum=tn=0npi=1ti=1nd=+4930999888User=+4930999888Host=cucm.example.comPort=5060PassWord=Madder=Transport=4mDisplayName=RawUrl=sip:+4930999888@cucm.example.comOrigPort=5060pi=0si1 requestID=",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000101.000",
+                    "type": "SdlSig"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "DaReq   |wait |Da(1,100,47,1) |[R:N-H:0]  CI=40000102 Fqdn=ti=1nd=+4930123456pi=0si1 Cgpn=tn=0npi=1ti=1nd=+4930111222User=+4930111222Host=cucm.example.comPort=5060PassWord=Madder=Transport=4mDisplayName=RawUrl=sip:+4930111222@cucm.example.comOrigPort=5060pi=0si1 DialedNum=tn=0npi=1ti=1nd=+4930999888pi=0si1 requestID=",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000102.000",
+                    "type": "SdlSig"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "DaReq   |wait |Da(1,100,47,1) |[R:N-H:0]  CI=40000103 Fqdn=ti=1nd=+4930123456pi=0si1 Cgpn=tn=0npi=0ti=1nd=0030123456pi=1si0 DialedNum=tn=0npi=1ti=1nd=902034785289pi=0si1 requestID=",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000103.000",
+                    "type": "SdlSig"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "DaReq   |wait |Da(1,100,47,1) |[R:N-H:0]  CI=40000104 Fqdn=ti=1nd=+4930123456pi=0si1 Cgpn=tn=0npi=0ti=1nd=0030123456pi=1si0 DialedNum=tn=0npi=1ti=1nd=User=Host=cucm.example.compi=0si1 requestID=",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000104.000",
+                    "type": "SdlSig"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        }
+    ]
+}

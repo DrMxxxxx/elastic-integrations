@@ -1,0 +1,549 @@
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: cluster
+      type: keyword
+      description: Cluster name, taken from the file path.
+    - name: node
+      type: keyword
+      description: Node name, taken from the file path.
+    - name: service
+      type: keyword
+      description: CUCM service, taken from the file path.
+    - name: log_dir
+      type: keyword
+      description: Folder of the file on the node below the log root of its service, taken from the part of the file path between the day folder and the file name. Missing when the file lies directly in the day folder.
+    - name: unconverted_fields
+      type: keyword
+      description: Fields whose value could not be converted to the mapped type. The value was removed, and the record has the tag cucm_value_not_converted.
+    - name: call_identifier
+      type: long
+      description: Call Identifier of the legs of a call, as a list. SIP gives the numbers from the tags of From and To, CDR gives origLegCallIdentifier and destLegIdentifier, CMR gives callIdentifier. The same name and type in both streams, so one term finds a leg in both. A leg that is not set or is 0 is left out.
+    - name: session_id
+      type: keyword
+      description: Session IDs of the legs of a call (RFC 7989), as a list, local first. SIP gives the UUIDs of the Session-ID header, call logs give the local and remote session ID of the line. The same name and type in both streams, so one term finds a leg in both. Null UUIDs (only zeros) and duplicates are left out.
+    - name: sdl
+      type: group
+      fields:
+        - name: sequence
+          type: keyword
+          description: Sequence field at the start of the record. Orders records within one millisecond. Keyword, because of leading zeros.
+        - name: signal_number
+          type: long
+          description: Integer part of sequence, the SDL signal number. All records of one signal and its digit analysis share it, while the part after the dot differs. Not set if the integer part is not digits or does not fit a long.
+        - name: type
+          type: keyword
+          description: Record type, such as AppInfo or SdlSig.
+        - name: node_id
+          type: long
+          description: Node ID from the file name, the first number of SDL<node>_<process>_<file>. Process references such as (10,100,167,52412) start with it. Not set if the file name does not have this form.
+        - name: process_id
+          type: long
+          description: Process ID from the file name, the second number of SDL<node>_<process>_<file>. Not set if the file name does not have this form.
+        - name: file_number
+          type: long
+          description: File number from the file name, the third number of SDL<node>_<process>_<file>. Not set if the file name does not have this form.
+    - name: sip
+      type: group
+      fields:
+        - name: method
+          type: keyword
+          description: SIP value method.
+        - name: status_code
+          type: long
+          description: SIP value status_code.
+        - name: status_phrase
+          type: keyword
+          description: SIP value status_phrase.
+        - name: request_uri
+          type: keyword
+          description: SIP value request_uri.
+        - name: call_id
+          type: keyword
+          description: SIP value call_id.
+        - name: cseq_method
+          type: keyword
+          description: SIP value cseq_method.
+        - name: session_id
+          type: keyword
+          description: SIP value session_id.
+        - name: reason
+          type: keyword
+          description: SIP value reason.
+        - name: cisco_guid
+          type: keyword
+          description: SIP value cisco_guid.
+        - name: content_type
+          type: keyword
+          description: SIP value content_type.
+        - name: cseq_number
+          type: long
+          description: Number of the CSeq header.
+        - name: from_call_identifier
+          type: long
+          description: Call Identifier at the end of the CUCM tag of the From header, <digits>~<uuid>-<digits>. The same value as the CDR field origLegCallIdentifier or destLegIdentifier. Not set for a tag of another shape.
+        - name: to_call_identifier
+          type: long
+          description: Call Identifier at the end of the CUCM tag of the To header, <digits>~<uuid>-<digits>. The same value as the CDR field origLegCallIdentifier or destLegIdentifier. Not set for a tag of another shape.
+        - name: from_display_name
+          type: text
+          description: Display name of the From header, quoted or not. Quotes are removed and the escapes backslash-quote and backslash-backslash are resolved, nothing else changes. Not set without a display name.
+        - name: to_display_name
+          type: text
+          description: Display name of the To header, quoted or not. Quotes are removed and the escapes backslash-quote and backslash-backslash are resolved, nothing else changes. Not set without a display name.
+        - name: from_tag
+          type: keyword
+          description: Value of the tag parameter of the From header, in any shape (RFC 3261 section 20.20). With the tag of To it identifies the dialog. Not set if the header has no tag.
+        - name: to_tag
+          type: keyword
+          description: Value of the tag parameter of the To header, in any shape (RFC 3261 section 20.39). Not set if the header has no tag.
+        - name: from_user
+          type: keyword
+          description: User part of the From URI (sip, sips) or the number of a tel URI, as written. Not set for other schemes or without a user.
+        - name: from_host
+          type: keyword
+          description: Host of the From URI. An IPv6 address loses its brackets. Not set for a tel URI or without a host.
+        - name: to_user
+          type: keyword
+          description: User part of the To URI (sip, sips) or the number of a tel URI, as written. Not set for other schemes or without a user.
+        - name: to_host
+          type: keyword
+          description: Host of the To URI. An IPv6 address loses its brackets. Not set for a tel URI or without a host.
+        - name: contact_user
+          type: keyword
+          description: User part of the URI of the first Contact value (RFC 3261 section 20.10). Not set without a user.
+        - name: contact_host
+          type: keyword
+          description: Host of the URI of the first Contact value. An IPv6 address loses its brackets.
+        - name: contact_port
+          type: long
+          description: Port of the URI of the first Contact value, 0 to 65535. Not set without a port or if it is not a valid number.
+        - name: contact_transport
+          type: keyword
+          description: Value of the transport parameter of the Contact URI, as written, for example tcp. Not set without it.
+        - name: contact_ip
+          type: ip
+          description: Host of the Contact URI if it is an address literal (IPv6 in brackets, or digits and dots). Not set for a host name or an invalid address.
+        - name: contact_device_name
+          type: keyword
+          description: Device name from the Cisco Contact parameter +u.sip!devicename.ccm.cisco.com, quotes removed. Not set without it.
+        - name: contact_feature_tags
+          type: keyword
+          description: Names of the header parameters of the first Contact value in their order, as written (for example +u.sip!devicename.ccm.cisco.com, video, bfcp). The parameters q and expires are left out.
+        - name: session_local_uuid
+          type: keyword
+          description: Local UUID of the Session-ID header (RFC 7989), the text before the first semicolon. Not set if it is empty or only zeros.
+        - name: session_remote_uuid
+          type: keyword
+          description: Value of the remote parameter of the Session-ID header (RFC 7989). Not set if it is missing, empty or only zeros.
+        - name: reason_q850_cause
+          type: long
+          description: Cause of the first Reason header value with the protocol Q.850 (RFC 3326). Not set if there is none or the cause is not a number.
+        - name: reason_q850_text
+          type: keyword
+          description: Text of the first Reason header value with the protocol Q.850, quotes removed.
+        - name: reason_sip_cause
+          type: long
+          description: Cause of the first Reason header value with the protocol SIP (RFC 3326). Not set if there is none or the cause is not a number.
+        - name: reason_sip_text
+          type: keyword
+          description: Text of the first Reason header value with the protocol SIP, quotes removed.
+        - name: cisco_alarm
+          type: group
+          fields:
+            - name: code
+              type: keyword
+              description: Code after the prefix cisco-alarm in the SIP reason text of a REGISTER, as written.
+            - name: device_name
+              type: keyword
+              description: Device name (Name=) of the cisco-alarm reason text. Not set if the key is missing.
+            - name: active_load
+              type: keyword
+              description: Active firmware load (ActiveLoad=) of the cisco-alarm reason text. Not set if the key is missing.
+            - name: inactive_load
+              type: keyword
+              description: Inactive firmware load (InactiveLoad=) of the cisco-alarm reason text. Not set if the key is missing.
+            - name: last
+              type: keyword
+              description: Last reason (Last=) of the cisco-alarm reason text, up to the end of the text. Not set if the key is missing.
+    - name: rtp
+      type: group
+      fields:
+        - name: packets_sent
+          type: long
+          description: P-RTP-Stat value PS.
+        - name: octets_sent
+          type: long
+          description: P-RTP-Stat value OS.
+        - name: packets_received
+          type: long
+          description: P-RTP-Stat value PR.
+        - name: octets_received
+          type: long
+          description: P-RTP-Stat value OR.
+        - name: packets_lost
+          type: long
+          description: P-RTP-Stat value PL.
+        - name: jitter
+          type: long
+          description: P-RTP-Stat value JI.
+        - name: latency
+          type: long
+          description: P-RTP-Stat value LA.
+        - name: duration
+          type: long
+          description: P-RTP-Stat value DU.
+        - name: rx
+          type: group
+          fields:
+            - name: duration
+              type: long
+              description: Duration (Dur) of the RTP stream as reported by CUCM, in the unit CUCM uses. Stream in the header RTP-RxStat.
+            - name: packets
+              type: long
+              description: Number of RTP packets (Pkt) of the stream. Stream in the header RTP-RxStat.
+            - name: octets
+              type: long
+              description: Number of RTP octets (Oct) of the stream. Stream in the header RTP-RxStat.
+            - name: lost_packets
+              type: long
+              description: Number of lost RTP packets (LostPkt) of the stream. Stream in the header RTP-RxStat.
+            - name: jitter_average
+              type: double
+              description: Average jitter (AvgJit) of the stream, in the unit CUCM uses. Stream in the header RTP-RxStat.
+            - name: round_trip_time
+              type: double
+              description: Round trip time (RTT) of the stream, in the unit CUCM uses. Occurs in the video headers. Stream in the header RTP-RxStat.
+            - name: concealed_seconds
+              type: long
+              description: Concealed seconds (CS) of the voice quality metrics. Stream in the header RTP-RxStat.
+            - name: severely_concealed_seconds
+              type: long
+              description: Severely concealed seconds (SCS) of the voice quality metrics. Stream in the header RTP-RxStat.
+        - name: tx
+          type: group
+          fields:
+            - name: duration
+              type: long
+              description: Duration (Dur) of the RTP stream as reported by CUCM, in the unit CUCM uses. Stream in the header RTP-TxStat.
+            - name: packets
+              type: long
+              description: Number of RTP packets (Pkt) of the stream. Stream in the header RTP-TxStat.
+            - name: octets
+              type: long
+              description: Number of RTP octets (Oct) of the stream. Stream in the header RTP-TxStat.
+            - name: lost_packets
+              type: long
+              description: Number of lost RTP packets (LostPkt) of the stream. Stream in the header RTP-TxStat.
+            - name: jitter_average
+              type: double
+              description: Average jitter (AvgJit) of the stream, in the unit CUCM uses. Stream in the header RTP-TxStat.
+            - name: round_trip_time
+              type: double
+              description: Round trip time (RTT) of the stream, in the unit CUCM uses. Occurs in the video headers. Stream in the header RTP-TxStat.
+            - name: concealed_seconds
+              type: long
+              description: Concealed seconds (CS) of the voice quality metrics. Stream in the header RTP-TxStat.
+            - name: severely_concealed_seconds
+              type: long
+              description: Severely concealed seconds (SCS) of the voice quality metrics. Stream in the header RTP-TxStat.
+        - name: video
+          type: group
+          fields:
+            - name: rx
+              type: group
+              fields:
+                - name: duration
+                  type: long
+                  description: Duration (Dur) of the RTP stream as reported by CUCM, in the unit CUCM uses. Stream in the header RTP-VideoRxStat.
+                - name: packets
+                  type: long
+                  description: Number of RTP packets (Pkt) of the stream. Stream in the header RTP-VideoRxStat.
+                - name: octets
+                  type: long
+                  description: Number of RTP octets (Oct) of the stream. Stream in the header RTP-VideoRxStat.
+                - name: lost_packets
+                  type: long
+                  description: Number of lost RTP packets (LostPkt) of the stream. Stream in the header RTP-VideoRxStat.
+                - name: jitter_average
+                  type: double
+                  description: Average jitter (AvgJit) of the stream, in the unit CUCM uses. Stream in the header RTP-VideoRxStat.
+                - name: round_trip_time
+                  type: double
+                  description: Round trip time (RTT) of the stream, in the unit CUCM uses. Occurs in the video headers. Stream in the header RTP-VideoRxStat.
+                - name: concealed_seconds
+                  type: long
+                  description: Concealed seconds (CS) of the voice quality metrics. Stream in the header RTP-VideoRxStat.
+                - name: severely_concealed_seconds
+                  type: long
+                  description: Severely concealed seconds (SCS) of the voice quality metrics. Stream in the header RTP-VideoRxStat.
+            - name: tx
+              type: group
+              fields:
+                - name: duration
+                  type: long
+                  description: Duration (Dur) of the RTP stream as reported by CUCM, in the unit CUCM uses. Stream in the header RTP-VideoTxStat.
+                - name: packets
+                  type: long
+                  description: Number of RTP packets (Pkt) of the stream. Stream in the header RTP-VideoTxStat.
+                - name: octets
+                  type: long
+                  description: Number of RTP octets (Oct) of the stream. Stream in the header RTP-VideoTxStat.
+                - name: lost_packets
+                  type: long
+                  description: Number of lost RTP packets (LostPkt) of the stream. Stream in the header RTP-VideoTxStat.
+                - name: jitter_average
+                  type: double
+                  description: Average jitter (AvgJit) of the stream, in the unit CUCM uses. Stream in the header RTP-VideoTxStat.
+                - name: round_trip_time
+                  type: double
+                  description: Round trip time (RTT) of the stream, in the unit CUCM uses. Occurs in the video headers. Stream in the header RTP-VideoTxStat.
+                - name: concealed_seconds
+                  type: long
+                  description: Concealed seconds (CS) of the voice quality metrics. Stream in the header RTP-VideoTxStat.
+                - name: severely_concealed_seconds
+                  type: long
+                  description: Severely concealed seconds (SCS) of the voice quality metrics. Stream in the header RTP-VideoTxStat.
+    - name: sdp
+      type: group
+      fields:
+        - name: origin_username
+          type: keyword
+          description: User name of the o= line (RFC 8866 section 5.2).
+        - name: origin_session_id
+          type: keyword
+          description: Session ID of the o= line.
+        - name: origin_session_version
+          type: keyword
+          description: Session version of the o= line.
+        - name: origin_address
+          type: keyword
+          description: Address of the o= line, as written.
+        - name: session_name
+          type: keyword
+          description: Session name of the s= line. Not set if it is empty.
+        - name: connection_ip
+          type: ip
+          description: Address of the session level c= line, without the /ttl part. Not set if it is missing or not a valid address.
+        - name: timing
+          type: keyword
+          description: First t= line as written.
+        - name: direction
+          type: keyword
+          description: Direction attribute at session level.
+        - name: media_types
+          type: keyword
+          description: Media type of every m= line in order.
+        - name: media
+          type: nested
+          fields:
+            - name: type
+              type: keyword
+              description: Media type of the m= line, such as audio, video or application.
+            - name: port
+              type: long
+              description: Port of the m= line. 0 means the stream is rejected (RFC 3264 section 6).
+            - name: protocol
+              type: keyword
+              description: Transport protocol of the m= line as written, for example RTP/AVP, RTP/SAVP or UDP/BFCP.
+            - name: payload_types
+              type: keyword
+              description: Formats of the m= line in order, such as payload type numbers.
+            - name: ip
+              type: ip
+              description: Address of the media connection line, or of the session connection line if the section has none. Not set if neither exists or the address is not valid.
+            - name: direction
+              type: keyword
+              description: Direction attribute of the section (sendrecv, sendonly, recvonly or inactive), else that of the session. Not set if neither exists.
+            - name: codec
+              type: keyword
+              description: Encoding name of the rtpmap of the first payload type. Not set without an rtpmap for it.
+            - name: clock_rate
+              type: long
+              description: Clock rate of the rtpmap of the first payload type.
+            - name: codecs
+              type: keyword
+              description: Encoding names of the rtpmap lines in payload type order.
+            - name: fmtp
+              type: keyword
+              description: Values of the fmtp attributes as written, including the payload type.
+            - name: ptime
+              type: long
+              unit: ms
+              description: Value of the ptime attribute, in milliseconds.
+            - name: maxptime
+              type: long
+              unit: ms
+              description: Value of the maxptime attribute, in milliseconds.
+            - name: srtp
+              type: boolean
+              description: True if the protocol of the m= line contains SAVP, which means secure RTP.
+            - name: crypto
+              type: boolean
+              description: True if the section has at least one crypto attribute. The key parameters are never stored.
+            - name: crypto_suites
+              type: keyword
+              description: Crypto suite, the second token, of each crypto attribute. The key parameters are never stored.
+            - name: rtcp_port
+              type: long
+              description: Port of the rtcp attribute (RFC 3605).
+            - name: label
+              type: keyword
+              description: Value of the label attribute (RFC 4574).
+            - name: content
+              type: keyword
+              description: Value of the content attribute (RFC 4796).
+            - name: bfcp_floor_control
+              type: keyword
+              description: Value of the floorctrl attribute of a BFCP section (RFC 8856).
+            - name: bfcp_conference_id
+              type: keyword
+              description: Value of the confid attribute of a BFCP section (RFC 8856).
+            - name: bfcp_user_id
+              type: keyword
+              description: Value of the userid attribute of a BFCP section (RFC 8856).
+            - name: bfcp_floor_ids
+              type: keyword
+              description: Values of the floorid attributes of a BFCP section (RFC 8856).
+        - name: audio
+          type: group
+          fields:
+            - name: type
+              type: keyword
+              description: Media type of the m= line, such as audio, video or application.
+            - name: port
+              type: long
+              description: Port of the m= line. 0 means the stream is rejected (RFC 3264 section 6).
+            - name: protocol
+              type: keyword
+              description: Transport protocol of the m= line as written, for example RTP/AVP, RTP/SAVP or UDP/BFCP.
+            - name: payload_types
+              type: keyword
+              description: Formats of the m= line in order, such as payload type numbers.
+            - name: ip
+              type: ip
+              description: Address of the media connection line, or of the session connection line if the section has none. Not set if neither exists or the address is not valid.
+            - name: direction
+              type: keyword
+              description: Direction attribute of the section (sendrecv, sendonly, recvonly or inactive), else that of the session. Not set if neither exists.
+            - name: codec
+              type: keyword
+              description: Encoding name of the rtpmap of the first payload type. Not set without an rtpmap for it.
+            - name: clock_rate
+              type: long
+              description: Clock rate of the rtpmap of the first payload type.
+            - name: codecs
+              type: keyword
+              description: Encoding names of the rtpmap lines in payload type order.
+            - name: fmtp
+              type: keyword
+              description: Values of the fmtp attributes as written, including the payload type.
+            - name: ptime
+              type: long
+              unit: ms
+              description: Value of the ptime attribute, in milliseconds.
+            - name: maxptime
+              type: long
+              unit: ms
+              description: Value of the maxptime attribute, in milliseconds.
+            - name: srtp
+              type: boolean
+              description: True if the protocol of the m= line contains SAVP, which means secure RTP.
+            - name: crypto
+              type: boolean
+              description: True if the section has at least one crypto attribute. The key parameters are never stored.
+            - name: crypto_suites
+              type: keyword
+              description: Crypto suite, the second token, of each crypto attribute. The key parameters are never stored.
+            - name: rtcp_port
+              type: long
+              description: Port of the rtcp attribute (RFC 3605).
+            - name: label
+              type: keyword
+              description: Value of the label attribute (RFC 4574).
+            - name: content
+              type: keyword
+              description: Value of the content attribute (RFC 4796).
+            - name: bfcp_floor_control
+              type: keyword
+              description: Value of the floorctrl attribute of a BFCP section (RFC 8856).
+            - name: bfcp_conference_id
+              type: keyword
+              description: Value of the confid attribute of a BFCP section (RFC 8856).
+            - name: bfcp_user_id
+              type: keyword
+              description: Value of the userid attribute of a BFCP section (RFC 8856).
+            - name: bfcp_floor_ids
+              type: keyword
+              description: Values of the floorid attributes of a BFCP section (RFC 8856).
+        - name: video
+          type: group
+          fields:
+            - name: type
+              type: keyword
+              description: Media type of the m= line, such as audio, video or application.
+            - name: port
+              type: long
+              description: Port of the m= line. 0 means the stream is rejected (RFC 3264 section 6).
+            - name: protocol
+              type: keyword
+              description: Transport protocol of the m= line as written, for example RTP/AVP, RTP/SAVP or UDP/BFCP.
+            - name: payload_types
+              type: keyword
+              description: Formats of the m= line in order, such as payload type numbers.
+            - name: ip
+              type: ip
+              description: Address of the media connection line, or of the session connection line if the section has none. Not set if neither exists or the address is not valid.
+            - name: direction
+              type: keyword
+              description: Direction attribute of the section (sendrecv, sendonly, recvonly or inactive), else that of the session. Not set if neither exists.
+            - name: codec
+              type: keyword
+              description: Encoding name of the rtpmap of the first payload type. Not set without an rtpmap for it.
+            - name: clock_rate
+              type: long
+              description: Clock rate of the rtpmap of the first payload type.
+            - name: codecs
+              type: keyword
+              description: Encoding names of the rtpmap lines in payload type order.
+            - name: fmtp
+              type: keyword
+              description: Values of the fmtp attributes as written, including the payload type.
+            - name: ptime
+              type: long
+              unit: ms
+              description: Value of the ptime attribute, in milliseconds.
+            - name: maxptime
+              type: long
+              unit: ms
+              description: Value of the maxptime attribute, in milliseconds.
+            - name: srtp
+              type: boolean
+              description: True if the protocol of the m= line contains SAVP, which means secure RTP.
+            - name: crypto
+              type: boolean
+              description: True if the section has at least one crypto attribute. The key parameters are never stored.
+            - name: crypto_suites
+              type: keyword
+              description: Crypto suite, the second token, of each crypto attribute. The key parameters are never stored.
+            - name: rtcp_port
+              type: long
+              description: Port of the rtcp attribute (RFC 3605).
+            - name: label
+              type: keyword
+              description: Value of the label attribute (RFC 4574).
+            - name: content
+              type: keyword
+              description: Value of the content attribute (RFC 4796).
+            - name: bfcp_floor_control
+              type: keyword
+              description: Value of the floorctrl attribute of a BFCP section (RFC 8856).
+            - name: bfcp_conference_id
+              type: keyword
+              description: Value of the confid attribute of a BFCP section (RFC 8856).
+            - name: bfcp_user_id
+              type: keyword
+              description: Value of the userid attribute of a BFCP section (RFC 8856).
+            - name: bfcp_floor_ids
+              type: keyword
+              description: Values of the floorid attributes of a BFCP section (RFC 8856).

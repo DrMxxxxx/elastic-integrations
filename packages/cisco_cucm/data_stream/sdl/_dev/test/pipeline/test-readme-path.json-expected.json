@@ -1,0 +1,80 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-01-15T08:30:00.250Z",
+            "cisco_cucm": {
+                "cluster": "cluster1",
+                "node": "cucm-pub",
+                "sdl": {
+                    "file_number": 123,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.001",
+                    "signal_number": 1,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-01-20T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00000001.001 |09:30:00.250 |AppInfo  |synthetic head record",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000123.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/cluster1/cucm-pub/CiscoCallManager/2026-01-15/SDL001_100_000123~h20260115T093000250+0100.txt"
+                }
+            },
+            "message": "synthetic head record",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-01-15T23:10:00Z",
+            "cisco_cucm": {
+                "cluster": "cluster1",
+                "node": "cucm-pub",
+                "sdl": {
+                    "file_number": 123,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.002",
+                    "signal_number": 1,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-01-20T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00000001.002 |00:10:00.000 |AppInfo  |synthetic record after midnight",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000123.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/cluster1/cucm-pub/CiscoCallManager/2026-01-15/SDL001_100_000123~h20260115T093000250+0100.txt"
+                }
+            },
+            "message": "synthetic record after midnight",
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

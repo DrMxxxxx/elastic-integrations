@@ -1,0 +1,186 @@
+{
+    "events": [
+        {
+            "message": "EnvProcessCdr::write CMR record 2,1,100,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=2,100",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00000001.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "EnvProcessCdr::write CMR record 2,1,101,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=3,100",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00000002.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "EnvProcessCdr::write CMR record 2,1,102,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=7,100",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00000003.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "EnvProcessCdr::write CMR record 2,1,103,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=8,100",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00000004.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "EnvProcessCdr::write CMR record 2,1,104,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=0,20",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00000005.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "EnvProcessCdr::write CMR record 2,1,105,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=1,20",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00000006.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "EnvProcessCdr::write CMR record 2,1,106,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=3,19",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00000007.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "EnvProcessCdr::write CMR record 2,1,107,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=2,10",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00000008.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "EnvProcessCdr::write CMR record 2,1,108,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=3,10",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00000009.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "EnvProcessCdr::write CMR record 2,1,109,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=4,10",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00000010.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "EnvProcessCdr::write CMR record 2,1,110,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;MLQK=4.5,100",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00000011.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "EnvProcessCdr::write CMR record 2,1,111,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=1",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00000012.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "EnvProcessCdr::write CMR record 2,1,112,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=0,0",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00000013.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "EnvProcessCdr::write CMR record 2,1,113,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,100",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00000014.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        }
+    ]
+}

@@ -1,0 +1,106 @@
+{
+    "events": [
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 GMT :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 WET :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 WEST :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 CET :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 CEST :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 EET :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 EEST :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 +05:30 :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 -0800 :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 +0000 :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 -03:30 :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 +1400 :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 +14:59 :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 -14:59 :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 +00:00 :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>Nov 14 2026 12:00:00.000 -09:00 :  %UC_CALLMANAGER-3-DeviceUnregistered: z",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        }
+    ]
+}

@@ -1,0 +1,26 @@
+{
+    "events": [
+        {
+            "message": "garbage",
+            "event": {
+                "created": "2025-01-31T23:59:59.999+02:00"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "garbage",
+            "event": {
+                "created": "2024-02-29T00:00:00.001Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        }
+    ]
+}

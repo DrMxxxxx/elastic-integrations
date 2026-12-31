@@ -1,0 +1,36 @@
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: cluster
+      type: keyword
+      description: Cluster name, set in the policy.
+    - name: node
+      type: keyword
+      description: Node that the service runs on (the host name that CUCM reports).
+    - name: ast
+      type: group
+      fields:
+        - name: server
+          type: keyword
+          description: The server that answered the CUCM metrics request, publisher or fallback.
+    - name: service
+      type: group
+      fields:
+        - name: name
+          type: keyword
+          description: Name of the service. The value _error marks an error event.
+        - name: running
+          type: long
+          description: 1 if the service is started (code 1), 0 if it is stopped (code 0). Not set for any other code.
+        - name: status
+          type: keyword
+          description: "Status of the service as RTMT shows it: Stopped (code 0), Started (1), Not activated (2), Stopping (3), Starting (4), Stopped by admin (5), else code_<n> with the code of CUCM."
+        - name: uptime
+          type: long
+          description: Seconds since the service started (ElapsedTime of CUCM, up to 30 s old). Set only for a started service.
+        - name: collected_at
+          type: date
+          description: Time of the summary that CUCM answered with, which is a cache of about 30 s. Not the time of the poll.
+    - name: unconverted_fields
+      type: keyword
+      description: Fields whose value could not be converted to the mapped type. The value was removed, and the record has the tag cucm_value_not_converted.

@@ -1,0 +1,4 @@
+# The tag of the input event is the one of the CEL program (the common config would replace it).
+fields:
+  tags:
+    - cucm_alert_detail_failed

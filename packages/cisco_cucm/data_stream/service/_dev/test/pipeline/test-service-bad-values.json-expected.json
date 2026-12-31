@@ -1,0 +1,414 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-bad-01",
+                "service": {
+                    "collected_at": "2026-11-06T21:20:00Z",
+                    "name": "StatusWord"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.service.status"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-bad-02",
+                "service": {
+                    "collected_at": "2026-11-06T21:20:00Z",
+                    "name": "StatusEmpty"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.service.status"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-bad-03",
+                "service": {
+                    "collected_at": "2026-11-06T21:20:00Z",
+                    "name": "StatusTenDigits"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.service.status"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-bad-04",
+                "service": {
+                    "collected_at": "2026-11-06T21:20:00Z",
+                    "name": "StatusNineDigits",
+                    "status": "code_100000000"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-bad-05",
+                "service": {
+                    "collected_at": "2026-11-06T21:20:00Z",
+                    "name": "StatusMinus",
+                    "status": "code_-3"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-bad-06",
+                "service": {
+                    "collected_at": "2026-11-06T21:20:00Z",
+                    "name": "ElapsedWord",
+                    "running": 1,
+                    "status": "Started"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.service.uptime"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-bad-07",
+                "service": {
+                    "collected_at": "2026-11-06T21:20:00Z",
+                    "name": "ElapsedEmpty",
+                    "running": 1,
+                    "status": "Started"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.service.uptime"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-bad-08",
+                "service": {
+                    "collected_at": "2026-11-06T21:20:00Z",
+                    "name": "ElapsedNegative",
+                    "running": 1,
+                    "status": "Started"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.service.uptime"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-bad-09",
+                "service": {
+                    "collected_at": "2026-11-06T21:20:00Z",
+                    "name": "ElapsedSixteenDigits",
+                    "running": 1,
+                    "status": "Started"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.service.uptime"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-bad-10",
+                "service": {
+                    "collected_at": "2026-11-06T21:20:00Z",
+                    "name": "ElapsedFifteenDigits",
+                    "running": 1,
+                    "status": "Started",
+                    "uptime": 123456789012345
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-bad-11",
+                "service": {
+                    "name": "TimestampWord",
+                    "running": 1,
+                    "status": "Started",
+                    "uptime": 5
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.service.collected_at"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-bad-12",
+                "service": {
+                    "name": "TimestampThirteenDigits",
+                    "running": 0,
+                    "status": "Stopped"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.service.collected_at"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-bad-13",
+                "service": {
+                    "collected_at": "5138-11-16T09:46:39Z",
+                    "name": "TimestampElevenDigits",
+                    "running": 0,
+                    "status": "Stopped"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-bad-14",
+                "service": {
+                    "name": "BothBad",
+                    "running": 1,
+                    "status": "Started"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.service.uptime",
+                    "cisco_cucm.service.collected_at"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        }
+    ]
+}

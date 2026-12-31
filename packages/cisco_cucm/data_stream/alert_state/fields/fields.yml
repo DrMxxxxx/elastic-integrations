@@ -1,0 +1,56 @@
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: cluster
+      type: keyword
+      dimension: true
+      description: Cluster name, set in the policy.
+    - name: ast
+      type: group
+      fields:
+        - name: server
+          type: keyword
+          description: The server that answered the CUCM metrics request, publisher or fallback.
+    - name: alert
+      type: group
+      fields:
+        - name: name
+          type: keyword
+          dimension: true
+          description: Alert identifier (AlertID). The value _error marks an error event.
+        - name: display_name
+          type: keyword
+          description: Display name of the alert. If CUCM sends none or an empty one, the value of cisco_cucm.alert.name. Not set on an error event.
+        - name: group
+          type: keyword
+          description: Group of the alert.
+        - name: triggered
+          type: long
+          metric_type: gauge
+          description: 1 if the alert is triggered, else 0.
+        - name: within_safe_range
+          type: long
+          metric_type: gauge
+          description: 1 if the monitored value is within the safe range, else 0. Not set if CUCM reports -1 (not applicable).
+        - name: enabled
+          type: long
+          metric_type: gauge
+          description: 1 if the alert is enabled, else 0.
+        - name: last_triggered
+          type: date
+          description: Time the alert was last triggered. Not set if it never was.
+        - name: last_cleared
+          type: date
+          description: Time the alert was last cleared by the system. Not set if it never was.
+        - name: node
+          type: keyword
+          description: Node of the last trigger, the first NodeID of the alert detail (GetAlertDetail), as CUCM writes it (the FQDN). Not set for a cluster-wide alert, an alert that is not triggered, or if the detail could not be read.
+        - name: description
+          type: match_only_text
+          description: Detail text of the alert (GetAlertDetail), without leading and trailing white space. Not set if the detail could not be read.
+    - name: node
+      type: keyword
+      description: Node of the last trigger of the alert, the same value as cisco_cucm.alert.node. Not set if the alert has no node.
+    - name: unconverted_fields
+      type: keyword
+      description: Fields whose value could not be converted to the mapped type. The value was removed, and the record has the tag cucm_value_not_converted.

@@ -1,0 +1,267 @@
+# Rules of the AST mock (stream http-server). The first matching rule wins. All values are invented.
+rules:
+  # GetAlertSummaryList with the credentials of the system test. Another user name or password gets no
+  # match and so HTTP 404, which the program turns into an error event: the test then sees one document and fails.
+  # The header is "Basic " and base64("example-user:example-pass").
+  - path: /ast/AstIsapi.dll
+    methods: ["GET"]
+    query_params:
+      GetAlertSummaryList: ""
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        # Three alerts: a triggered one with both times, a triggered one with spaces and colons in its AlertID and a never
+        # cleared one, and one with IsWithinSafeRange -1 (not applicable) and no times. The two triggered ones get a
+        # GetAlertDetail request each (the rules below).
+        body: |-
+          <?xml version="1.0"?><GetAlertSummaryListReply ReturnCode="0" CollectingRate="30"><AlertSummaryList><AlertSummary AlertID="ServerDown" DisplayName="Server Down" IsTriggered="1" IsWithinSafeRange="0" TimeStamp="1700000000000" SystemClearedTimeStamp="1700000100000" Group="System" IsEnabled="1" IsUserDefined="0" Action="Default"/><AlertSummary AlertID="Example Service:EXAMPLECATALOG:ExampleAlarm" DisplayName="Example Alarm" IsTriggered="1" IsWithinSafeRange="0" TimeStamp="1700000200000" SystemClearedTimeStamp="-1" Group="CallManager" IsEnabled="1" IsUserDefined="0" Action="Default"/><AlertSummary AlertID="CallProcessingNodeCpuPegging" DisplayName="Call Processing Node CPU Pegging" IsTriggered="0" IsWithinSafeRange="-1" TimeStamp="-1" SystemClearedTimeStamp="-1" Group="CallManager" IsEnabled="0" IsUserDefined="0" Action="Default"/></AlertSummaryList></GetAlertSummaryListReply>
+  # GetAlertDetail of the alert_state system test, one rule per triggered alert of the list above. The Name must
+  # arrive decoded: the AlertID with spaces and colons is sent URL-encoded by the program. ServerDown gets an AST
+  # error (ReturnCode 1), so the document has no node and the tag cucm_alert_detail_failed; the other one gets its node.
+  - path: /ast/AstIsapi.dll
+    methods: ["GET"]
+    query_params:
+      GetAlertDetail: ""
+      Name: "Example Service:EXAMPLECATALOG:ExampleAlarm"
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0"?><GetAlertDetailReply ReturnCode="0" CollectingRate="30"><AlertDetail Value="At Thu Dec 03 08:03:52 CET 2026 on node , the following ExampleAlarm events generated: &#010;AppID : Example Tool&#010;ClusterID : &#010;NodeID : cucm-sub1.example.com&#010; TimeStamp : Thu Dec 03 08:02:59 CET 2026"/></GetAlertDetailReply>
+  - path: /ast/AstIsapi.dll
+    methods: ["GET"]
+    query_params:
+      GetAlertDetail: ""
+      Name: "ServerDown"
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0"?><GetAlertDetailReply ReturnCode="1" ErrorCode="3" ErrorMessage="Example failure"/>
+  # GetAlertLog, the pages of the alert_log system test. The rules answer in this order:
+  #   poll 1: initial request -> page 1 (3 entries, StateId 1669); follow-up 1669 -> page 2 (2 entries, 1670);
+  #           follow-up 1670 -> an empty page (answer 1 of that rule).
+  #   poll 2: follow-up 1670 -> page 3 (answer 2 of that rule: ExampleAlarm again, byte for byte the same entry as in
+  #           page 1, and one new entry, StateId 1671); follow-up 1671 -> an empty page.
+  # 7 entries are published, 6 are different: the repeated entry must get the ID of the first one, and the
+  # second store of it is refused by the data stream. The cursor must survive from poll 1 to poll 2: a program that
+  # lost it would send a second initial request, and the second answer to that request (a page with one more,
+  # different entry) would make it 7. The mock cycles through the answers of a rule and starts again at the first.
+  - path: /ast/AstIsapi.dll
+    methods: ["GET"]
+    query_params:
+      GetAlertLog: ""
+      IsInitialRequest: "1"
+      StateInfo: ""
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0" ?><GetAlertLogReply ReturnCode="0" CollectingRate="30"><StateInfo NodeId="192.0.2.10" LoggerStartTime="1700000000108" IsFirstQuery="false" StateId="1669"/><AlertLogList><AlertLog Name="CriticalServiceDown" TimeStamp="1700000420782" Severity="2" Node="cucm-pub" Description=" Service operational status is DOWN. Service Name:Example Service" AlertSentTo="admin@example.com" AlertGroupID="System"/><AlertLog Name="LowAvailableVirtualMemory" TimeStamp="1700000500000" Severity="3" Node="cucm-pub" Description=" Available virtual memory is below the threshold." AlertSentTo="" AlertGroupID="System"/><AlertLog Name="ExampleAlarm" TimeStamp="1700000600000" Severity="1" Node="cucm-sub1" Description=" Example alarm text." AlertSentTo="" AlertGroupID="CallManager"/></AlertLogList></GetAlertLogReply>
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0" ?><GetAlertLogReply ReturnCode="0" CollectingRate="30"><StateInfo NodeId="192.0.2.10" LoggerStartTime="1700000000108" IsFirstQuery="false" StateId="1669"/><AlertLogList><AlertLog Name="SyslogSeverityMatchFound" TimeStamp="1700001000000" Severity="4" Node="cucm-sub1" Description=" Syslog message matched." AlertSentTo="" AlertGroupID="System"/></AlertLogList></GetAlertLogReply>
+  - path: /ast/AstIsapi.dll
+    methods: ["GET"]
+    query_params:
+      GetAlertLog: ""
+      IsInitialRequest: "0"
+      StateInfo: '<StateInfo NodeId="192.0.2.10" LoggerStartTime="1700000000108" StateId="1669"/>'
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0" ?><GetAlertLogReply ReturnCode="0" CollectingRate="30"><StateInfo NodeId="192.0.2.10" LoggerStartTime="1700000000108" IsFirstQuery="false" StateId="1670"/><AlertLogList><AlertLog Name="CoreDumpFileFound" TimeStamp="1700000700000" Severity="2" Node="cucm-sub1" Description=" A core dump file was found." AlertSentTo="" AlertGroupID="System"/><AlertLog Name="SyslogSeverityMatchFound" TimeStamp="1700000800000" Severity="4" Node="cucm-pub" Description=" Syslog message matched." AlertSentTo="" AlertGroupID="System"/></AlertLogList></GetAlertLogReply>
+  - path: /ast/AstIsapi.dll
+    methods: ["GET"]
+    query_params:
+      GetAlertLog: ""
+      IsInitialRequest: "0"
+      StateInfo: '<StateInfo NodeId="192.0.2.10" LoggerStartTime="1700000000108" StateId="1670"/>'
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0" ?><GetAlertLogReply ReturnCode="0" CollectingRate="30"><StateInfo NodeId="192.0.2.10" LoggerStartTime="1700000000108" IsFirstQuery="false" StateId="1670"/><AlertLogList></AlertLogList></GetAlertLogReply>
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0" ?><GetAlertLogReply ReturnCode="0" CollectingRate="30"><StateInfo NodeId="192.0.2.10" LoggerStartTime="1700000000108" IsFirstQuery="false" StateId="1671"/><AlertLogList><AlertLog Name="ExampleAlarm" TimeStamp="1700000600000" Severity="1" Node="cucm-sub1" Description=" Example alarm text." AlertSentTo="" AlertGroupID="CallManager"/><AlertLog Name="ServerDown" TimeStamp="1700000900000" Severity="0" Node="cucm-sub1" Description=" Server is DOWN." AlertSentTo="" AlertGroupID="System"/></AlertLogList></GetAlertLogReply>
+  - path: /ast/AstIsapi.dll
+    methods: ["GET"]
+    query_params:
+      GetAlertLog: ""
+      IsInitialRequest: "0"
+      StateInfo: '<StateInfo NodeId="192.0.2.10" LoggerStartTime="1700000000108" StateId="1671"/>'
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0" ?><GetAlertLogReply ReturnCode="0" CollectingRate="30"><StateInfo NodeId="192.0.2.10" LoggerStartTime="1700000000108" IsFirstQuery="false" StateId="1671"/><AlertLogList></AlertLogList></GetAlertLogReply>
+  # ---- system and service streams (all values invented) ----------------------------------------------
+  # Node discovery: the cluster has two nodes. The names are PerfMon host names: the program never connects to them,
+  # every request goes to the mock, which is the publisher. FQDN is not used.
+  - path: /ast/ASTIsapi.dll
+    methods: ["GET"]
+    query_params:
+      GetClusterInfoList: ""
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0"?><GetClusterInformationListReply ReturnCode="0"><NodeList><Node HostName="cucm-ast-mock" FQDN="cucm-ast-mock.example.com"/><Node HostName="cucm-sub-mock" FQDN="cucm-sub-mock.example.com"/></NodeList></GetClusterInformationListReply>
+  # PerfMon session of the system stream. The program opens the session in poll 1 (open, two perfmonListInstance, one
+  # perfmonAddCounter) and collects nothing, discards the first collect (poll 2) and publishes from the second collect on
+  # (poll 3). The rules answer every request the same way, so they can be repeated for any number of polls. The handle
+  # is a lowercase UUID, as on the lab.
+  - path: /perfmonservice2/services/PerfmonService
+    methods: ["POST"]
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+      SOAPAction: '"http://schemas.cisco.com/ast/soap/action/#PerfmonPort#perfmonOpenSession"'
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0" encoding="UTF-8"?><soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><soapenv:Body><ns1:perfmonOpenSessionResponse xmlns:ns1="http://perfmonservice2.ccm.cisco.com"><ns1:perfmonOpenSessionReturn xsi:type="xsd:string">11111111-aaaa-4bbb-8ccc-000000000001</ns1:perfmonOpenSessionReturn></ns1:perfmonOpenSessionResponse></soapenv:Body></soapenv:Envelope>
+  # The Partition object has one instance, Cisco SIP has none (an object with no instance adds no counter).
+  - path: /perfmonservice2/services/PerfmonService
+    methods: ["POST"]
+    request_body: '/Partition/'
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+      SOAPAction: '"http://schemas.cisco.com/ast/soap/action/#PerfmonPort#perfmonListInstance"'
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0" encoding="UTF-8"?><soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><soapenv:Body><ns1:perfmonListInstanceResponse xmlns:ns1="http://perfmonservice2.ccm.cisco.com"><ns1:perfmonListInstanceReturn><ns1:Name>Active</ns1:Name></ns1:perfmonListInstanceReturn></ns1:perfmonListInstanceResponse></soapenv:Body></soapenv:Envelope>
+  - path: /perfmonservice2/services/PerfmonService
+    methods: ["POST"]
+    request_body: '/Cisco SIP/'
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+      SOAPAction: '"http://schemas.cisco.com/ast/soap/action/#PerfmonPort#perfmonListInstance"'
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0" encoding="UTF-8"?><soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><soapenv:Body><ns1:perfmonListInstanceResponse xmlns:ns1="http://perfmonservice2.ccm.cisco.com"/></soapenv:Body></soapenv:Envelope>
+  - path: /perfmonservice2/services/PerfmonService
+    methods: ["POST"]
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+      SOAPAction: '"http://schemas.cisco.com/ast/soap/action/#PerfmonPort#perfmonAddCounter"'
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0" encoding="UTF-8"?><soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><soapenv:Body><ns1:perfmonAddCounterResponse xmlns:ns1="http://perfmonservice2.ccm.cisco.com"/></soapenv:Body></soapenv:Envelope>
+  - path: /perfmonservice2/services/PerfmonService
+    methods: ["POST"]
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+      SOAPAction: '"http://schemas.cisco.com/ast/soap/action/#PerfmonPort#perfmonRemoveCounter"'
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0" encoding="UTF-8"?><soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><soapenv:Body><ns1:perfmonRemoveCounterResponse xmlns:ns1="http://perfmonservice2.ccm.cisco.com"/></soapenv:Body></soapenv:Envelope>
+  # The counters come in an order of their own, not the order of the request: the program matches by name.
+  - path: /perfmonservice2/services/PerfmonService
+    methods: ["POST"]
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+      SOAPAction: '"http://schemas.cisco.com/ast/soap/action/#PerfmonPort#perfmonCollectSessionData"'
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0" encoding="UTF-8"?><soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><soapenv:Body><ns1:perfmonCollectSessionDataResponse xmlns:ns1="http://perfmonservice2.ccm.cisco.com"><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-ast-mock\Processor(_Total)\% CPU Time</ns1:Name><ns1:Value>37</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-ast-mock\Memory\% VM Used</ns1:Name><ns1:Value>12</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-ast-mock\Memory\% Mem Used</ns1:Name><ns1:Value>88</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-ast-mock\Partition(Active)\% Used</ns1:Name><ns1:Value>63</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-ast-mock\Cisco CallManager\RegisteredHardwarePhones</ns1:Name><ns1:Value>120</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-ast-mock\Cisco CallManager\CallsActive</ns1:Name><ns1:Value>4</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-ast-mock\Cisco CallManager\CallsCompleted</ns1:Name><ns1:Value>900</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-ast-mock\Cisco CallManager\CallsAttempted</ns1:Name><ns1:Value>910</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-ast-mock\Number of Replicates Created and State of Replication(ReplicateCount)\Replicate_State</ns1:Name><ns1:Value>2</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-sub-mock\Processor(_Total)\% CPU Time</ns1:Name><ns1:Value>37</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-sub-mock\Memory\% VM Used</ns1:Name><ns1:Value>12</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-sub-mock\Memory\% Mem Used</ns1:Name><ns1:Value>88</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-sub-mock\Partition(Active)\% Used</ns1:Name><ns1:Value>63</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-sub-mock\Cisco CallManager\RegisteredHardwarePhones</ns1:Name><ns1:Value>120</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-sub-mock\Cisco CallManager\CallsActive</ns1:Name><ns1:Value>4</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-sub-mock\Cisco CallManager\CallsCompleted</ns1:Name><ns1:Value>900</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-sub-mock\Cisco CallManager\CallsAttempted</ns1:Name><ns1:Value>910</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn><ns1:perfmonCollectSessionDataReturn><ns1:Name>\\cucm-sub-mock\Number of Replicates Created and State of Replication(ReplicateCount)\Replicate_State</ns1:Name><ns1:Value>2</ns1:Value><ns1:CStatus>0</ns1:CStatus></ns1:perfmonCollectSessionDataReturn></ns1:perfmonCollectSessionDataResponse></soapenv:Body></soapenv:Envelope>
+  - path: /perfmonservice2/services/PerfmonService
+    methods: ["POST"]
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+      SOAPAction: '"http://schemas.cisco.com/ast/soap/action/#PerfmonPort#perfmonCloseSession"'
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0" encoding="UTF-8"?><soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><soapenv:Body><ns1:perfmonCloseSessionResponse xmlns:ns1="http://perfmonservice2.ccm.cisco.com"/></soapenv:Body></soapenv:Envelope>
+  # Service status of the service stream: two hosts with three services each, one of them stopped. A service in
+  # code 2 shows the unconfirmed codes. The summary time is epoch seconds.
+  - path: /ast/ASTIsapi.dll
+    methods: ["GET"]
+    query_params:
+      GetPreCannedInfo: ""
+      Items: "getServiceInfoRequest"
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0"?><PreCannedReplies ReturnCode="0" CollectingRate="30"><getServiceInfoReply ReturnCode="0" ErrorMessage="" Timestamp="1700000000" NumOfHosts="2"><Host Name="cucm-ast-mock" ReturnCode="0" ErrorMessage=""><Service ServiceName="Example Service A" ServiceStatus="1" ElapsedTime="86400"/><Service ServiceName="Example Service B" ServiceStatus="1" ElapsedTime="3600"/><Service ServiceName="Example Service C" ServiceStatus="0" ElapsedTime="0"/></Host><Host Name="cucm-sub-mock" ReturnCode="0" ErrorMessage=""><Service ServiceName="Example Service A" ServiceStatus="1" ElapsedTime="7200"/><Service ServiceName="Example Service B" ServiceStatus="2" ElapsedTime="0"/><Service ServiceName="Example Service C" ServiceStatus="0" ElapsedTime="0"/></Host></getServiceInfoReply></PreCannedReplies>
+  # Device inventory of the device stream (all values invented): ListDeviceInfo gives the model names, QueryDevicePort the
+  # devices of both nodes. TRUNK_A is reported by both nodes (a SIP trunk), so the reply holds 6 records of 5 distinct names, and
+  # TotalDevices counts records. Names, addresses (192.0.2.0/24, documentation range) and users are made up.
+  - path: /ast/ASTIsapi.dll
+    methods: ["GET"]
+    query_params:
+      ListDeviceInfo: ""
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0"?><ListDeviceInfoReply ReturnCode="0"><Cluster Name="example-cluster"><DeviceModel Id="100" Name="Example Phone 100"/><DeviceModel Id="200" Name="Example SIP Trunk"/></Cluster></ListDeviceInfoReply>
+  - path: /ast/ASTIsapi.dll
+    methods: ["GET"]
+    query_params:
+      "QueryDevicePort?DeviceName": "*"
+      NodeName: ""
+    request_headers:
+      Authorization: "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcw=="
+    responses:
+      - status_code: 200
+        headers:
+          Content-Type: ["text/xml"]
+        body: |-
+          <?xml version="1.0"?><DeviceReply ReturnCode="0" TotalDevices="6"><ReplyNode Name="cucm-ast-mock"><Device Name="SEP0000000000A1" Type="1" Model="100" Status="1" StatusReason="0" TimeStamp="1700000000" IpAddress="192.0.2.11" ActiveLoadId="LOAD-A" LoginUserId="user-a"/><Device Name="SEP0000000000A2" Type="1" Model="100" Status="2" StatusReason="13" TimeStamp="1700000100" IpAddress="192.0.2.12" ActiveLoadId="LOAD-B"/><Device Name="TRUNK_A" Type="8" Model="200" Status="1" StatusReason="0" TimeStamp="1700000200"/></ReplyNode><ReplyNode Name="cucm-sub-mock"><Device Name="SEP0000000000A3" Type="1" Model="999" Status="3" TimeStamp="1700000300" IpAddress="192.0.2.13"/><Device Name="TRUNK_A" Type="8" Model="200" Status="2" StatusReason="0" TimeStamp="1700000400"/><Device Name="TRUNK_B" Type="8" Model="200" Status="2" StatusReason="0" TimeStamp="1700000500"/></ReplyNode></DeviceReply>

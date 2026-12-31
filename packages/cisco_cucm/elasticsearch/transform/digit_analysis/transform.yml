@@ -1,0 +1,146 @@
+# Runs as the installing user (_meta.run_as_kibana_system: false), because kibana_system has no privileges on the cisco_cucm
+# indices. Skips the cold and frozen tiers, which are slow searchable storage while dashboards need current data.
+# One document per digit analysis: the Call Detail dashboard shows it. CUCM writes one analysis as four records of the
+# dna stream (kind in cisco_cucm.dna.record: request, match, mode, result) that share the SDL signal number, so a pivot merges them;
+# a latest transform could not.
+# - Group: cluster, node, signal number and the hour of the record (cisco_cucm.dna_hour, not cisco_cucm.dna.hour, because cisco_cucm.dna is
+#   the object of the scripted metric and a name cannot be an object and a field). The signal number is counted per node and repeats
+#   after a restart of the node, so the hour limits a clash to one hour. Known leftover: an analysis whose records lie on
+#   both sides of an hour boundary becomes two documents. No process or file number is in the key, because the four
+#   records of one analysis can come from different files.
+# - Values: per kind the newest record (later @timestamp; on the same millisecond the larger text of cisco_cucm.sdl.sequence,
+#   compared as text, not as a number, so 1000.10 sorts before 1000.9: a rare leftover). A scripted metric builds the
+#   object cisco_cucm.dna with the source names without the prefix cisco_cucm.dna. It reads a field only if the backing index maps it
+#   (doc.containsKey), because older dna indices can lack a field. alternate_matches is not copied, and the partition lists
+#   only as the text in search order (_ordered), because the keyword arrays are sorted and have lost the order.
+# - cisco_cucm.call_identifier is set on the request record only, so the max of the group is the one value of the analysis.
+# - @timestamp is the earliest record of the analysis, the start of the request.
+# - Continuous: a checkpoint reads the analyses that have documents with a new event.ingested and builds only these again.
+# - retention_policy 7 days on @timestamp, so the transform index stays small; the dna stream itself has no forced retention.
+# - Documents with error.message (pipeline failures) are skipped, because they have no fields to group on.
+description: One document per digit analysis (cluster, node, SDL signal number and hour) of logs-cisco_cucm.dna-*, with the request, match, mode and result records merged.
+source:
+  index:
+    - "logs-cisco_cucm.dna-*"
+  query:
+    bool:
+      must_not:
+        - exists:
+            field: error.message
+        - terms:
+            _tier: [data_frozen, data_cold]
+dest:
+  index: "logs-cisco_cucm_latest.digit_analysis-1"
+  aliases:
+    - alias: "logs-cisco_cucm_latest.digit_analysis"
+      move_on_creation: true
+pivot:
+  group_by:
+    cisco_cucm.cluster:
+      terms:
+        field: cisco_cucm.cluster
+    cisco_cucm.node:
+      terms:
+        field: cisco_cucm.node
+    cisco_cucm.sdl.signal_number:
+      terms:
+        field: cisco_cucm.sdl.signal_number
+    cisco_cucm.dna_hour:
+      date_histogram:
+        field: "@timestamp"
+        fixed_interval: 1h
+  aggregations:
+    "@timestamp":
+      min:
+        field: "@timestamp"
+    cisco_cucm.call_identifier:
+      max:
+        field: cisco_cucm.call_identifier
+    cisco_cucm.dna:
+      scripted_metric:
+        init_script: |
+          // Kind of record (request, match, mode or result) -> its newest record.
+          state.kinds = new HashMap();
+        map_script: |
+          // Painless functions cannot see doc, so it is passed in.
+          def read(def doc, String name) {
+            if (doc.containsKey(name) == false || doc[name].size() == 0) {
+              return null;
+            }
+            return doc[name].value;
+          }
+          String kind = read(doc, 'cisco_cucm.dna.record');
+          if (kind != 'request' && kind != 'match' && kind != 'mode' && kind != 'result') {
+            return;
+          }
+          long stamp = doc['@timestamp'].value.toInstant().toEpochMilli();
+          // The tie on the same millisecond compares the text of the sequence, not a number.
+          String sequence = read(doc, 'cisco_cucm.sdl.sequence');
+          sequence = sequence == null ? '' : sequence;
+          def kept = state.kinds.get(kind);
+          if (kept != null && (stamp < kept.get('stamp') || (stamp == kept.get('stamp') && sequence.compareTo(kept.get('sequence')) <= 0))) {
+            return;
+          }
+          // Name in the analysis document and in the source (below cisco_cucm.dna.).
+          List names = [
+            'request.calling', 'request.dialed',
+            'match.calling', 'match.fully_qualified_calling', 'match.dialed', 'match_mode',
+            'partition_search_space_ordered', 'tod_filtered_partition_search_space_ordered',
+            'dialing_pattern', 'dialing_partition', 'pattern_type', 'callable_end_point_name', 'route_block_flag',
+            'potential_matches', 'pretransform_calling_party_number', 'calling_party_number',
+            'pretransform_digit_string', 'collected_digits',
+            'translation_pattern_details.dialing_pattern', 'translation_pattern_details.dialing_partition',
+            'translation_pattern_details.pretransform_digit_string', 'translation_pattern_details.collected_digits',
+            'translation_pattern_details.pretransform_calling_party_number', 'translation_pattern_details.calling_party_number'
+          ];
+          Map row = new HashMap();
+          row.put('stamp', stamp);
+          row.put('sequence', sequence);
+          for (String name : names) {
+            def value = read(doc, 'cisco_cucm.dna.' + name);
+            if (value != null) {
+              row.put(name, value);
+            }
+          }
+          state.kinds.put(kind, row);
+        combine_script: |
+          return state;
+        reduce_script: |
+          // Merges the states of the shards: per kind the newest record (the tie compares the text of the sequence, not a
+          // number), then the values of the four kinds side by side.
+          Map newest = new HashMap();
+          for (def state : states) {
+            if (state == null) {
+              continue;
+            }
+            for (def entry : state.kinds.entrySet()) {
+              def kept = newest.get(entry.getKey());
+              def row = entry.getValue();
+              if (kept == null || row.get('stamp') > kept.get('stamp')
+                  || (row.get('stamp') == kept.get('stamp') && row.get('sequence').compareTo(kept.get('sequence')) > 0)) {
+                newest.put(entry.getKey(), row);
+              }
+            }
+          }
+          Map dna = new HashMap();
+          for (def row : newest.values()) {
+            dna.putAll(row);
+          }
+          dna.remove('stamp');
+          dna.remove('sequence');
+          return dna.isEmpty() ? null : dna;
+frequency: 1m
+sync:
+  time:
+    field: event.ingested
+    delay: 60s
+retention_policy:
+  time:
+    field: "@timestamp"
+    max_age: 7d
+settings:
+  unattended: true
+_meta:
+  managed: true
+  run_as_kibana_system: false
+  fleet_transform_version: 0.1.0

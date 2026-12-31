@@ -1,0 +1,1057 @@
+config_version: 2
+interval: {{escape_string interval}}
+resource.url: {{escape_string publisher_url}}
+resource.timeout: {{escape_string http_timeout}}
+{{#if ssl}}
+resource.ssl: {{ssl}}
+{{/if}}
+resource.tracer.enabled: {{enable_request_tracer}}
+resource.tracer.filename: "../../logs/cel/http-request-trace-*.ndjson"
+resource.tracer.maxbackups: 5
+{{#if proxy_url}}
+resource.proxy_url: {{escape_string proxy_url}}
+{{/if}}
+# No retry: in the CEL input, max_attempts is the number of retries, and 1 (or unset) switches the
+# retry client off. One retry cannot be configured. A retry on a PerfMon error would also spend more
+# of the rate limit of the server in use.
+resource.retry.max_attempts: 1
+# A poll sends at most 5 requests, so this only guards against a program error. The
+# real protection is the backoff of the program.
+resource.rate_limit.limit: 10
+resource.rate_limit.burst: 10
+# Largest accepted reply: 8 MiB (8 * 1024 * 1024 bytes). A reply is at most some tens of KB.
+resource.max_body_size: 8388608
+# One run per interval, no paging.
+max_executions: 1
+{{#contains "forwarded" tags}}
+# Keeps the Agent from adding the host.name of its own host to events that come from CUCM.
+publisher_pipeline.disable_host: true
+{{/contains}}
+{{#if tags}}
+tags:
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{/if}}
+{{#if processors}}
+processors:
+{{processors}}
+{{/if}}
+# The session handle is in the cursor. The credentials are given to the input and never enter the state.
+redact:
+  fields:
+    - cursor.perfmon
+auth.basic.user: {{escape_string username}}
+auth.basic.password: {{password}}
+# do_request does not add the Basic authentication of the input, so the SOAP calls add it themselves.
+# state.secret is always redacted and is not stored with the cursor.
+secret_state:
+  password: {{password}}
+# The patterns of the program. A URL is https:// and a host name, an IPv4 address or a bracketed IPv6
+# address, and an optional port from 1 to 65535; path, query and user information do not match. A node
+# is a host name, IPv4 address or bracketed IPv6 address without scheme, path or port.
+regexp:
+  https_origin: '^https://(([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)(\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)*|\[[0-9A-Fa-f:.]+\])(:([1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?$'
+  node_host: '^(([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)(\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)*|\[[0-9A-Fa-f:.]+\])$'
+  port_suffix: ':[0-9]{1,5}$'
+  uuid: '^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$'
+  host_prefix: '^\\\\[^\\]*\\'
+  path_host: '^\\\\[^\\]*'
+state:
+  publisher_url: {{escape_string publisher_url}}
+  username: {{escape_string username}}
+  interval: {{escape_string interval}}
+{{#if fallback_url}}
+  fallback_url: {{escape_string fallback_url}}
+{{/if}}
+{{#if nodes}}
+  nodes:
+{{#each nodes}}
+    - {{escape_string this}}
+{{/each}}
+{{/if}}
+  cluster: {{escape_string cluster_name}}
+program: |-
+  // PerfMon counters of every node of the cluster, read through one session on the publisher (the fallback
+  // server takes over when the publisher is unreachable). The program is a map of constants, then a chain of
+  // steps. Each step adds keys to the working map s, and the last step returns the state of the input, so s
+  // never reaches it. The steps are chained, not nested, because the CEL code style of the Elastic integration
+  // skills caps the nesting of .as( at 5.
+  // A map is evaluated whole, so a key that needs the reply of a call is in a later step than the call. The calls
+  // are made in levels from descriptors (operation, URL, body), one map per level: the return to the publisher, then
+  // the close of a stale session and the collect, then the open, then the remove of one member, then the list of its
+  // instances, then its add and the close of the fallback session. CEL has no functions, so the expression that sends a
+  // level is written once per level (six times). The replies are classified three times with the same chain of maps:
+  // the open and the collect before the member action, the remove because its result decides whether the lists are sent,
+  // and the lists and the add at the end. The close of a stale session is checked on its own, because it decides the open.
+  {
+    "cluster_endpoint": "/ast/ASTIsapi.dll?GetClusterInfoList",
+    "cluster_root": "GetClusterInformationListReply",
+    "max_nodes": 32,
+    // At most this many names are read from a node list, before the duplicates are removed.
+    "max_raw": 64,
+    "min_interval": "30s",
+    // system_latest drops a document after 15 minutes without a poll; 5m keeps the latest status through one failed poll (2 x 5m) plus the transform delay (30s sync delay + 30s frequency).
+    "max_interval": "5m",
+    "discovery_ok_s": 3600,
+    "discovery_retry_s": 300,
+    "min_status_retry": 500,
+    "replacement": "�",
+    // The node name of an event when a URL fails the check (it may hold user information).
+    "invalid_host": "unknown",
+    "throttle_prefix": "Exceeded allowed rate for Perfmon information",
+    "content_type": "text/xml; charset=utf-8",
+    "env_start": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:soap=\"http://schemas.cisco.com/ast/soap\"><soapenv:Header/><soapenv:Body>",
+    "env_end": "</soapenv:Body></soapenv:Envelope>",
+    "path": "/perfmonservice2/services/PerfmonService",
+    "perfmon_action": "\"http://schemas.cisco.com/ast/soap/action/#PerfmonPort#",
+    "invalid_handle_text": "Error=50",
+    // Where the handle of an opened session and the text of a fault are in a decoded reply.
+    "open_paths": ["Envelope.Body.perfmonOpenSessionResponse.perfmonOpenSessionReturn.#text", "Envelope.Body.perfmonOpenSessionResponse.perfmonOpenSessionReturn"],
+    "fault_paths": ["Envelope.Body.Fault.faultstring.#text", "Envelope.Body.Fault.faultstring"],
+    "collect_path": "Envelope.Body.perfmonCollectSessionDataResponse.perfmonCollectSessionDataReturn",
+    "list_path": "Envelope.Body.perfmonListInstanceResponse.perfmonListInstanceReturn",
+    // The numbers of the session in the cursor. A value that is not a number counts as 0.
+    "session_numbers": ["pub_failures", "next_pub_try", "last_open", "backoff_until", "backoff_s"],
+    // Session: one open per 5 minutes; the backoff after a throttle.
+    "open_interval_s": 300,
+    "backoff_first_s": 60,
+    "backoff_max_s": 600,
+    // Members: a member whose counters are bad for 15 minutes, or that is 24 hours old, is set up again.
+    "member_reset_s": 900,
+    "member_refresh_s": 86400,
+    "setup_retry_s": 300,
+    // Fallback: three failed polls in a row switch to the fallback, and one try per 15 minutes returns.
+    "fallback_after": 3,
+    "fallback_return_s": 900,
+    // Objects whose instances are listed when a node is set up. An object with no instance adds no counter.
+    "wild_objects": ["Partition", "Cisco SIP"],
+    // The fixed counter list. An instance of * is replaced by the instances of the object.
+    "groups": [
+      {"object": "Processor", "instance": "_Total", "counters": ["% CPU Time"]},
+      {"object": "Memory", "instance": "", "counters": ["% Mem Used", "% VM Used"]},
+      {"object": "Partition", "instance": "*", "counters": ["% Used"]},
+      {"object": "Cisco CallManager", "instance": "", "counters": ["CallsActive", "CallsAttempted", "CallsCompleted", "RegisteredHardwarePhones", "RegisteredOtherStationDevices"]},
+      {"object": "Cisco SIP", "instance": "*", "counters": ["CallsActive"]},
+      {"object": "Number of Replicates Created and State of Replication", "instance": "ReplicateCount", "counters": ["Replicate_State"]},
+    ],
+  }.as(c,
+    // 1. Settings. A trailing slash is tolerated and removed; anything else after the port is not.
+    // dyn() types the working map s as a map of dyn values in this step and the next one: with() would not accept the list bad otherwise.
+    dyn(
+      {
+        "publisher": state.publisher_url.trim_suffix("/"),
+        "fallback": state.?fallback_url.orValue("").trim_suffix("/"),
+        "t": int(now),
+        // do_request does not add the Basic authentication of the input, so it is set here; each call adds its SOAPAction.
+        // If the header cannot be built (a username or password that is not a string), try() keeps the error text, and every call
+        // that is sent has it as its reply and is not made.
+        "headers": try({"Content-Type": [c.content_type], "Authorization": ["Basic " + string(base64(state.username + ":" + state.secret.password))]}),
+        "cursor": (has(state.cursor) && type(state.cursor) == map) ? state.cursor : dyn({}),
+        "configured": has(state.nodes) && type(state.nodes) == list && size(state.nodes) > 0,
+      }
+    ).as(s,
+      // A setting that fails its check is named in bad, and then no call is made. The host of a URL names the events
+      // about that server; a URL that fails the check may hold user information, so its host never becomes a node name.
+      dyn(
+        s.with(
+          {
+            "bad": [
+              s.publisher.re_match("https_origin") ? "" : "publisher_url",
+              (s.fallback != "" && !s.fallback.re_match("https_origin")) ? "fallback_url" : "",
+              (try(duration(state.interval) >= duration(c.min_interval) && duration(state.interval) <= duration(c.max_interval)) == true) ? "" : "interval",
+            ].filter(name, name != ""),
+            "publisher_host": s.publisher.re_match("https_origin") ? (s.publisher.trim_prefix("https://").re_replace_all("port_suffix", "")) : c.invalid_host,
+            "fallback_host": s.fallback.re_match("https_origin") ? (s.fallback.trim_prefix("https://").re_replace_all("port_suffix", "")) : c.invalid_host,
+            "known": (!s.configured && "nodes" in s.cursor && type(s.cursor.nodes) == map) ? s.cursor.nodes : dyn({}),
+            "sess": ("perfmon" in s.cursor && type(s.cursor.perfmon) == map) ? s.cursor.perfmon : dyn({}),
+          }
+        )
+      )
+    ).as(s,
+      // 2. The node list: PerfMon host names, never call targets. A configured list replaces discovery.
+      // Discovery asks AST at most once per hour (after a failure, every 5 minutes) and keeps the last good list in the cursor.
+      (("next_try" in s.known) ? try(int(s.known.next_try)) : 0).as(next_try_raw,
+        ((type(next_try_raw) == int) ? next_try_raw : 0).as(next_try,
+          (size(s.bad) == 0 && !s.configured && (!("next_try" in s.known) || s.t >= next_try)).as(need,
+            s.with(
+              {
+                "next_try": next_try,
+                "need": need,
+                "d1": need ? try(get(s.publisher + c.cluster_endpoint)) : dyn(null),
+              }
+            )
+          )
+        )
+      )
+    ).as(s,
+      // The fallback is asked only after a transport error, a timeout or a 5xx of the publisher.
+      (s.need && (type(s.d1) == string || s.d1.StatusCode >= c.min_status_retry)).as(d1_failed,
+        s.with(
+          {
+            "d1_failed": d1_failed,
+            "d2": (d1_failed && s.fallback != "") ? try(get(s.fallback + c.cluster_endpoint)) : dyn(null),
+          }
+        )
+      )
+    ).as(s,
+      s.with(
+        {
+          "d_reply": !s.need ?
+            dyn(null)
+          : !s.d1_failed ?
+            s.d1
+          : (s.d2 == dyn(null)) ?
+            ((type(s.d1) == string) ? dyn(null) : s.d1)
+          : (s.d2 != dyn(null) && (type(s.d2) == string || s.d2.StatusCode >= c.min_status_retry)) ? dyn(null) : s.d2,
+        }
+      )
+    ).as(s,
+      s.with(
+        {
+          "d_doc": (s.d_reply != dyn(null) && s.d_reply.StatusCode == 200) ? try(s.d_reply.Body.to_valid_utf8(c.replacement).decode_xml()) : dyn(null),
+        }
+      )
+    ).as(s,
+      s.with(
+        {
+          "d_root": (
+            type(s.d_doc) == map && "doc" in s.d_doc && c.cluster_root in s.d_doc.doc &&
+            type(s.d_doc.doc[c.cluster_root]) == map
+          ) ? (s.d_doc.doc[c.cluster_root]) : dyn(null),
+        }
+      )
+    ).as(s,
+      (
+        s.d_root != dyn(null) && (!("ReturnCode" in s.d_root) || string(s.d_root.ReturnCode) == "0") &&
+        (!("ErrorCode" in s.d_root) || string(s.d_root.ErrorCode) == "0")
+      ).as(d_ok,
+        ((d_ok && "NodeList" in s.d_root && type(s.d_root.NodeList) == map && "Node" in s.d_root.NodeList) ? s.d_root.NodeList.Node : []).as(found,
+          s.with(
+            {
+              "d_ok": d_ok,
+              // The name of a node is its HostName. The FQDN is not used: the publisher knows its nodes by the short name.
+              "d_all": ((type(found) == map) ? [found] : ((type(found) == list) ? found : [])).map(x, type(x) == map,
+                {
+                  "name": ("HostName" in x && type(x.HostName) == string) ? x.HostName : "",
+                }
+              ),
+              // A configured entry that is not a host name is rejected like a discovered one.
+              "cfg_all": s.configured ? state.nodes.map(h, {"name": string(h)}) : dyn([]),
+            }
+          )
+        )
+      )
+    ).as(s,
+      s.d_all.filter(x, x.name != "" && x.name.re_match("node_host")).as(good,
+        s.with(
+          {
+            "d_good": good,
+            "d_bad": s.d_all.filter(x, !(x.name != "" && x.name.re_match("node_host"))),
+            "d_success": s.d_ok && size(good) > 0,
+          }
+        )
+      )
+    ).as(s,
+      // A host is monitored once, whatever the case of its name: the first entry of a host is kept.
+      front(s.d_good, c.max_raw).as(d_capped,
+        front(s.cfg_all.filter(x, x.name.re_match("node_host")), c.max_raw).as(cfg_valid,
+          s.with(
+            {
+              "d_unique": d_capped.transformList(i, x, !front(d_capped, i).exists(y, y.name.to_lower() == x.name.to_lower()), x),
+              "cfg_nodes": cfg_valid.transformList(i, x, !front(cfg_valid, i).exists(y, y.name.to_lower() == x.name.to_lower()), x),
+            }
+          )
+        )
+      )
+    ).as(s,
+      s.with(
+        {
+          "nodes_now": s.configured ?
+            (front(s.cfg_nodes, c.max_nodes))
+          : s.d_success ?
+            (front(s.d_unique, c.max_nodes))
+          : (
+            "list" in s.known && type(s.known.list) == list && s.known.list.all(n,
+              type(n) == map && "name" in n && type(n.name) == string
+            )
+          ) ?
+            s.known.list
+          :
+            [{"name": s.publisher_host}],
+          "rejected": s.configured ? s.cfg_all.filter(x, !x.name.re_match("node_host")) : (s.d_success ? s.d_bad : dyn([])),
+          "d_reason": !s.need ?
+            ""
+          : (s.d_reply == dyn(null)) ?
+            ("request failed: " + ((type(s.d1) == string) ? s.d1 : ("HTTP " + string(s.d1.StatusCode))) + ((s.d2 == dyn(null)) ? "" : ("; fallback: " + ((type(s.d2) == string) ? s.d2 : ("HTTP " + string(s.d2.StatusCode))))))
+          : (s.d_reply.StatusCode != 200) ?
+            ("HTTP " + string(s.d_reply.StatusCode))
+          : (type(s.d_doc) == string) ?
+            "reply is not valid XML"
+          : (s.d_root == dyn(null)) ?
+            "unexpected root element"
+          : !s.d_ok ?
+            "ReturnCode or ErrorCode is not 0"
+          : (size(s.d_good) == 0) ? "no usable node in the reply" : "",
+        }
+      )
+    ).as(s,
+      s.with(
+        {
+          "disc_problems": [
+            (s.d_reason != "") ? [{"code": "node_discovery_failed", "message": "GetClusterInfoList: " + s.d_reason}] : [],
+            s.rejected.map(x, {"code": "node_rejected", "message": (x.name == "") ? "node without HostName" : ("node not accepted as a host: " + x.name)}),
+            ((s.configured ? size(s.cfg_nodes) : (s.d_success ? size(s.d_unique) : 0)) > c.max_nodes) ?
+              [{"code": "node_limit", "message": "more than " + string(c.max_nodes) + " nodes, only the first " + string(c.max_nodes) + " are monitored"}]
+            :
+              [],
+          ].flatten(),
+          "nodes_cursor": s.configured ?
+            dyn({})
+          :
+            {
+              "list": s.nodes_now,
+              "next_try": s.need ? (s.d_success ? (s.t + c.discovery_ok_s) : (s.t + c.discovery_retry_s)) : s.next_try,
+            },
+          "targets": (size(s.bad) > 0) ? dyn([]) : s.nodes_now,
+        }
+      )
+    ).as(s,
+      // 3. The session from the last poll. What is read from the cursor is checked and cleaned here, so that no value
+      // of the stored session can fail a later step: an entry or number that is not what the program writes is left out.
+      s.with(
+        {
+          "wanted": s.targets.map(n, n.name.to_lower()),
+          "server": ("server" in s.sess && s.sess.server == "fallback" && s.fallback != "") ? "fallback" : "publisher",
+          "has_handle": "handle" in s.sess && type(s.sess.handle) == string && s.sess.handle.re_match("uuid"),
+          "members_in": ("members" in s.sess && type(s.sess.members) == map) ? s.sess.members : dyn({}),
+          "retry_in": ("retry" in s.sess && type(s.sess.retry) == map) ? s.sess.retry : dyn({}),
+          "num": zip(c.session_numbers, c.session_numbers.map(k, ((k in s.sess) ? try(int(s.sess[k])) : 0).as(v, (type(v) == int) ? v : 0))),
+        }
+      )
+    ).as(s,
+      keys(s.members_in).filter(k,
+        type(s.members_in[k]) == map && "name" in s.members_in[k] && (
+          type(s.members_in[k].name) == string || type(s.members_in[k].name) == int ||
+          type(s.members_in[k].name) == double || type(s.members_in[k].name) == bool
+        )
+      ).as(member_keys,
+        keys(s.retry_in).filter(k, type(try(int(s.retry_in[k]))) == int).as(retry_keys,
+          s.with(
+            {
+              "members": zip(
+                member_keys,
+                member_keys.map(k,
+                  s.members_in[k].as(m,
+                    {
+                      "name": string(m.name),
+                      "instances": zip(
+                        c.wild_objects,
+                        c.wild_objects.map(o,
+                          (
+                            "instances" in m && type(m.instances) == map && o in m.instances &&
+                            type(m.instances[o]) == list
+                          ) ? m.instances[o].filter(i, type(i) == string) : dyn([])
+                        )
+                      ),
+                      ?"warm": m[?"warm"],
+                      ?"counter_list": m[?"counter_list"],
+                      ?"added_at": ("added_at" in m && type(try(int(m.added_at))) == int) ? optional.of(int(m.added_at)) : optional.none(),
+                      ?"bad_since": ("bad_since" in m && type(try(int(m.bad_since))) == int) ? optional.of(int(m.bad_since)) : optional.none(),
+                    }
+                  )
+                )
+              ),
+              "retry": zip(retry_keys, retry_keys.map(k, int(s.retry_in[k]))),
+            }
+          )
+        )
+      )
+    ).as(s,
+      s.with(
+        {
+          "ret_replies": [
+            {
+              "send": size(s.bad) == 0 && s.server == "fallback" && s.t >= s.num.next_pub_try,
+              "operation": "perfmonOpenSession",
+              "url": s.publisher + c.path,
+              "body": "<soap:perfmonOpenSession/>",
+            },
+          ].map(q, q.send ? ((type(s.headers) == string) ? s.headers : try(post_request(q.url, c.content_type, c.env_start + q.body + c.env_end).with({"Header": s.headers.with({"SOAPAction": [c.perfmon_action + q.operation + "\""]})}).do_request())) : dyn(null)),
+        }
+      )
+    ).as(s,
+      ((type(s.ret_replies[0]) == map && s.ret_replies[0].StatusCode == 200) ? try(s.ret_replies[0].Body.to_valid_utf8(c.replacement).decode_xml()) : dyn(null)).as(decoded,
+        ((type(decoded) == map) ? decoded.doc.collate(c.open_paths) : dyn([])).as(found,
+          s.with(
+            {
+              "ret_handle": (size(found) > 0 && string(found[0]).re_match("uuid")) ? string(found[0]) : "",
+            }
+          )
+        )
+      )
+    ).as(s,
+      // The session in use for the rest of the poll: after a return it is the new one on the publisher, without members.
+      (s.ret_handle != "").as(ret_ok,
+        s.with(
+          {
+            "ret_ok": ret_ok,
+            "srv": ret_ok ? "publisher" : s.server,
+            "handle0": ret_ok ? s.ret_handle : (s.has_handle ? s.sess.handle : ""),
+            "stale0": ret_ok ?
+              false
+            :
+              s.has_handle && "stale" in s.sess && type(s.sess.stale) == bool &&
+              s.sess.stale,
+            "members0": ret_ok ? dyn({}) : s.members,
+            "retry0": ret_ok ? dyn({}) : s.retry,
+            "last_open0": ret_ok ? s.t : s.num.last_open,
+            "backoff_until0": ret_ok ? 0 : s.num.backoff_until,
+            "backoff_s0": ret_ok ? 0 : s.num.backoff_s,
+          }
+        )
+      )
+    ).as(s,
+      s.with(
+        {
+          "pm_url": ((s.srv == "fallback") ? s.fallback : s.publisher) + c.path,
+          "srv_host": (s.srv == "fallback") ? s.fallback_host : s.publisher_host,
+          "in_backoff": s.t < s.backoff_until0,
+          "next_backoff": (s.backoff_s0 > 0) ? (min(2 * s.backoff_s0, c.backoff_max_s)) : c.backoff_first_s,
+        }
+      )
+    ).as(s,
+      // 5. A session without a handle, or a stale one, is closed (best effort) and opened again, at most once per 5 minutes.
+      // The handles are checked against the UUID pattern before they are used, so they need no escaping in a SOAP body.
+      // With a session that has members the collect is one call for the whole cluster. The close and the collect never
+      // happen in the same poll, and neither happens in the poll after a return.
+      (size(s.bad) == 0 && !s.in_backoff && (s.handle0 == "" || s.stale0) && s.t - s.last_open0 >= c.open_interval_s).as(open_go,
+        s.with(
+          {
+            "open_go": open_go,
+            "level2": [
+              {
+                "send": open_go && s.stale0,
+                "operation": "perfmonCloseSession",
+                "url": s.pm_url,
+                "body": "<soap:perfmonCloseSession><soap:SessionHandle>" + s.handle0 + "</soap:SessionHandle></soap:perfmonCloseSession>",
+              },
+              {
+                "send": size(s.bad) == 0 && s.handle0 != "" && !s.stale0 && !s.in_backoff &&
+                size(s.members0) > 0,
+                "operation": "perfmonCollectSessionData",
+                "url": s.pm_url,
+                "body": "<soap:perfmonCollectSessionData><soap:SessionHandle>" + s.handle0 + "</soap:SessionHandle></soap:perfmonCollectSessionData>",
+              },
+            ].map(q, q.send ? ((type(s.headers) == string) ? s.headers : try(post_request(q.url, c.content_type, c.env_start + q.body + c.env_end).with({"Header": s.headers.with({"SOAPAction": [c.perfmon_action + q.operation + "\""]})}).do_request())) : dyn(null)),
+          }
+        )
+      )
+    ).as(s,
+      // A close that hit the rate limit ends the poll: no open now, backoff, the stale session stays.
+      (type(s.level2[0]) == map && s.level2[0].StatusCode == 500 && s.level2[0].Body.to_valid_utf8(c.replacement).contains_substr(c.throttle_prefix)).as(pre_throttled,
+        s.with(
+          {
+            "pre_throttled": pre_throttled,
+            "level3": [
+              {
+                "send": s.open_go && !pre_throttled,
+                "operation": "perfmonOpenSession",
+                "url": s.pm_url,
+                "body": "<soap:perfmonOpenSession/>",
+              },
+            ].map(q, q.send ? ((type(s.headers) == string) ? s.headers : try(post_request(q.url, c.content_type, c.env_start + q.body + c.env_end).with({"Header": s.headers.with({"SOAPAction": [c.perfmon_action + q.operation + "\""]})}).do_request())) : dyn(null)),
+          }
+        )
+      )
+    ).as(s,
+      // What each reply says: transport error or HTTP status, the fault text, the kind of fault, the code and
+      // text of the event, and the decoded body of a good reply. CEL has no functions, so the same chain of maps is
+      // used again for the replies of the member action.
+      [s.level2[0], s.level3[0], s.level2[1]].map(r,
+        {
+          "r": r,
+          "fault_dec": (type(r) == map && r.StatusCode != 200) ? try(r.Body.to_valid_utf8(c.replacement).decode_xml()) : dyn(null),
+          "good_dec": (type(r) == map && r.StatusCode == 200) ? try(r.Body.to_valid_utf8(c.replacement).decode_xml()) : dyn(null),
+        }
+      ).map(a, a.with({"fault_l": (type(a.fault_dec) == map) ? a.fault_dec.doc.collate(c.fault_paths) : dyn([])})).map(a, a.with({"fault_text": (size(a.fault_l) > 0) ? string(a.fault_l[0]) : ""})).map(a,
+        a.with(
+          {
+            "is_throttle": type(a.r) == map && a.r.StatusCode == 500 && a.fault_text.has_prefix(c.throttle_prefix),
+            "is_invalid": type(a.r) == map && a.r.StatusCode == 500 && a.fault_text.contains_substr(c.invalid_handle_text),
+            "what": (a.r == dyn(null)) ? "" : ((type(a.r) == string) ? a.r : ("HTTP " + string(a.r.StatusCode))),
+          }
+        )
+      ).map(a,
+        {
+          "sent": a.r != dyn(null),
+          "bad": a.r != dyn(null) && (type(a.r) == string || a.r.StatusCode != 200),
+          "xml_bad": type(a.r) == map && a.r.StatusCode == 200 && type(a.good_dec) != map,
+          "xml": a.good_dec,
+          "transport": type(a.r) == string,
+          "status": (type(a.r) == map) ? int(a.r.StatusCode) : 0,
+          "text": a.fault_text,
+          "throttled": a.is_throttle,
+          "invalid": a.is_invalid,
+          "code": (type(a.r) == string) ? "perfmon_request_error" : (a.is_throttle ? "perfmon_rate_limited" : (a.is_invalid ? "perfmon_session_invalid" : ((a.fault_text != "") ? "perfmon_fault" : "perfmon_http_error"))),
+          "message": (type(a.r) == string || a.fault_text == "") ? ("PerfMon: " + a.what) : a.fault_text,
+        }
+      ).as(classified,
+        s.with(
+          {
+            "d_pre": classified[0],
+            "d_open": classified[1],
+            "d_col": classified[2],
+          }
+        )
+      )
+    ).as(s,
+      // The handle of a new session.
+      ((s.d_open.sent && !s.d_open.bad && type(s.d_open.xml) == map) ? s.d_open.xml.doc.collate(c.open_paths) : dyn([])).as(open_found,
+        ((size(open_found) > 0) ? string(open_found[0]) : "").as(new_handle,
+          (s.d_open.sent && !s.d_open.bad && new_handle.re_match("uuid")).as(open_ok,
+            s.with(
+              {
+                "new_handle": new_handle,
+                "open_ok": open_ok,
+                "bad_handle": s.d_open.sent && !s.d_open.bad && !open_ok,
+              }
+            )
+          )
+        )
+      )
+    ).as(s,
+      // 6. The counters of the collect: the host of each counter path names the member. An entry
+      // without a name is dropped, and an element without #text counts as an empty text.
+      s.with(
+        {
+          "c_entries": (
+            (s.d_col.sent && !s.d_col.bad && type(s.d_col.xml) == map) ?
+              s.d_col.xml.doc.collate(c.collect_path)
+            :
+              dyn([])
+          ).map(e, type(e) == map && "Name" in e && "Value" in e && "CStatus" in e,
+            [e.Name, e.Value, e.CStatus].map(x, (type(x) == map) ? (("#text" in x) ? string(x["#text"]) : "") : string(x)).as(v,
+              {
+                "host": v[0].re_find("path_host").trim_prefix("\\\\").to_lower(),
+                "rest": v[0].re_replace_all("host_prefix", ""),
+                "name": v[0],
+                "value": v[1],
+                "status": v[2],
+              }
+            )
+          ).filter(e, e.name != ""),
+        }
+      )
+    ).as(s,
+      // A good collect (HTTP 200) must hold counters. A reply that is not XML (a proxy or login page) or has none is an error.
+      s.with(
+        {
+          "c_bad": (!s.d_col.sent || s.d_col.bad) ? "" : ((type(s.d_col.xml) != map) ? "reply is not valid XML" : ((size(s.c_entries) == 0) ? "reply has no counters" : "")),
+          "c_good": s.c_entries.filter(e, e.status == "0" || e.status == "1"),
+        }
+      )
+    ).as(s,
+      // The members in the order of the node list, then the members that left the list.
+      s.with(
+        {
+          "col_good": s.d_col.sent && !s.d_col.bad && s.c_bad == "",
+          "by_name": zip(s.c_good.map(e, e.host + "\\" + e.rest), s.c_good.map(e, e.value)),
+          "m_keys": s.wanted.filter(k, k in s.members0) + keys(s.members0).filter(k, !(k in s.wanted)),
+        }
+      )
+    ).as(s,
+      // The counters of one member are built from the fixed counter list and its instances at every poll.
+      s.with(
+        {
+          "m_groups": zip(
+            s.m_keys,
+            s.m_keys.map(k,
+              c.groups.map(g,
+                ((g.instance == "*") ? ((g.object in s.members0[k].instances) ? (s.members0[k].instances[g.object]) : []) : [g.instance]).map(i,
+                  {
+                    "object": g.object,
+                    "instance": i,
+                    "prefix": g.object + ((i != "") ? ("(" + i + ")") : "") + "\\",
+                    "counters": g.counters,
+                  }
+                )
+              ).flatten()
+            )
+          ),
+        }
+      )
+    ).as(s,
+      // The state of each member after this collect. A member that is not warm gives no documents and becomes warm. A member
+      // with a CStatus other than 0 or 1 in one of its counters, or with no counter in the reply, is bad: one event, and
+      // bad_since is set if unset. A member with only good counters loses bad_since.
+      s.with(
+        {
+          "views": s.col_good ?
+            s.m_keys.map(k, {"key": k, "m": s.members0[k], "own": s.c_entries.filter(e, e.host == k)}).map(v,
+              v.with(
+                {
+                  "own_bad": v.own.filter(e,
+                    e.status != "0" && e.status != "1"
+                  ),
+                }
+              )
+            ).map(v,
+              v.with(
+                {
+                  "problem": (size(v.own) == 0) ?
+                    ("no values for " + v.m.name)
+                  : (size(v.own_bad) > 0) ? (string(size(v.own_bad)) + " counters with a CStatus other than 0 or 1: " + v.own_bad.map(e, e.status).join(",")) : "",
+                }
+              )
+            ).map(v,
+              {
+                "key": v.key,
+                "name": v.m.name,
+                "warm": "warm" in v.m && type(v.m.warm) == bool && v.m.warm,
+                "problem": v.problem,
+                "member": (v.problem == "") ? v.m.with({"warm": true}).drop(["bad_since"]) : v.m.with({"warm": true, "bad_since": ("bad_since" in v.m) ? v.m.bad_since : s.t}),
+              }
+            )
+          :
+            dyn([]),
+        }
+      )
+    ).as(s,
+      s.with(
+        {
+          "members1": s.col_good ? (zip(s.m_keys, s.views.map(v, v.member))) : s.members0,
+          // The documents: one per member that was warm before this collect, per object and instance.
+          "docs": s.col_good ?
+            s.views.map(v, v.warm,
+              s.m_groups[v.key].map(g,
+                {
+                  "object": g.object,
+                  "instance": g.instance,
+                  "counters": g.counters.map(k, v.key + "\\" + g.prefix + k in s.by_name, {"name": k, "value": s.by_name[v.key + "\\" + g.prefix + k]}),
+                  "node": v.name,
+                }
+              ).filter(g, size(g.counters) > 0)
+            ).flatten()
+          :
+            dyn([]),
+          "status_events": s.col_good ? s.views.map(v, v.problem != "", {"code": "perfmon_counter_status", "message": v.problem, "node": v.name}) : dyn([]),
+          // A fault on the collect that is not a throttle makes the session stale; so does a reply without counters.
+          "col_stale": s.d_col.bad && s.d_col.text != "" && !s.d_col.throttled &&
+          !s.d_col.invalid || s.d_col.sent && !s.d_col.bad && s.c_bad != "",
+        }
+      )
+    ).as(s,
+      // 7. The member action: at most one per poll, after a good open or a good collect, never after a failed one.
+      (s.open_ok ? s.new_handle : (s.d_open.sent ? "" : s.handle0)).as(handle1,
+        s.with(
+          {
+            "handle1": handle1,
+            "act_ok": size(s.bad) == 0 && !s.in_backoff && !s.pre_throttled && !s.d_open.bad &&
+            !s.bad_handle && !s.d_col.bad && s.c_bad == "" && handle1 != "" && (
+              s.open_ok || !s.stale0
+            ),
+            // A new session has no members.
+            "members2": s.d_open.sent ? dyn({}) : s.members1,
+          }
+        )
+      )
+    ).as(s,
+      // The counter list of a member: a member set up with another list, for example by an older package
+      // version, is set up again at once, so that a counter added by an upgrade is collected without waiting 24 hours.
+      c.groups.map(g, g.object + "|" + g.instance + "|" + g.counters.join(",")).join(";").as(counter_list,
+        s.with(
+          {
+            "counter_list": counter_list,
+            "gone": keys(s.members2).filter(k, !(k in s.wanted)),
+            "due": s.targets.filter(n,
+              n.name.to_lower().as(key,
+                key in s.members2 && (
+                  !("added_at" in s.members2[key]) || !("counter_list" in s.members2[key]) ||
+                  s.members2[key].counter_list != counter_list || s.t - s.members2[key].added_at >= c.member_refresh_s ||
+                  "bad_since" in s.members2[key] && s.t - s.members2[key].bad_since >= c.member_reset_s
+                )
+              )
+            ),
+            "missing": s.targets.filter(n,
+              n.name.to_lower().as(key,
+                !(key in s.members2) && (!(key in s.retry0) || s.t >= s.retry0[key])
+              )
+            ),
+          }
+        )
+      )
+    ).as(s,
+      (!s.act_ok ? "none" : ((size(s.gone) > 0) ? "gone" : ((size(s.due) > 0) ? "reset" : ((size(s.missing) > 0) ? "setup" : "none")))).as(act_kind,
+        ((act_kind == "gone") ? (s.gone[0]) : ((act_kind == "reset") ? s.due[0].name.to_lower() : ((act_kind == "setup") ? s.missing[0].name.to_lower() : ""))).as(act_key,
+          s.with(
+            {
+              "act_kind": act_kind,
+              "act_key": act_key,
+              "act_name": (act_kind == "gone") ? s.members2[act_key].name : ((act_kind == "reset") ? s.due[0].name : ((act_kind == "setup") ? s.missing[0].name : "")),
+              "rm_go": act_kind == "gone" || act_kind == "reset",
+            }
+          )
+        )
+      )
+    ).as(s,
+      // The remove: the counters of the member as it is now (a new session has none). A remove that hit the rate limit or an
+      // invalid handle ends the member action: no setup in this poll, and the event, the backoff or the invalidation follow.
+      // The values put into a SOAP body are escaped.
+      s.with(
+        {
+          "act_name_x": s.act_name.replace_all("&", "&amp;").replace_all("<", "&lt;").replace_all(
+            ">",
+            "&gt;"
+          ),
+          "level4": [
+            {
+              "send": s.rm_go,
+              "operation": "perfmonRemoveCounter",
+              "url": s.pm_url,
+              "body": "<soap:perfmonRemoveCounter><soap:SessionHandle>" + s.handle1 + "</soap:SessionHandle><soap:ArrayOfCounter>" + (s.rm_go ? (s.m_groups[s.act_key]) : dyn([])).map(g, g.counters.map(k, "<soap:Counter><soap:Name>" + ("\\\\" + s.act_name + "\\" + g.prefix + k).replace_all("&", "&amp;").replace_all("<", "&lt;").replace_all(">", "&gt;") + "</soap:Name></soap:Counter>")).flatten().join("") + "</soap:ArrayOfCounter></soap:perfmonRemoveCounter>",
+            },
+          ].map(q, q.send ? ((type(s.headers) == string) ? s.headers : try(post_request(q.url, c.content_type, c.env_start + q.body + c.env_end).with({"Header": s.headers.with({"SOAPAction": [c.perfmon_action + q.operation + "\""]})}).do_request())) : dyn(null)),
+        }
+      )
+    ).as(s,
+      s.level4.map(r,
+        {
+          "r": r,
+          "fault_dec": (type(r) == map && r.StatusCode != 200) ? try(r.Body.to_valid_utf8(c.replacement).decode_xml()) : dyn(null),
+          "good_dec": (type(r) == map && r.StatusCode == 200) ? try(r.Body.to_valid_utf8(c.replacement).decode_xml()) : dyn(null),
+        }
+      ).map(a, a.with({"fault_l": (type(a.fault_dec) == map) ? a.fault_dec.doc.collate(c.fault_paths) : dyn([])})).map(a, a.with({"fault_text": (size(a.fault_l) > 0) ? string(a.fault_l[0]) : ""})).map(a,
+        a.with(
+          {
+            "is_throttle": type(a.r) == map && a.r.StatusCode == 500 && a.fault_text.has_prefix(c.throttle_prefix),
+            "is_invalid": type(a.r) == map && a.r.StatusCode == 500 && a.fault_text.contains_substr(c.invalid_handle_text),
+            "what": (a.r == dyn(null)) ? "" : ((type(a.r) == string) ? a.r : ("HTTP " + string(a.r.StatusCode))),
+          }
+        )
+      ).map(a,
+        {
+          "sent": a.r != dyn(null),
+          "bad": a.r != dyn(null) && (type(a.r) == string || a.r.StatusCode != 200),
+          "xml_bad": type(a.r) == map && a.r.StatusCode == 200 && type(a.good_dec) != map,
+          "xml": a.good_dec,
+          "transport": type(a.r) == string,
+          "status": (type(a.r) == map) ? int(a.r.StatusCode) : 0,
+          "text": a.fault_text,
+          "throttled": a.is_throttle,
+          "invalid": a.is_invalid,
+          "code": (type(a.r) == string) ? "perfmon_request_error" : (a.is_throttle ? "perfmon_rate_limited" : (a.is_invalid ? "perfmon_session_invalid" : ((a.fault_text != "") ? "perfmon_fault" : "perfmon_http_error"))),
+          "message": (type(a.r) == string || a.fault_text == "") ? ("PerfMon: " + a.what) : a.fault_text,
+        }
+      ).as(classified,
+        s.with(
+          {
+            "d_rm": classified[0],
+            "rm_block": classified[0].throttled || classified[0].invalid,
+          }
+        )
+      )
+    ).as(s,
+      // Setup of the node: the instances of each wild object for this host, then its counters in one call.
+      ((s.act_kind == "reset" || s.act_kind == "setup") && !s.rm_block).as(setup_go,
+        s.with(
+          {
+            "setup_go": setup_go,
+            "level5": (
+              setup_go ?
+                c.wild_objects.map(o,
+                  {
+                    "send": true,
+                    "operation": "perfmonListInstance",
+                    "url": s.pm_url,
+                    "body": "<soap:perfmonListInstance><soap:Host>" + s.act_name_x + "</soap:Host><soap:Object>" + o + "</soap:Object></soap:perfmonListInstance>",
+                  }
+                )
+              :
+                dyn([])
+            ).map(q, q.send ? ((type(s.headers) == string) ? s.headers : try(post_request(q.url, c.content_type, c.env_start + q.body + c.env_end).with({"Header": s.headers.with({"SOAPAction": [c.perfmon_action + q.operation + "\""]})}).do_request())) : dyn(null)),
+          }
+        )
+      )
+    ).as(s,
+      // The instances of each wild object, from the replies (an empty reply is an object with no instance). A list reply
+      // that is not HTTP 200 or not XML fails the setup, and no add follows.
+      s.level5.map(r, {"ok": type(r) == map && r.StatusCode == 200, "r": r}).map(x, x.with({"dec": x.ok ? try(x.r.Body.to_valid_utf8(c.replacement).decode_xml()) : dyn(null)})).as(lists,
+        (s.setup_go && lists.all(x, x.ok) && !lists.exists(x, x.ok && type(x.dec) != map)).as(add_go,
+          s.with(
+            {
+              "add_go": add_go,
+              "new_instances": add_go ?
+                (
+                  zip(
+                    c.wild_objects,
+                    lists.map(x,
+                      x.dec.doc.collate(c.list_path).map(e, type(e) == map && "Name" in e,
+                        (type(e.Name) == map) ? (("#text" in e.Name) ? string(e.Name["#text"]) : "") : string(e.Name)
+                      ).filter(n, n != "")
+                    )
+                  )
+                )
+              :
+                dyn({}),
+            }
+          )
+        )
+      )
+    ).as(s,
+      s.with(
+        {
+          "add_r": [
+            {
+              "send": s.add_go,
+              "operation": "perfmonAddCounter",
+              "url": s.pm_url,
+              "body": "<soap:perfmonAddCounter><soap:SessionHandle>" + s.handle1 + "</soap:SessionHandle><soap:ArrayOfCounter>" + (
+                // The add, and the close of the session on the fallback after a return to the publisher.
+                s.add_go ?
+                  c.groups.map(g,
+                    ((g.instance == "*") ? ((g.object in s.new_instances) ? (s.new_instances[g.object]) : []) : [g.instance]).map(i,
+                      {
+                        "prefix": g.object + ((i != "") ? ("(" + i + ")") : "") + "\\",
+                        "counters": g.counters,
+                      }
+                    )
+                  ).flatten()
+                :
+                  dyn([])
+              ).map(g, g.counters.map(k, "<soap:Counter><soap:Name>" + ("\\\\" + s.act_name + "\\" + g.prefix + k).replace_all("&", "&amp;").replace_all("<", "&lt;").replace_all(">", "&gt;") + "</soap:Name></soap:Counter>")).flatten().join("") + "</soap:ArrayOfCounter></soap:perfmonAddCounter>",
+            },
+            {
+              "send": s.ret_ok && s.has_handle,
+              "operation": "perfmonCloseSession",
+              "url": s.fallback + c.path,
+              "body": "<soap:perfmonCloseSession><soap:SessionHandle>" + (s.has_handle ? s.sess.handle : "") + "</soap:SessionHandle></soap:perfmonCloseSession>",
+            },
+          ].map(q, q.send ? ((type(s.headers) == string) ? s.headers : try(post_request(q.url, c.content_type, c.env_start + q.body + c.env_end).with({"Header": s.headers.with({"SOAPAction": [c.perfmon_action + q.operation + "\""]})}).do_request())) : dyn(null))[0],
+        }
+      )
+    ).as(s,
+      // What each reply of the setup says.
+      (s.level5 + [s.add_r]).map(r,
+        {
+          "r": r,
+          "fault_dec": (type(r) == map && r.StatusCode != 200) ? try(r.Body.to_valid_utf8(c.replacement).decode_xml()) : dyn(null),
+          "good_dec": (type(r) == map && r.StatusCode == 200) ? try(r.Body.to_valid_utf8(c.replacement).decode_xml()) : dyn(null),
+        }
+      ).map(a, a.with({"fault_l": (type(a.fault_dec) == map) ? a.fault_dec.doc.collate(c.fault_paths) : dyn([])})).map(a, a.with({"fault_text": (size(a.fault_l) > 0) ? string(a.fault_l[0]) : ""})).map(a,
+        a.with(
+          {
+            "is_throttle": type(a.r) == map && a.r.StatusCode == 500 && a.fault_text.has_prefix(c.throttle_prefix),
+            "is_invalid": type(a.r) == map && a.r.StatusCode == 500 && a.fault_text.contains_substr(c.invalid_handle_text),
+            "what": (a.r == dyn(null)) ? "" : ((type(a.r) == string) ? a.r : ("HTTP " + string(a.r.StatusCode))),
+          }
+        )
+      ).map(a,
+        {
+          "sent": a.r != dyn(null),
+          "bad": a.r != dyn(null) && (type(a.r) == string || a.r.StatusCode != 200),
+          "xml_bad": type(a.r) == map && a.r.StatusCode == 200 && type(a.good_dec) != map,
+          "xml": a.good_dec,
+          "transport": type(a.r) == string,
+          "status": (type(a.r) == map) ? int(a.r.StatusCode) : 0,
+          "text": a.fault_text,
+          "throttled": a.is_throttle,
+          "invalid": a.is_invalid,
+          "code": (type(a.r) == string) ? "perfmon_request_error" : (a.is_throttle ? "perfmon_rate_limited" : (a.is_invalid ? "perfmon_session_invalid" : ((a.fault_text != "") ? "perfmon_fault" : "perfmon_http_error"))),
+          "message": (type(a.r) == string || a.fault_text == "") ? ("PerfMon: " + a.what) : a.fault_text,
+        }
+      ).as(classified,
+        s.with(
+          {
+            "d_lists": front(classified, size(s.level5)),
+            "d_add": classified[size(classified) - 1],
+          }
+        )
+      )
+    ).as(s,
+      (s.d_lists + [s.d_add]).filter(d, d.bad || d.xml_bad).as(failed_steps,
+        (s.rm_block || failed_steps.exists(d, d.throttled || d.invalid)).as(act_blocked,
+          s.with(
+            {
+              "failed_steps": failed_steps,
+              "act_blocked": act_blocked,
+              "setup_fail": s.setup_go && !act_blocked && size(failed_steps) > 0,
+              "setup_ok": s.add_go && s.d_add.sent && !s.d_add.bad && !s.d_add.xml_bad,
+              "block": act_blocked ?
+                (s.rm_block ? s.d_rm : (failed_steps.filter(d, d.throttled || d.invalid)[0]))
+              :
+                dyn(null),
+            }
+          )
+        )
+      )
+    ).as(s,
+      // 8. The fallback. Only an unreachable server counts: a transport error, a timeout or HTTP 5xx without a
+      // fault body, in the first PerfMon call of the poll, whatever it is. A fault, also the throttle, and HTTP 4xx do not count.
+      s.with(
+        {
+          "on_publisher": s.srv == "publisher" && s.fallback != "" && size(s.bad) == 0,
+          "first_d": s.d_open.sent ? s.d_open : (s.d_col.sent ? s.d_col : (s.d_rm.sent ? s.d_rm : ((size(s.d_lists) > 0) ? (s.d_lists[0]) : s.d_add))),
+        }
+      )
+    ).as(s,
+      (
+        s.first_d.sent && s.first_d.bad && s.first_d.text == "" && (
+          s.first_d.transport || s.first_d.status >= c.min_status_retry
+        )
+      ).as(first_failed,
+        (
+          !s.on_publisher ?
+            0
+          : first_failed ? (s.num.pub_failures + 1) : ((s.first_d.sent && !s.first_d.bad) ? 0 : s.num.pub_failures)
+        ).as(pub_failures1,
+          s.with(
+            {
+              "pub_failures1": pub_failures1,
+              "switch_now": s.on_publisher && first_failed && pub_failures1 >= c.fallback_after,
+            }
+          )
+        )
+      )
+    ).as(s,
+      // 9. The state after the poll.
+      // An invalid handle (Error=50) drops the session; any other state of the handle is kept.
+      // drop() reads a dot in a key as a path separator (also escaped, mito v1.27.0), so a host key with dots (FQDN, IP)
+      // is removed by building the map again without it.
+      s.with(
+        {
+          "handle2": (s.d_col.invalid || s.act_blocked && s.block.invalid) ? "" : s.handle1,
+          "throttled": s.pre_throttled || s.d_open.throttled || s.d_col.throttled ||
+          s.act_blocked && s.block.throttled,
+          "retry1": s.setup_fail ?
+            s.retry0.with({s.act_key: s.t + c.setup_retry_s})
+          : s.setup_ok ? s.retry0.keys().filter(k, k != s.act_key).as(ks, zip(ks, ks.map(k, s.retry0[k]))) : s.retry0,
+          // A failed or successful remove drops the member, unless the remove was blocked.
+          "members3": (s.rm_go && !s.rm_block) ? s.members2.keys().filter(k, k != s.act_key).as(ks, zip(ks, ks.map(k, s.members2[k]))) : s.members2,
+        }
+      )
+    ).as(s,
+      s.with(
+        {
+          "stale1": (s.handle2 == "") ?
+            false
+          : s.open_ok ? false : (s.stale0 || s.col_stale),
+          "members4": s.setup_ok ? s.members3.with({s.act_key: {"name": s.act_name, "instances": s.new_instances, "warm": false, "added_at": s.t, "counter_list": s.counter_list}}) : s.members3,
+          "did_open": s.level3[0] != dyn(null) || s.ret_ok,
+        }
+      )
+    ).as(s,
+      s.with(
+        {
+          "perfmon_kept": {
+            "server": s.srv,
+            "members": s.members4,
+            "retry": s.retry1,
+            "pub_failures": s.ret_ok ? 0 : s.pub_failures1,
+            "next_pub_try": s.ret_ok ? 0 : ((s.srv == "fallback" && s.ret_replies[0] != dyn(null)) ? (s.t + c.fallback_return_s) : s.num.next_pub_try),
+            "last_open": s.did_open ? s.t : s.last_open0,
+            "backoff_s": s.throttled ? s.next_backoff : ((s.col_good || s.open_ok) ? 0 : s.backoff_s0),
+            "backoff_until": s.throttled ? (s.t + s.next_backoff) : s.backoff_until0,
+            "stale": s.stale1,
+            ?"handle": (s.handle2 == "") ? optional.none() : optional.of(s.handle2),
+          },
+        }
+      )
+    ).as(s,
+      // After a switch the new session starts empty on the fallback; the publisher session is gone with the outage.
+      s.with(
+        {
+          "perfmon_next": s.switch_now ? dyn({"server": "fallback", "members": dyn({}), "retry": dyn({}), "pub_failures": 0, "next_pub_try": s.t + c.fallback_return_s}) : s.perfmon_kept,
+        }
+      )
+    ).as(s,
+      // 10. The problems of the poll, in the order of the steps. Each has a code, a message and, if it is not the server
+      // in use, a node and a server.
+      s.with(
+        {
+          "session_problems": [
+            s.ret_ok ? [{"code": "perfmon_fallback_return", "message": "PerfMon: back on the publisher", "node": s.publisher_host, "server": "publisher"}] : [],
+            s.switch_now ? [{"code": "perfmon_fallback", "message": "PerfMon: the publisher did not answer in " + string(c.fallback_after) + " polls, using the fallback", "node": s.publisher_host, "server": "fallback"}] : [],
+            s.pre_throttled ? [s.d_pre] : [],
+            s.d_open.bad ? [s.d_open] : [],
+            s.bad_handle ? [{"code": "perfmon_open_failed", "message": "PerfMon: the session handle is not a UUID"}] : [],
+            s.d_col.bad ? [s.d_col] : [],
+            (s.c_bad != "") ? [{"code": "perfmon_error", "message": "PerfMon: " + s.c_bad}] : [],
+            s.status_events,
+            s.act_blocked ? [s.block] : [],
+            s.setup_fail ?
+              [
+                {
+                  "code": "perfmon_node_setup_failed",
+                  "node": s.act_name,
+                  "message": "PerfMon: setup of " + s.act_name + ": " + (
+                    s.d_lists.exists(d, d.bad || d.xml_bad) ? "perfmonListInstance" : "perfmonAddCounter"
+                  ) + ": " + ((s.failed_steps[0].xml_bad && !s.failed_steps[0].bad) ? "reply is not valid XML" : s.failed_steps[0].message),
+                },
+              ]
+            :
+              [],
+          ].flatten(),
+          "top_problems": (size(s.bad) > 0) ? [{"code": "config_error", "message": "invalid setting: " + s.bad.join(", ")}] : s.disc_problems,
+        }
+      )
+    ).as(s,
+      (
+        // At most one error event per node and poll (a second one would be a duplicate in the time series: same node,
+        // same object "_error", same timestamp). The problems are grouped by node in order of first appearance, the codes
+        // are listed once in that order (a string for one code, a list for several), the messages are joined with "; ".
+        // The server of the event is the one of the first problem of the node. After a fallback switch the event of the
+        // publisher therefore carries perfmon.server of its first problem: "publisher" for perfmon_fallback_return,
+        // "fallback" for perfmon_fallback.
+        s.top_problems.map(p, {"node": s.publisher_host, "server": s.srv, "code": p.code, "message": p.message}) + s.session_problems.map(p, {"node": ("node" in p) ? p.node : s.srv_host, "server": ("server" in p) ? p.server : s.srv, "code": p.code, "message": p.message})
+      ).as(all_problems,
+        s.with(
+          {
+            "all_problems": all_problems,
+            "first_problems": all_problems.transformList(i, p, !front(all_problems, i).exists(y, y.node == p.node), p),
+          }
+        )
+      )
+    ).as(s,
+      s.with(
+        {
+          "error_events": s.first_problems.map(first,
+            s.all_problems.filter(p, p.node == first.node).as(own,
+              own.transformList(i, p, !front(own, i).exists(y, y.code == p.code), p.code).as(codes,
+                {
+                  "event": {"created": now},
+                  "cisco_cucm": {"cluster": state.cluster, "node": first.node, "perfmon": {"server": first.server}, "system": {"object": "_error"}},
+                  "error": {"code": (size(codes) == 1) ? dyn(codes[0]) : dyn(codes), "message": own.map(p, p.message).join("; ")},
+                }
+              )
+            )
+          ),
+        }
+      )
+    ).as(s,
+      // 11. The result. The state of the input is kept, because the next poll starts from it.
+      state.drop("cursor").with(
+        {
+          "events": s.error_events + s.docs.map(g,
+            {
+              "event": {"created": now},
+              "cisco_cucm": {
+                "cluster": state.cluster,
+                "node": g.node,
+                "perfmon": {"server": s.srv},
+                "raw": {
+                  "system": {
+                    "object": g.object,
+                    ?"instance": (g.instance == "") ? optional.none() : optional.of(g.instance),
+                    "counters": g.counters,
+                  },
+                },
+              },
+            }
+          ),
+          "want_more": false,
+          "cursor": (size(s.bad) > 0) ? s.cursor : dyn({"nodes": s.nodes_cursor, "perfmon": s.perfmon_next}),
+        }
+      )
+    )
+  )

@@ -1,0 +1,239 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2023-11-14T22:20:20.782Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Service operational status is DOWN. Service Name:Example Service Node:cucm-pub",
+                    "display_name": "CriticalServiceDown",
+                    "group_id": "System",
+                    "name": "CriticalServiceDown",
+                    "node": "cucm-pub",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "cucm-pub"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:20.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Two  inner  spaces kept",
+                    "display_name": "LowAvailableVirtualMemory",
+                    "group_id": "CallManager",
+                    "name": "LowAvailableVirtualMemory",
+                    "node": "cucm-sub1",
+                    "sent_to": "admin@example.com",
+                    "severity": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "cucm-sub1"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:20.001Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "WhitespaceOnly",
+                    "group_id": "System",
+                    "name": "WhitespaceOnly",
+                    "node": "cucm-pub",
+                    "severity": 3
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "cucm-pub"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:20.002Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "EmptyDescription",
+                    "name": "EmptyDescription",
+                    "node": "cucm-pub",
+                    "severity": -1
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "cucm-pub"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:20.003Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "LargestSeverity",
+                    "name": "LargestSeverity",
+                    "node": "cucm-pub",
+                    "severity": 9223372036854775807
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "cucm-pub"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:20.004Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Dienst Störung 山田 😀",
+                    "display_name": "Unicode",
+                    "name": "Unicode",
+                    "node": "cucm-sub1",
+                    "severity": 1
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "cucm-sub1"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "9999-12-31T23:59:59.999Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "OnlyNameAndTime",
+                    "name": "OnlyNameAndTime"
+                },
+                "ast": {
+                    "server": "fallback"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

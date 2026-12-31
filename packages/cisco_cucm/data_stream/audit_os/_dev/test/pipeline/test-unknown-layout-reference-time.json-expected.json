@@ -1,0 +1,78 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2025-01-31T23:59:59.999+02:00",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2025-01-31T23:59:59.999+02:00",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "garbage",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "garbage",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2024-02-29T00:00:00.001Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2024-02-29T00:00:00.001Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "garbage",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "garbage",
+            "tags": [
+                "preserve_original_event",
+                "cucm_audit_layout_unknown"
+            ]
+        }
+    ]
+}

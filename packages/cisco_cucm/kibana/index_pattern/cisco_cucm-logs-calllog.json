@@ -1,0 +1,18 @@
+{
+    "attributes": {
+        "allowHidden": false,
+        "fieldAttrs": "{\"@timestamp\":{\"customLabel\":\"Time\"},\"cisco_cucm.calllog.class\":{\"customLabel\":\"Class\"},\"cisco_cucm.calllog.type\":{\"customLabel\":\"Type\"},\"cisco_cucm.calllog.calling_party_number\":{\"customLabel\":\"Calling\"},\"cisco_cucm.calllog.called_party_number\":{\"customLabel\":\"Called\"},\"cisco_cucm.calllog.final_called_party_number\":{\"customLabel\":\"Final called\"},\"cisco_cucm.calllog.orig_device_name\":{\"customLabel\":\"Calling device\"},\"cisco_cucm.calllog.dest_device_name\":{\"customLabel\":\"Called device\"},\"cisco_cucm.calllog.cause_value\":{\"customLabel\":\"Cause\"},\"cisco_cucm.call_identifier\":{\"customLabel\":\"Call ID\"}}",
+        "fieldFormatMap": "{\"cisco_cucm.calllog.orig_device_name\":{\"id\":\"url\",\"params\":{\"urlTemplate\":\"/app/dashboards#/view/cisco_cucm-device?_g=(time:(from:now-7d,to:now))&_a=(query:(language:kuery,query:'cisco_cucm.device.name%3A%22{{value}}%22%20or%20cisco_cucm.call.orig_device%3A%22{{value}}%22%20or%20cisco_cucm.call.dest_device%3A%22{{value}}%22'))\",\"labelTemplate\":\"{{value}}\"}},\"cisco_cucm.calllog.dest_device_name\":{\"id\":\"url\",\"params\":{\"urlTemplate\":\"/app/dashboards#/view/cisco_cucm-device?_g=(time:(from:now-7d,to:now))&_a=(query:(language:kuery,query:'cisco_cucm.device.name%3A%22{{value}}%22%20or%20cisco_cucm.call.orig_device%3A%22{{value}}%22%20or%20cisco_cucm.call.dest_device%3A%22{{value}}%22'))\",\"labelTemplate\":\"{{value}}\"}},\"cisco_cucm.call_identifier\":{\"id\":\"number\",\"params\":{\"pattern\":\"0\"}},\"@timestamp\":{\"id\":\"date\",\"params\":{\"pattern\":\"YYYY-MM-DD HH:mm:ss.SSS\"}}}",
+        "fields": "[]",
+        "name": "CUCM call log",
+        "runtimeFieldMap": "{}",
+        "sourceFilters": "[]",
+        "timeFieldName": "@timestamp",
+        "title": "logs-cisco_cucm.calllog-*"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "id": "cisco_cucm-logs-calllog",
+    "references": [],
+    "type": "index-pattern",
+    "typeMigrationVersion": "8.0.0"
+}

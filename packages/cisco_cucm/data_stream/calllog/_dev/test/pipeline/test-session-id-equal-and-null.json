@@ -1,0 +1,44 @@
+{
+    "events": [
+        {
+            "message": "2026/11/14 11:00:00.001|CC|SETUP|1001|1002|+15550100|5550101|5550101|aaaaaaaabbbbbbbbccccccccdddddddd|aaaaaaaabbbbbbbbccccccccdddddddd",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 11:00:00.002|SIPL|0|TCP|IN|192.0.2.141|5060|CSFEXAMPLE|192.0.2.13|52388|1,100,251,92.30^192.0.2.13^*|9|abc@192.0.2.13^aaaaaaaabbbbbbbbccccccccdddddddd^aaaaaaaabbbbbbbbccccccccdddddddd|INVITE",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 11:00:00.003|CC|SETUP|1001|1002|+15550100|5550101|5550101|aaaaaaaabbbbbbbbccccccccdddddddd|00000000000000000000000000000000",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 11:00:00.004|CC|SETUP|1001|1002|+15550100|5550101|5550101|00000000000000000000000000000000|aaaaaaaabbbbbbbbccccccccdddddddd",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 11:00:00.005|SIPT|1002|UDP|OUT|192.0.2.141|5060|EXAMPLE_TRUNK|198.51.100.7|5061|1,100,251,92.30^192.0.2.13^*|10|xyz@198.51.100.7^00000000000000000000000000000000^00000000000000000000000000000000|100 Trying",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        }
+    ]
+}

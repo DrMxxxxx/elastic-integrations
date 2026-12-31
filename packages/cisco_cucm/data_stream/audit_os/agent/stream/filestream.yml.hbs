@@ -1,0 +1,57 @@
+paths:
+{{#each paths}}
+  - {{this}}
+{{/each}}
+{{#contains "path" file_identity}}
+# The path identifies a file. The cucm-downloader never stores other content under a path that is still recorded,
+# so the path cannot confuse a new file with an old one, as the fingerprint of the first bytes can.
+file_identity.path: ~
+# Elastic Agent 9.0 to 9.5 compares files by the fingerprint of their first 1024 bytes unless this is off. From
+# Agent 9.6 the scanner follows file_identity and this setting is deprecated and ignored. A 9.6 Fleet can still run an older Agent,
+# so it stays.
+prospector.scanner.fingerprint.enabled: false
+{{/contains}}
+{{#contains "fingerprint" file_identity}}
+# The Agent default is the growing fingerprint (file_identity.fingerprint.growing). Since Elastic Agent 9.5
+# it reads files under 1024 bytes.
+{{/contains}}
+# Stated on purpose. Each byte that is not valid UTF-8 becomes U+FFFD and the record stays.
+encoding: utf-8
+close.reader.on_eof: true
+delete:
+  enabled: true
+  grace_period: {{delete_grace_period}}
+{{#if preserve_original_event}}
+tags:
+  - preserve_original_event
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{else}}
+{{#if tags}}
+tags:
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{/if}}
+{{/if}}
+{{#if drop_service_sudo}}
+# Drops the sudo noise of CUCM's own services on the Agent. The line must have, in this order: one of the five
+# types, auid=4294967295 before the inner msg=' (outside any quotes), and the real tail of the record:
+# exe="/usr/bin/sudo" hostname addr terminal=? res=success' followed by the end or by U+001D (the enriched part).
+# Everything before the first U+001D is the audit record, so text after it cannot fake a key.
+# Without the tail anchor, a forged acct="..." could make a failure or a user's record look like service noise.
+processors:
+- drop_event:
+    when:
+      regexp:
+        message: '^(?:node=\S+ )?type=(?:USER_ACCT|USER_START|USER_END|CRED_REFR|CRED_DISP) msg=audit\([^)]*\): (?:[^''"\x1d]* )?auid=4294967295 (?:[^''"\x1d]* )?msg=''[^\x1d]* exe="/usr/bin/sudo" hostname=[^ ''"\x1d]+ addr=[^ ''"\x1d]+ terminal=\? res=success''(?:\x1d.*)?$'
+{{#if processors}}
+{{processors}}
+{{/if}}
+{{else}}
+{{#if processors}}
+processors:
+{{processors}}
+{{/if}}
+{{/if}}

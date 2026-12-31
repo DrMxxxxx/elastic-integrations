@@ -1,0 +1,189 @@
+{
+    "events": [
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nFrom: <sip:+15555550101@192.0.2.20>;tag=1\nTo: <sip:+15555550100@192.0.2.10>\nCall-ID: abc@192.0.2.20\nCSeq: 101 INVITE\nUser-Agent: Example/1.0\nContent-Type: application/sdp\nContent-Length: 12\n\nv=0\no=- 1 1\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "//SIP/SIPUdp/wait_SdlSPISignal: Outgoing SIP UDP message to 192.0.2.30:[5060]:\n[2,NET]\nSIP/2.0 200 OK\nVia: SIP/2.0/UDP 192.0.2.10:5060\nFrom: <sip:a@example.invalid>;tag=1\nTo: <sip:b@example.invalid>;tag=2\nCall-ID: def@192.0.2.20\nCSeq: 102 BYE\nP-RTP-Stat: PS=10,OS=1600,PR=9,OR=1440,PL=1,JI=2,LA=3,DU=4\nContent-Length: 0\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nFrom: <sip:+15555550101@192.0.2.20>;tag=1\nTo: <sip:+15555550100@192.0.2.10>\nCall-ID: abc@192.0.2.20\nCSeq: abc INVITE\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nCSeq: 9223372036854775808 INVITE\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nCSeq: 7 INVITE\nP-RTP-Stat: PS=10,OS=abc,PR=9,OR=1440,PL=1,JI=2,LA=3,DU=4\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from host.example.invalid on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nCSeq: 7 INVITE\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 2001:db8::5 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nCSeq: 7 INVITE\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port abc index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nCSeq: 7 INVITE\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nSIP/2.0 180 Ringing\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nCSeq: 7 INVITE\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nSIP/2.0 2\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nCSeq: 7 INVITE\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nSIP/2.0 abc Odd\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nCSeq: 7 INVITE\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nCSeq: x INVITE\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "tags": [
+                "forwarded"
+            ]
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from host.example.invalid on port z index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nCSeq: x INVITE\nP-RTP-Stat: PS=a,OS=b\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nCSeq: 7 INVITE\nX-Long: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        }
+    ]
+}

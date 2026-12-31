@@ -1,0 +1,17 @@
+- source_dataset: cisco_cucm.sdl
+  rules:
+    - target_dataset: cisco_cucm.file_header
+      if: ctx.cisco_cucm?.file_header?.kind == 'sdl'
+      namespace: "{{data_stream.namespace}}"
+    - target_dataset: cisco_cucm.cti
+      if: ctx.cisco_cucm?.service == 'CiscoCTIManager'
+      namespace: "{{data_stream.namespace}}"
+    - target_dataset: cisco_cucm.sip
+      if: ctx.message != null && (ctx.message.contains('Incoming SIP ') || ctx.message.contains('Outgoing SIP '))
+      namespace: "{{data_stream.namespace}}"
+    - target_dataset: cisco_cucm.dna
+      if: "ctx.message != null && (ctx.message.contains('PretransformDigitString=') || ctx.message.contains('Digit analysis: match(') || (ctx.cisco_cucm?.sdl?.type == 'SdlSig' && ctx.message.startsWith('DaReq ') && ctx.message.contains('CI=')) || (ctx.message.contains('star_DaReq') && ctx.message.contains('Matching ')))"
+      namespace: "{{data_stream.namespace}}"
+    - target_dataset: cisco_cucm.cdr
+      if: ctx.message != null && ctx.message.contains('EnvProcessCdr::') && (ctx.message.contains(' CDR ') || ctx.message.contains(' CMR ')) && ctx.message.contains(',')
+      namespace: "{{data_stream.namespace}}"

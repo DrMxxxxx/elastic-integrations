@@ -1,0 +1,112 @@
+title: SDL trace records
+type: logs
+dataset: cisco_cucm.sdl
+elasticsearch:
+  dynamic_dataset: true
+  dynamic_namespace: true
+streams:
+  - input: filestream
+    title: SDL trace files
+    description: Read SDL trace files from the logs folder.
+    template_path: filestream.yml.hbs
+    vars:
+      - name: paths
+        type: text
+        title: Paths
+        description: "Glob patterns of the SDL trace files to read, from the cisco_cucm folder layout described in the README (logs/<cluster>/<node>/<service>/<day>/**/SDL*). Change only if your folder is elsewhere."
+        multi: true
+        required: true
+        show_user: true
+        default:
+          - /data/logs/*/*/*/*/**/SDL*
+      - name: keep_all_records
+        type: bool
+        title: Keep all records
+        description: Also send internal SDL records. This multiplies the data volume.
+        multi: false
+        required: true
+        show_user: false
+        default: false
+      - name: delete_grace_period
+        type: text
+        title: Grace period before delete
+        description: Time the Agent waits after reading a file before it deletes the file. If the tool that fills the folder removes unread files after some time, keep this value well below that time.
+        multi: false
+        required: true
+        show_user: false
+        default: 1m
+      - name: file_identity
+        type: select
+        title: File identity
+        description: How the Agent tells files apart. Path suits the cucm-downloader, which never stores other content under a path it still records. Fingerprint suits a tool that can store other content under a path that was just read and deleted. Changing it from fingerprint to path makes the Agent read the files still in the folder again; from path to fingerprint the Agent keeps its state.
+        multi: false
+        required: true
+        show_user: true
+        default: path
+        options:
+          - value: path
+            text: Path (cucm-downloader)
+          - value: fingerprint
+            text: Fingerprint (other tools)
+      - name: long_call_seconds
+        type: text
+        title: Long call from (seconds)
+        description: A call that lasts at least this many seconds is a long call, a shorter one is a short call. Cisco value 20. A number greater than 0. The five call quality settings are used for each CDR and CMR record when it is read, so a stored record keeps its grade after a change. A set that is not valid (not numbers, or a Good limit above its Poor limit) is ignored, the Cisco values apply and the record gets the tag cucm_quality_config_invalid.
+        multi: false
+        required: true
+        show_user: true
+        default: "20"
+      - name: long_good_below
+        type: text
+        title: Long call, Good below (SCSR %)
+        description: A long call with a severely concealed seconds ratio (SCSR, in percent) below this value is Good. Cisco value 3. A number from 0 to the Poor limit of long calls.
+        multi: false
+        required: true
+        show_user: true
+        default: "3"
+      - name: long_poor_above
+        type: text
+        title: Long call, Poor above (SCSR %)
+        description: A long call with an SCSR above this value is Poor, one between the two values is Acceptable. Cisco value 7. A number not below the Good limit of long calls.
+        multi: false
+        required: true
+        show_user: true
+        default: "7"
+      - name: short_good_below
+        type: text
+        title: Short call, Good below (SCSR %)
+        description: A short call with an SCSR below this value is Good. Cisco value 20. A number from 0 to the Poor limit of short calls.
+        multi: false
+        required: true
+        show_user: true
+        default: "20"
+      - name: short_poor_above
+        type: text
+        title: Short call, Poor above (SCSR %)
+        description: A short call with an SCSR above this value is Poor, one between the two values is Acceptable. Cisco value 30. A number not below the Good limit of short calls.
+        multi: false
+        required: true
+        show_user: true
+        default: "30"
+      - name: preserve_original_event
+        type: bool
+        title: Preserve original event
+        description: Keep the raw record in event.original, with the SRTP key material already redacted. Without this setting event.original is removed after parsing. message holds the record body. A record that fails to parse keeps event.original and has no message. The field is not indexed but stored in the source, so it adds to the storage of the stream.
+        multi: false
+        required: true
+        show_user: true
+        default: false
+      - name: tags
+        type: text
+        title: Tags
+        description: Tags that the Agent adds to every event of this stream.
+        multi: true
+        required: false
+        show_user: false
+      - name: processors
+        type: yaml
+        title: Processors
+        description: Agent processors for this stream, a YAML list. They run on the Agent after the processors of the integration and before the ingest pipeline, so a processor that changes message also changes event.original.
+        multi: false
+        required: false
+        show_user: false

@@ -1,0 +1,47 @@
+# The device contract: the fields of metrics-cisco_cucm_latest.device that the dashboards and the lookup join use.
+# source-fields.yml adds two source fields that the system test checks; data_stream.*, event.* and tags are not mapped.
+- name: '@timestamp'
+  type: date
+  description: Time of the last poll that reported the device.
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: cluster
+      type: keyword
+      description: Cluster name, set in the policy.
+    - name: node
+      type: keyword
+      description: Node whose record was kept when the device is reported by several nodes (the registered one, else the newest).
+    - name: device
+      type: group
+      fields:
+        - name: key
+          type: keyword
+          description: Cluster and device name joined with a vertical bar.
+        - name: name
+          type: keyword
+          description: Name of the device (Name of the AST record, for example the SEP name of a phone).
+        - name: class
+          type: keyword
+          description: Class of the device (Type of the AST record) as text, for example Phone, Gateway, SIP or code_<n> for a code that is not known.
+        - name: model
+          type: keyword
+          description: Model name from ListDeviceInfo, or code_<id> if the id is not in that list.
+        - name: status
+          type: keyword
+          description: Registration status, Registered for code 1, Unregistered for code 2, else code_<n> with the code of CUCM.
+        - name: status_reason
+          type: long
+          description: Reason code that CUCM gives for the status (StatusReason of the AST record).
+        - name: status_time
+          type: date
+          description: Time of the last status change that CUCM reports (TimeStamp of the AST record, epoch seconds). Not the time of the poll.
+        - name: ip
+          type: ip
+          description: IP address of the device. Not set if CUCM reports none.
+        - name: firmware
+          type: keyword
+          description: Firmware load the device runs (ActiveLoadId of the AST record). Not set if CUCM reports none.
+        - name: user
+          type: keyword
+          description: User logged in on the device (LoginUserId of the AST record). Not set if CUCM reports none. Personal data of the customer.

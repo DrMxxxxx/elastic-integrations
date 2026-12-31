@@ -1,0 +1,278 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-bad-01",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "StatusWord",
+                        "status": "up",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-bad-02",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "StatusEmpty",
+                        "status": "",
+                        "elapsed": "5",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-bad-03",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "StatusTenDigits",
+                        "status": "1000000000",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-bad-04",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "StatusNineDigits",
+                        "status": "100000000",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-bad-05",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "StatusMinus",
+                        "status": "-3",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-bad-06",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "ElapsedWord",
+                        "status": "1",
+                        "elapsed": "abc",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-bad-07",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "ElapsedEmpty",
+                        "status": "1",
+                        "elapsed": "",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-bad-08",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "ElapsedNegative",
+                        "status": "1",
+                        "elapsed": "-1",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-bad-09",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "ElapsedSixteenDigits",
+                        "status": "1",
+                        "elapsed": "1234567890123456",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-bad-10",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "ElapsedFifteenDigits",
+                        "status": "1",
+                        "elapsed": "123456789012345",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-bad-11",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "TimestampWord",
+                        "status": "1",
+                        "elapsed": "5",
+                        "timestamp": "soon"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-bad-12",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "TimestampThirteenDigits",
+                        "status": "0",
+                        "timestamp": "1794000000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-bad-13",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "TimestampElevenDigits",
+                        "status": "0",
+                        "timestamp": "99999999999"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-bad-14",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "BothBad",
+                        "status": "1",
+                        "elapsed": "abc",
+                        "timestamp": "soon"
+                    }
+                }
+            }
+        }
+    ]
+}

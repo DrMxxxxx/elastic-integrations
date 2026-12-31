@@ -1,0 +1,96 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-01-15T10:00:00.001Z",
+            "cisco_cucm": {
+                "call_identifier": [
+                    1001,
+                    1002
+                ],
+                "calllog": {
+                    "cause_value": 16,
+                    "class": "CC",
+                    "dest_call_identifier": 1002,
+                    "orig_call_identifier": 1001,
+                    "type": "RELEASE"
+                },
+                "cluster": "cluster1",
+                "node": "cucm-pub",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-01-20T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/01/15 10:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000005.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/cluster1/cucm-pub/CiscoCallManager/2026-01-15/calllogs_00000005.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-01-15T10:15:00.002Z",
+            "cisco_cucm": {
+                "call_identifier": [
+                    1001,
+                    1002
+                ],
+                "calllog": {
+                    "cause_value": 16,
+                    "class": "CC",
+                    "dest_call_identifier": 1002,
+                    "orig_call_identifier": 1001,
+                    "type": "RELEASE"
+                },
+                "cluster": "cluster1",
+                "node": "cucm-pub",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-01-20T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/01/15 10:15:00.002|CC|RELEASE|1001|1002|*|*|16",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000006.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/live/cluster1/cucm-pub/CiscoCallManager/calllogs_00000006~g20260115T101500Z.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

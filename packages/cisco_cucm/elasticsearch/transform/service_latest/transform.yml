@@ -1,0 +1,50 @@
+# Runs as the installing user (_meta.run_as_kibana_system: false), because kibana_system has no privileges on the cisco_cucm
+# indices. Skips the cold and frozen tiers, which are slow searchable storage while dashboards need current data.
+# Latest transform: the latest status of every service on every node. Dashboards read the current state from here, the
+# source data stream keeps the history. Error events (cisco_cucm.service.name: _error) stay in the
+# source only. A key that has not reported for 15 minutes is removed, so a service that
+# disappears, or the old name of a renamed node, leaves the current state on its own. Only documents of the
+# last hour are read, so the transform does not scan the whole history after a restart.
+description: Latest document per cisco_cucm.cluster, cisco_cucm.node, cisco_cucm.service.name of metrics-cisco_cucm.service-*, without error events.
+source:
+  index:
+    - "metrics-cisco_cucm.service-*"
+  query:
+    bool:
+      filter:
+        - range:
+            "@timestamp":
+              gte: "now-1h"
+      must_not:
+        - exists:
+            field: error.message
+        - term:
+            cisco_cucm.service.name: "_error"
+        - terms:
+            _tier: [data_frozen, data_cold]
+dest:
+  index: "metrics-cisco_cucm_latest.service-1"
+  aliases:
+    - alias: "metrics-cisco_cucm_latest.service"
+      move_on_creation: true
+latest:
+  unique_key:
+    - cisco_cucm.cluster
+    - cisco_cucm.node
+    - cisco_cucm.service.name
+  sort: "@timestamp"
+frequency: 30s
+sync:
+  time:
+    field: event.ingested
+    delay: 30s
+retention_policy:
+  time:
+    field: "@timestamp"
+    max_age: 15m
+settings:
+  unattended: true
+_meta:
+  managed: true
+  run_as_kibana_system: false
+  fleet_transform_version: 0.3.0

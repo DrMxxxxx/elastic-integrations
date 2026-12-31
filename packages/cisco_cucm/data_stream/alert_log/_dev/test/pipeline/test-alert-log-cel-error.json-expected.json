@@ -1,0 +1,27 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "error": {
+                "code": "6"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,521 @@
+config_version: 2
+interval: {{escape_string interval}}
+resource.url: {{escape_string publisher_url}}
+resource.timeout: {{escape_string http_timeout}}
+{{#if ssl}}
+resource.ssl: {{ssl}}
+{{/if}}
+resource.tracer.enabled: {{enable_request_tracer}}
+resource.tracer.filename: "../../logs/cel/http-request-trace-*.ndjson"
+resource.tracer.maxbackups: 5
+{{#if proxy_url}}
+resource.proxy_url: {{escape_string proxy_url}}
+{{/if}}
+# No retry: in the CEL input, max_attempts is the number of retries, and 1 (or unset) switches the
+# retry client off. One retry cannot be configured. The fallback server is the second try, and
+# a poll of this stream lasts at most three timeouts: two requests, and the second one is sent only after
+# the first was answered.
+resource.retry.max_attempts: 1
+# AST is not throttled by CUCM, so the input protects the publisher itself: one request per second.
+resource.rate_limit.limit: 1
+resource.rate_limit.burst: 1
+# Largest accepted reply: 64 MiB (64 * 1024 * 1024 bytes). The device list of a large cluster is about
+# 20 MB per call (an estimate for 40,000 devices); a larger body fails the request.
+resource.max_body_size: 67108864
+# One run per interval and no paging.
+max_executions: 1
+{{#contains "forwarded" tags}}
+# Keeps the Agent from adding the host.name of its own host to events that come from CUCM.
+publisher_pipeline.disable_host: true
+{{/contains}}
+{{#if tags}}
+tags:
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{/if}}
+{{#if processors}}
+processors:
+{{processors}}
+{{/if}}
+# The credentials are given to the input and never enter the state or the cursor (the cursor holds only
+# the backoff counters). redact is set with no field to redact, so the Agent does not warn about a missing
+# redact configuration.
+redact:
+  fields: ~
+auth.basic.user: {{escape_string username}}
+auth.basic.password: {{password}}
+# The patterns of the program. A URL is https:// and a host name, an IPv4 address or a bracketed IPv6
+# address, and an optional port from 1 to 65535; path, query and user information do not match.
+regexp:
+  https_origin: '^https://(([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)(\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)*|\[[0-9A-Fa-f:.]+\])(:([1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?$'
+state:
+  publisher_url: {{escape_string publisher_url}}
+{{#if fallback_url}}
+  fallback_url: {{escape_string fallback_url}}
+{{/if}}
+  interval: {{escape_string interval}}
+  cluster: {{escape_string cluster_name}}
+program: |-
+  // Device inventory from the AST of the publisher: ListDeviceInfo (model names) and then
+  // QueryDevicePort (every device of every node), one document per device and poll.
+  // A device that appears under several nodes is merged to one record. The program reads CUCM only, with GET.
+  // It is a map of constants, then a chain of steps. Each step adds keys to the working map s, and the last step
+  // returns the state of the input, so s never reaches it. The steps are chained, not nested, because the CEL code
+  // style of the Elastic integration skills caps the nesting of .as( at 5.
+  // QueryDevicePort is sent only after a good ListDeviceInfo, so the request steps run one after the other. CEL has no
+  // functions, so the steps of one request: fetch, fall back, decode and check, are written once per request.
+  {
+    "list_operation": "ListDeviceInfo",
+    "list_endpoint": "/ast/ASTIsapi.dll?ListDeviceInfo",
+    "list_root": "ListDeviceInfoReply",
+    "query_operation": "QueryDevicePort",
+    "query_endpoint": "/ast/ASTIsapi.dll?QueryDevicePort?DeviceName=*&NodeName=",
+    "query_root": "DeviceReply",
+    // The result of a request that was not made: no server, no problem and an empty reply.
+    "idle": {"server": "", "invalid_utf8": false, "root": {}, "problem": null},
+    // Text for a non-zero ReturnCode, from the error list of RTMT. A code not in the list keeps only
+    // its number. The same list is in every AST stream (accepted duplication).
+    "return_code_text": {
+      "1": "not found",
+      "2": "invalid request",
+      "3": "internal error",
+      "4": "not configured",
+      "5": "configuration error",
+      "6": "no connection",
+      "7": "node not responding",
+      "8": "max items exceeded",
+      "9": "invalid node name",
+      "10": "AMC data collector not ready",
+      "11": "remote RISDC down",
+      "12": "remote RISDC not ready",
+      "13": "collection disabled",
+      "14": "AMC service down",
+      "15": "AMC version mismatch",
+      "16": "node unreachable",
+      "17": "servM not reachable",
+      "18": "server in upgrade",
+      "50": "ISAPI error",
+      "51": "ISAPI error",
+      "52": "ISAPI error",
+      "53": "ISAPI error",
+      "54": "ISAPI error",
+      "70": "Alert Manager error",
+      "71": "Alert Manager error",
+      "72": "Alert Manager error",
+      "73": "Alert Manager error",
+      "74": "Alert Manager error",
+      "75": "Alert Manager error",
+      "76": "Alert Manager error",
+      "77": "Alert Manager error",
+      "78": "Alert Manager error",
+      "79": "Alert Manager error",
+      "80": "Alert Manager error",
+      "81": "Alert Manager error",
+      "100": "PDH error",
+      "101": "add counter error",
+      "127": "unknown",
+    },
+    "min_interval": "1m",
+    "max_interval": "30m",
+    "min_status_retry": 500,
+    "invalid_utf8_tag": "cucm_invalid_utf8",
+    "replacement": "�",
+    // Backoff: after the n-th failed poll in a row, 2^n - 1 polls are skipped, n at most 6.
+    "skips": [0, 1, 3, 7, 15, 31, 63],
+    "max_fails": 6,
+    // A counter of the cursor is read only when it is a number of at most this size, in either direction; the cursor comes from
+    // the registry file, so a wrong type or a huge value must not stop the program. Anything else counts as 0.
+    "max_counter": 1000000000,
+    // Merge: the status code that wins, and the sort key of a record. The key is the rank, a number of 14
+    // digits (a registered device above all others, then the epoch time of the status, at most 13 digits), the name
+    // and the node. Sorting the keys puts the winner of each name last, and zip keeps the last record of a name.
+    "registered_status": "1",
+    "registered_rank": 20000000000000,
+    "other_rank": 10000000000000,
+    "max_time": 9999999999999,
+  }.as(c,
+    // 1. Settings. A trailing slash is tolerated and removed; anything else after the port is not. The cursor holds
+    // the backoff of the last poll and nothing else.
+    // dyn() only here: s has the type of its first literal, and with() would not accept the list bad or give back a type that later steps can extend.
+    dyn(
+      {
+        "publisher": state.publisher_url.trim_suffix("/"),
+        "fallback": state.?fallback_url.orValue("").trim_suffix("/"),
+        "cursor": (has(state.cursor) && type(state.cursor) == map) ? state.cursor : {},
+      }
+    ).as(s,
+      // 2. The servers in the order they are asked, the settings that fail their check, and the backoff memory.
+      s.with(
+        {
+          "origins": [{"name": "publisher", "url": s.publisher}] + ((s.fallback == "") ? dyn([]) : dyn([{"name": "fallback", "url": s.fallback}])),
+          "bad": [
+            s.publisher.re_match("https_origin") ? "" : "publisher_url",
+            (s.fallback != "" && !s.fallback.re_match("https_origin")) ? "fallback_url" : "",
+            (try(duration(state.interval) >= duration(c.min_interval) && duration(state.interval) <= duration(c.max_interval)) == true) ? "" : "interval",
+          ].filter(name, name != ""),
+          "memory": ("device" in s.cursor && type(s.cursor.device) == map) ? s.cursor.device : {},
+        }
+      )
+    ).as(s,
+      s.with(
+        {
+          "fails": dyn(s.memory[?"fails"].orValue(0)).as(value,
+            (type(value) in [int, uint, double] && value >= -c.max_counter && value <= c.max_counter) ? (min(max(int(value), 0), c.max_fails)) : 0
+          ),
+          "skip": dyn(s.memory[?"skip"].orValue(0)).as(value,
+            (type(value) in [int, uint, double] && value >= -c.max_counter && value <= c.max_counter) ? int(value) : 0
+          ),
+        }
+      )
+    ).as(s,
+      // 3. A poll is made when the settings are good and no poll is left to skip.
+      s.with({"run": size(s.bad) == 0 && s.skip <= 0})
+    ).as(s,
+      // 4. ListDeviceInfo. A transport error is turned into a string by try. Only a transport error, a timeout or
+      // HTTP 5xx switches to the fallback; 4xx and AST errors never do. The result of a request is its server, the
+      // decoded root and the first problem, or dyn(null) when there is none.
+      s.with(
+        {
+          "listing": (s.run ? [{"operation": c.list_operation, "root": c.list_root, "servers": s.origins.map(origin, {"name": origin.name, "url": origin.url + c.list_endpoint})}] : dyn([])).map(r,
+            dyn({"first": try(get(r.servers[0].url))}).as(a,
+              a.with({"first_failed": type(a.first) == string || a.first.StatusCode >= c.min_status_retry})
+            ).as(a,
+              a.with({"second": (a.first_failed && size(r.servers) > 1) ? try(get(r.servers[1].url)) : dyn(null)})
+            ).as(a,
+              // The server whose reply is checked: the first one unless it failed, then the second one
+              // unless it failed too. When only the first failed and there is no second one, its HTTP
+              // reply is kept, so that it is reported as the HTTP error.
+              a.with(
+                {
+                  "chosen": !a.first_failed ?
+                    {"server": r.servers[0].name, "reply": a.first}
+                  : (a.second != dyn(null) && type(a.second) != string && a.second.StatusCode < c.min_status_retry) ?
+                    {"server": r.servers[1].name, "reply": a.second}
+                  : (a.second == dyn(null) && type(a.first) != string) ?
+                    {"server": r.servers[0].name, "reply": a.first}
+                  :
+                    dyn(null),
+                }
+              )
+            ).as(a,
+              // Bytes that are not UTF-8 become U+FFFD; the reply differs from the original exactly when
+              // that happened.
+              a.with({"text": (a.chosen == dyn(null)) ? dyn(null) : a.chosen.reply.Body.to_valid_utf8(c.replacement)})
+            ).as(a,
+              a.with(
+                {
+                  "invalid_utf8": a.chosen != dyn(null) && bytes(a.text) != a.chosen.reply.Body,
+                  "unreachable": a.chosen == dyn(null) || a.chosen.reply.StatusCode >= c.min_status_retry,
+                  "decoded": (a.chosen != dyn(null) && a.chosen.reply.StatusCode == 200) ? try(a.text.decode_xml()) : dyn(null),
+                }
+              )
+            ).as(a,
+              a.with(
+                {
+                  "root": (type(a.decoded) == map && has(a.decoded.doc) && r.root in a.decoded.doc) ?
+                    ((type(a.decoded.doc[r.root]) == map) ? (a.decoded.doc[r.root]) : {})
+                  :
+                    dyn(null),
+                }
+              )
+            ).as(a,
+              a.with(
+                {
+                  "return_code": (a.root == dyn(null)) ? "0" : string(a.root[?"ReturnCode"].orValue("0")),
+                  "error_code": (a.root == dyn(null)) ? "0" : string(a.root[?"ErrorCode"].orValue("0")),
+                  "error_text": (a.root == dyn(null)) ? "" : string(a.root[?"ErrorMessage"].orValue("")),
+                }
+              )
+            ).as(a,
+              a.with(
+                {
+                  // The message of a ReturnCode, built in one place. A code that is not in the list keeps only its number.
+                  "coded": r.operation + ": ReturnCode=" + a.return_code + (c.return_code_text[?a.return_code].optMap(t, " (" + t + ")")).orValue("") + " ErrorCode=" + a.error_code + ((a.error_text == "") ? "" : (" " + a.error_text)),
+                  // One text per server that was asked, in the order asked.
+                  "attempts": ([a.first] + ((a.second == dyn(null)) ? dyn([]) : dyn([a.second]))).transformList(i, x, true,
+                    r.servers[i].name + ": " + ((type(x) == string) ? x : ("HTTP " + string(x.StatusCode)))
+                  ),
+                }
+              )
+            ).as(a,
+              // The first problem of the whole reply, or dyn(null).
+              a.with(
+                {
+                  "problem": (a.chosen == dyn(null)) ?
+                    {"code": "request_error", "message": r.operation + ": " + a.attempts.join("; ")}
+                  : (a.chosen.reply.StatusCode != 200) ?
+                    {"code": "http_error", "message": r.operation + ": HTTP " + string(a.chosen.reply.StatusCode)}
+                  : (type(a.decoded) == string) ?
+                    {"code": "ast_error", "message": r.operation + ": reply is not valid XML: " + a.decoded}
+                  : (a.root == dyn(null)) ?
+                    {"code": "ast_error", "message": r.operation + ": unexpected root element"}
+                  : (a.return_code != "0" || a.error_code != "0") ?
+                    {"code": "ast_error", "message": a.coded}
+                  :
+                    dyn(null),
+                }
+              )
+            ).as(a,
+              {
+                "server": (a.chosen == dyn(null)) ? "" : a.chosen.server,
+                "invalid_utf8": a.invalid_utf8,
+                "unreachable": a.unreachable,
+                "decoded": a.decoded,
+                "root": a.root,
+                "return_code": a.return_code,
+                "error_code": a.error_code,
+                "error_text": a.error_text,
+                "problem": a.problem,
+              }
+            )
+          ),
+        }
+      )
+    ).as(s,
+      s.with({"listed": (size(s.listing) == 0) ? c.idle : (s.listing[0])})
+    ).as(s,
+      // 5. The model names: the Id of a DeviceModel is the Model attribute of a device. A single Cluster or DeviceModel
+      // is a map and is wrapped; an entry without Id or Name is left out. QueryDevicePort is made only after a good
+      // ListDeviceInfo.
+      s.with(
+        {
+          "query_run": s.run && s.listed.problem == dyn(null),
+          "model_names": ((s.listed.problem == dyn(null) && "Cluster" in s.listed.root) ? s.listed.root.Cluster : dyn([])).as(clusters_found,
+            ((type(clusters_found) == map) ? [clusters_found] : ((type(clusters_found) == list) ? clusters_found : [])).map(cluster,
+              type(cluster) == map,
+              (("DeviceModel" in cluster) ? cluster.DeviceModel : dyn([])).as(models_found,
+                ((type(models_found) == map) ? [models_found] : ((type(models_found) == list) ? models_found : [])).filter(model,
+                  type(model) == map && "Id" in model && type(model.Id) == string &&
+                  "Name" in model && type(model.Name) == string
+                )
+              )
+            ).flatten().as(model_entries, zip(model_entries.map(model, model.Id), model_entries.map(model, model.Name)))
+          ),
+        }
+      )
+    ).as(s,
+      // 6. QueryDevicePort, the same steps as for ListDeviceInfo.
+      s.with(
+        {
+          "querying": (s.query_run ? [{"operation": c.query_operation, "root": c.query_root, "servers": s.origins.map(origin, {"name": origin.name, "url": origin.url + c.query_endpoint})}] : dyn([])).map(r,
+            dyn({"first": try(get(r.servers[0].url))}).as(a,
+              a.with({"first_failed": type(a.first) == string || a.first.StatusCode >= c.min_status_retry})
+            ).as(a,
+              a.with({"second": (a.first_failed && size(r.servers) > 1) ? try(get(r.servers[1].url)) : dyn(null)})
+            ).as(a,
+              a.with(
+                {
+                  "chosen": !a.first_failed ?
+                    {"server": r.servers[0].name, "reply": a.first}
+                  : (a.second != dyn(null) && type(a.second) != string && a.second.StatusCode < c.min_status_retry) ?
+                    {"server": r.servers[1].name, "reply": a.second}
+                  : (a.second == dyn(null) && type(a.first) != string) ?
+                    {"server": r.servers[0].name, "reply": a.first}
+                  :
+                    dyn(null),
+                }
+              )
+            ).as(a,
+              a.with({"text": (a.chosen == dyn(null)) ? dyn(null) : a.chosen.reply.Body.to_valid_utf8(c.replacement)})
+            ).as(a,
+              a.with(
+                {
+                  "invalid_utf8": a.chosen != dyn(null) && bytes(a.text) != a.chosen.reply.Body,
+                  "unreachable": a.chosen == dyn(null) || a.chosen.reply.StatusCode >= c.min_status_retry,
+                  "decoded": (a.chosen != dyn(null) && a.chosen.reply.StatusCode == 200) ? try(a.text.decode_xml()) : dyn(null),
+                }
+              )
+            ).as(a,
+              a.with(
+                {
+                  "root": (type(a.decoded) == map && has(a.decoded.doc) && r.root in a.decoded.doc) ?
+                    ((type(a.decoded.doc[r.root]) == map) ? (a.decoded.doc[r.root]) : {})
+                  :
+                    dyn(null),
+                }
+              )
+            ).as(a,
+              a.with(
+                {
+                  "return_code": (a.root == dyn(null)) ? "0" : string(a.root[?"ReturnCode"].orValue("0")),
+                  "error_code": (a.root == dyn(null)) ? "0" : string(a.root[?"ErrorCode"].orValue("0")),
+                  "error_text": (a.root == dyn(null)) ? "" : string(a.root[?"ErrorMessage"].orValue("")),
+                }
+              )
+            ).as(a,
+              a.with(
+                {
+                  "coded": r.operation + ": ReturnCode=" + a.return_code + (c.return_code_text[?a.return_code].optMap(t, " (" + t + ")")).orValue("") + " ErrorCode=" + a.error_code + ((a.error_text == "") ? "" : (" " + a.error_text)),
+                  "attempts": ([a.first] + ((a.second == dyn(null)) ? dyn([]) : dyn([a.second]))).transformList(i, x, true,
+                    r.servers[i].name + ": " + ((type(x) == string) ? x : ("HTTP " + string(x.StatusCode)))
+                  ),
+                }
+              )
+            ).as(a,
+              a.with(
+                {
+                  "problem": (a.chosen == dyn(null)) ?
+                    {"code": "request_error", "message": r.operation + ": " + a.attempts.join("; ")}
+                  : (a.chosen.reply.StatusCode != 200) ?
+                    {"code": "http_error", "message": r.operation + ": HTTP " + string(a.chosen.reply.StatusCode)}
+                  : (type(a.decoded) == string) ?
+                    {"code": "ast_error", "message": r.operation + ": reply is not valid XML: " + a.decoded}
+                  : (a.root == dyn(null)) ?
+                    {"code": "ast_error", "message": r.operation + ": unexpected root element"}
+                  : (a.return_code != "0" || a.error_code != "0") ?
+                    {"code": "ast_error", "message": a.coded}
+                  :
+                    dyn(null),
+                }
+              )
+            ).as(a,
+              {
+                "server": (a.chosen == dyn(null)) ? "" : a.chosen.server,
+                "invalid_utf8": a.invalid_utf8,
+                "unreachable": a.unreachable,
+                "decoded": a.decoded,
+                "root": a.root,
+                "return_code": a.return_code,
+                "error_code": a.error_code,
+                "error_text": a.error_text,
+                "problem": a.problem,
+              }
+            )
+          ),
+        }
+      )
+    ).as(s,
+      s.with({"queried": (size(s.querying) == 0) ? c.idle : (s.querying[0])})
+    ).as(s,
+      // 7. Split. A single ReplyNode or Device is a map and is wrapped. The records are counted before the merge,
+      // because TotalDevices of the reply counts records, not distinct devices.
+      s.with(
+        {
+          "records": ((s.queried.problem == dyn(null) && "ReplyNode" in s.queried.root) ? s.queried.root.ReplyNode : dyn([])).as(nodes_found,
+            ((type(nodes_found) == map) ? [nodes_found] : ((type(nodes_found) == list) ? nodes_found : [])).map(node,
+              type(node) == map,
+              (("Device" in node) ? node.Device : dyn([])).as(devices_found,
+                ((type(devices_found) == map) ? [devices_found] : ((type(devices_found) == list) ? devices_found : [])).map(device,
+                  type(device) == map,
+                  {
+                    "node": ("Name" in node && type(node.Name) == string) ? node.Name : "",
+                    "name": ("Name" in device && type(device.Name) == string) ? device.Name : "",
+                    "model_id": ("Model" in device && type(device.Model) == string) ? device.Model : "",
+                    "device": device,
+                  }
+                )
+              )
+            ).flatten()
+          ),
+          "total": (s.queried.problem == dyn(null) && "TotalDevices" in s.queried.root) ? string(s.queried.root.TotalDevices) : "",
+        }
+      )
+    ).as(s,
+      // 8. Merge: one record per name. A device without a name is left out: the name is the dimension of the
+      // time series. The records are sorted by their key through the keys of a map (a map lists its keys in order),
+      // so that the winner of a name is the last record of that name, and zip keeps the last one.
+      // The problem is the first of: the settings, the first failed request, or an incomplete reply, which comes with
+      // the devices. At most one error event per poll.
+      s.with(
+        {
+          "devices": s.records.map(record, record.name != "",
+            try(int(record.device[?"TimeStamp"].orValue("0"))).as(stamp,
+              record.with(
+                {
+                  "key": string(
+                    ((record.device[?"Status"].orValue("") == c.registered_status) ? c.registered_rank : c.other_rank) + min(max((type(stamp) == int) ? stamp : 0, 0), c.max_time)
+                  ) + "|" + record.name + "|" + record.node,
+                }
+              )
+            )
+          ).as(keyed,
+            dyn(values(zip(keyed.map(record, record.key), keyed))).as(ordered,
+              dyn(values(zip(ordered.map(record, record.name), ordered)))
+            )
+          ),
+          "problem": (size(s.bad) > 0) ?
+            {"code": "config_error", "message": "invalid setting: " + s.bad.join(", ")}
+          : (s.listed.problem != dyn(null)) ?
+            s.listed.problem
+          : (s.queried.problem != dyn(null)) ?
+            s.queried.problem
+          : (s.total != "" && s.total != string(size(s.records))) ?
+            {
+              "code": "reply_incomplete",
+              "message": c.query_operation + ": TotalDevices=" + s.total + " but the reply holds " + string(size(s.records)) + " device records",
+            }
+          :
+            dyn(null),
+          // The server that answered the failed request, or the one that answered QueryDevicePort.
+          "answered": (s.listed.problem != dyn(null)) ? s.listed.server : s.queried.server,
+        }
+      )
+    ).as(s,
+      // 9. The documents: the error event, if any, and then the devices.
+      s.with(
+        {
+          "documents": (
+            (s.problem == dyn(null)) ?
+              dyn([])
+            :
+              [
+                {
+                  "event": {"created": now},
+                  "cisco_cucm": {
+                    "cluster": state.cluster,
+                    "device": {"name": "_error"},
+                    ?"ast": (s.answered == "") ? optional.none() : optional.of({"server": s.answered}),
+                  },
+                  "error": {"code": s.problem.code, "message": s.problem.message},
+                },
+              ]
+          ) + dyn(s.devices).map(record,
+            {
+              "event": {"created": now},
+              "cisco_cucm": {
+                "cluster": state.cluster,
+                "ast": {"server": s.queried.server},
+                "raw": {
+                  "device": {
+                    "name": record.name,
+                    "node": record.node,
+                    ?"class": record.device[?"Type"],
+                    ?"model": (record.model_id in s.model_names) ? optional.of(s.model_names[record.model_id]) : optional.none(),
+                    ?"model_id": (record.model_id == "") ? optional.none() : optional.of(record.model_id),
+                    ?"status": record.device[?"Status"],
+                    ?"status_reason": record.device[?"StatusReason"],
+                    ?"status_time": record.device[?"TimeStamp"],
+                    ?"ip": record.device[?"IpAddress"],
+                    ?"firmware": record.device[?"ActiveLoadId"],
+                    ?"user": record.device[?"LoginUserId"],
+                  },
+                },
+              },
+            }
+          ),
+        }
+      )
+    ).as(s,
+      // 10. Result. The tag goes on every document of the poll, error events included. The result keeps the state (URLs,
+      // interval, cluster) and replaces the cursor: a failed poll counts, a good poll resets, a skipped poll counts
+      // down, and a poll with a wrong setting leaves the cursor as it was.
+      state.with(
+        {
+          "events": (s.listed.invalid_utf8 || s.queried.invalid_utf8) ?
+            dyn(s.documents.map(document, dyn(document).with({"tags": [c.invalid_utf8_tag]})))
+          :
+            dyn(s.documents),
+          "want_more": false,
+          "cursor": (size(s.bad) > 0) ?
+            s.cursor
+          : (s.skip > 0) ?
+            {"device": {"fails": s.fails, "skip": s.skip - 1}}
+          : (s.listed.problem != dyn(null) || s.queried.problem != dyn(null)) ?
+            {"device": {"fails": min(s.fails + 1, c.max_fails), "skip": c.skips[min(s.fails + 1, c.max_fails)]}}
+          :
+            {"device": {"fails": 0, "skip": 0}},
+        }
+      )
+    )
+  )

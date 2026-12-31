@@ -1,0 +1,123 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "global_call_id": 12345,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    16777216
+                ],
+                "cdr": {
+                    "callingPartyNumber": "15555550101",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "destIpv4v6Addr": "192.0.2.21",
+                    "duration": 60,
+                    "finalCalledPartyNumber": "5555100",
+                    "globalCallID_callId": 12345,
+                    "globalCallID_callManagerId": 2,
+                    "origDeviceName": "SEP000000000001",
+                    "origIpv4v6Addr": "192.0.2.20",
+                    "origLegCallIdentifier": 16777216,
+                    "originalCalledPartyNumber": "5555100",
+                    "pkid": "00000000-0000-0000-0000-000000000001",
+                    "totalWaitTimeInQueue": 0
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,12345,16777216,1793966400,,,,\"15555550101\",,,,,,,,,,,,,,,,,,,,,\"5555100\",\"5555100\",,,,,,,,,,,,,,,,,0,1793966460,,\"00000000-0000-0000-0000-000000000001\",,,,,60,\"SEP000000000001\",\"SEP000000000002\",,,,,,,,,,,,,,,,,,,,,,,\"192.0.2.20\",\"192.0.2.21\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,,,,,,,,,,",
+            "related": {
+                "ip": [
+                    "192.0.2.20",
+                    "192.0.2.21"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 12345,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    16777216
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 16777216,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "SEP000000000001",
+                    "directoryNum": "5555100",
+                    "duration": 60,
+                    "globalCallID_callId": 12345,
+                    "globalCallID_callManagerId": 2,
+                    "jitter": 2,
+                    "latency": 3,
+                    "nodeId": 1,
+                    "numberOctetsReceived": 1440,
+                    "numberOctetsSent": 1600,
+                    "numberPacketsLost": 1,
+                    "numberPacketsReceived": 9,
+                    "numberPacketsSent": 10,
+                    "pkid": "00000000-0000-0000-0000-000000000002",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,12345,1,\"5555100\",16777216,1793966460,10,1600,9,1440,1,2,3,\"00000000-0000-0000-0000-000000000002\",,,\"SEP000000000001\",\"MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90\",60,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

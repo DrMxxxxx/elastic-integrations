@@ -1,0 +1,16 @@
+service: cucm-logs
+input: filestream
+policy_template: cisco_cucm
+# The file vos-audit.log.3 of sample_logs holds 3 records. One is sudo noise of a service; drop_service_sudo is off, so it stays.
+data_stream:
+  vars:
+    paths:
+      - "{{SERVICE_LOGS_DIR}}/logs/*/*/CiscoAuditLogs/*/vos/vos-audit.log.*"
+      - "{{SERVICE_LOGS_DIR}}/logs/*/*/CiscoAuditLogs/*/vos/vos-audit.log~*"
+wait_for_data_timeout: 2m
+assert:
+  hit_count: 3
+  fields_present:
+    - cisco_cucm.cluster
+    - cisco_cucm.node
+    - event.ingested

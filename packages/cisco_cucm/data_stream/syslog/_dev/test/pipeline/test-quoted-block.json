@@ -1,0 +1,28 @@
+{
+    "events": [
+        {
+            "message": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-Test: %[Reason=a %[Foo=b]]: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-Test: %[Reason=13][Foo=x %[y]]: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-Test: %[Reason=13][NodeID=cucm1]: quoted %[Foo=b] text",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-Test: %[Reason=50%][NodeID=cucm1]: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        }
+    ]
+}

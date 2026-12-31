@@ -1,0 +1,20 @@
+{
+    "events": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "TimeBadAndNoPollTime",
+                        "timestamp": "soon",
+                        "severity": "1"
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,180 @@
+{
+    "events": [
+        {
+            "message": "00007000.001 |09:00:00.000 |AppInfo  |case B1_positive_offset_plus_0530",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDL001_100_000359~h20261110T085030400+0530.txt"
+                }
+            }
+        },
+        {
+            "message": "00007000.002 |20:00:00.000 |AppInfo  |case B2_negative_offset_minus_0500_head_date_before_folder_date",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDL001_100_000360~h20261109T195030400-0500.txt"
+                }
+            }
+        },
+        {
+            "message": "00007000.003 |08:59:25.000 |AppInfo  |case B3_replayed_file_keeps_its_own_date",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDL001_100_000359~h20190314T085030400+0000.txt"
+                }
+            }
+        },
+        {
+            "message": "00007000.004 |08:59:25.000 |AppInfo  |case B4_collision_suffix_after_the_stamp",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDL001_100_000359~h20190314T085030400+0000~3fa91c0d.txt"
+                }
+            }
+        },
+        {
+            "message": "00007000.005 |08:59:25.000 |AppInfo  |case B5_base_name_165_bytes_stamped",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa~h20190314T085030400+0000.txt"
+                }
+            }
+        },
+        {
+            "message": "00007000.006 |09:29:00.000 |AppInfo  |case B6_base_name_166_bytes_no_stamp",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt"
+                }
+            }
+        },
+        {
+            "message": "00007000.007 |09:29:00.000 |AppInfo  |case B9_no_valid_head_no_stamp",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDL001_100_000361.txt"
+                }
+            }
+        },
+        {
+            "message": "00007000.008 |08:59:25.000 |AppInfo  |case B10_name_without_extension",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDLfile~h20190314T085030400+0000"
+                }
+            }
+        },
+        {
+            "message": "00007000.009 |09:29:00.000 |AppInfo  |case B11_dir_axl_tomcat",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoTomcat/2026-11-10/axl-tomcat/catalina.out"
+                }
+            }
+        },
+        {
+            "message": "00007000.010 |09:29:00.000 |AppInfo  |case B12_dir_with_collision_suffix",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoTomcat/2026-11-10/axl-tomcat/catalina~5c0ffee1.out"
+                }
+            }
+        },
+        {
+            "message": "00007000.011 |09:29:00.000 |AppInfo  |case B13_dir_vos",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-10/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "00007000.012 |09:29:00.000 |AppInfo  |case B14_dir_AuditApp",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-10/AuditApp/Audit00000002.log"
+                }
+            }
+        },
+        {
+            "message": "00007000.013 |08:59:25.000 |AppInfo  |case B15_stamp_and_suffix_in_a_dir",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoTomcat/2026-11-10/sdltest/SDL001_100_000362~h20261110T085030400+0000~0badcafe.txt"
+                }
+            }
+        },
+        {
+            "message": "00007000.014 |09:29:00.000 |AppInfo  |case B16_B17_depth_0_service_without_root",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSyslog/2026-11-10/messages"
+                }
+            }
+        },
+        {
+            "message": "00007000.015 |09:29:00.000 |AppInfo  |case B18_base_name_190_bytes_no_stamp",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDLbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.txt"
+                }
+            }
+        },
+        {
+            "message": "00007000.016 |08:59:25.000 |AppInfo  |case dir_four_segments",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoTomcat/2026-11-10/a/b/c/d/SDL001_100_000363~h20261110T085030400+0000.txt"
+                }
+            }
+        }
+    ]
+}

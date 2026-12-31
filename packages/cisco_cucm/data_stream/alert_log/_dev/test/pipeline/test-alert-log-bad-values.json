@@ -1,0 +1,209 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "TimeSoon",
+                        "timestamp": "soon",
+                        "severity": "1",
+                        "node": "cucm-pub"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "TimeEmpty",
+                        "timestamp": "",
+                        "severity": "1",
+                        "node": "cucm-pub"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "TimeDecimal",
+                        "timestamp": "1700000420782.5",
+                        "severity": "1",
+                        "node": "cucm-pub"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "TimeMissing",
+                        "severity": "1",
+                        "node": "cucm-pub"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "SeveritySoon",
+                        "timestamp": "1700000420782",
+                        "severity": "high",
+                        "node": "cucm-pub"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "SeverityEmpty",
+                        "timestamp": "1700000420782",
+                        "severity": "",
+                        "node": "cucm-pub"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "SeverityOverflow",
+                        "timestamp": "1700000420782",
+                        "severity": "9223372036854775808",
+                        "node": "cucm-pub"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "SeverityMissing",
+                        "timestamp": "1700000420782",
+                        "node": "cucm-pub"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "BothBad",
+                        "timestamp": "soon",
+                        "severity": "high",
+                        "node": "cucm-pub"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T11:49:25.393001616Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "TimeBadNanoPollTime",
+                        "timestamp": "soon",
+                        "severity": "1"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T11:30:00.250+01:00"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "TimeBadOffsetPollTime",
+                        "timestamp": "soon",
+                        "severity": "1"
+                    }
+                }
+            }
+        }
+    ]
+}

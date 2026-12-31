@@ -1,0 +1,2169 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7001,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Picked up"
+                },
+                "call_identifier": [
+                    7001
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7001,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 5,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7001,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7001,7001,1793966400,,,,\"5555100\",,,,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,\"SEP000000000001\",\"SEP000000000002\",,,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7002,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Forwarded"
+                },
+                "call_identifier": [
+                    7002
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7002,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 0,
+                    "origCalledPartyRedirectReason": 2,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7002,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.002",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7002,7002,1793966400,,,,\"5555100\",,,,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,\"SEP000000000001\",\"SEP000000000002\",,,,,2,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7003,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Completed"
+                },
+                "call_identifier": [
+                    7003
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7003,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 0,
+                    "origCalledPartyRedirectReason": 0,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7003,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.003",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7003,7003,1793966400,,,,\"5555100\",,,,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,\"SEP000000000001\",\"SEP000000000002\",,,,,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 17,
+                    "cause_text": "User busy",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7004,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Completed"
+                },
+                "call_identifier": [
+                    7004
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 17,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7004,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 16,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7004,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.004",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7004,7004,1793966400,,,,\"5555100\",,,16,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,17,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,\"SEP000000000001\",\"SEP000000000002\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 17,
+                    "cause_text": "User busy",
+                    "global_call_id": 7005,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Busy"
+                },
+                "call_identifier": [
+                    7005
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 17,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7005,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 16,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7005,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.005",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7005,7005,1793966400,,,,\"5555100\",,,16,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,17,,,,,,,,,,,,,,,1793966460,,,,,,,0,\"SEP000000000001\",\"SEP000000000002\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 17,
+                    "cause_text": "User busy",
+                    "global_call_id": 7006,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Busy"
+                },
+                "call_identifier": [
+                    7006
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 0,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7006,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 17,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7006,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.006",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7006,7006,1793966400,,,,\"5555100\",,,17,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,0,,,,,,,,,,,,,,,1793966460,,,,,,,0,\"SEP000000000001\",\"SEP000000000002\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 19,
+                    "cause_text": "No answer from user (user alerted)",
+                    "global_call_id": 7007,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "No answer"
+                },
+                "call_identifier": [
+                    7007
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 19,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7007,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 16,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7007,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.007",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7007,7007,1793966400,,,,\"5555100\",,,16,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,19,,,,,,,,,,,,,,,1793966460,,,,,,,0,\"SEP000000000001\",\"SEP000000000002\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 16,
+                    "cause_text": "Normal call clearing",
+                    "global_call_id": 7008,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    7008
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 16,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7008,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 0,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7008,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.008",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7008,7008,1793966400,,,,\"5555100\",,,0,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,16,,,,,,,,,,,,,,,1793966460,,,,,,,0,\"SEP000000000001\",\"SEP000000000002\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "global_call_id": 7009,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    7009
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 0,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7009,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 0,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7009,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.009",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7009,7009,1793966400,,,,\"5555100\",,,0,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,0,,,,,,,,,,,,,,,1793966460,,,,,,,0,\"SEP000000000001\",\"SEP000000000002\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 41,
+                    "cause_text": "Temporary failure",
+                    "global_call_id": 7010,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Failed"
+                },
+                "call_identifier": [
+                    7010
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 41,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7010,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 16,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7010,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.010",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7010,7010,1793966400,,,,\"5555100\",,,16,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,41,,,,,,,,,,,,,,,1793966460,,,,,,,0,\"SEP000000000001\",\"SEP000000000002\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 19,
+                    "cause_text": "No answer from user (user alerted)",
+                    "global_call_id": 7011,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "No answer"
+                },
+                "call_identifier": [
+                    7011
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 19,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7011,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 17,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7011,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.011",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7011,7011,1793966400,,,,\"5555100\",,,17,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,19,,,,,,,,,,,,,,,1793966460,,,,,,,0,\"SEP000000000001\",\"SEP000000000002\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 38,
+                    "cause_text": "Network out of order",
+                    "global_call_id": 7012,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Failed"
+                },
+                "call_identifier": [
+                    7012
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 0,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7012,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 38,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7012,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.012",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7012,7012,1793966400,,,,\"5555100\",,,38,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,0,,,,,,,,,,,,,,,1793966460,,,,,,,0,\"SEP000000000001\",\"SEP000000000002\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 16,
+                    "cause_text": "Normal call clearing",
+                    "global_call_id": 7013,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    7013
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 16,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7013,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 17,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7013,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.013",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7013,7013,1793966400,,,,\"5555100\",,,17,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,16,,,,,,,,,,,,,,,1793966460,,,,,,,0,\"SEP000000000001\",\"SEP000000000002\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 16,
+                    "cause_text": "Normal call clearing",
+                    "global_call_id": 7014,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    7014
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 0,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7014,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 16,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7014,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.014",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7014,7014,1793966400,,,,\"5555100\",,,16,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,0,,,,,,,,,,,,,,0,1793966460,,,,,,,0,\"SEP000000000001\",\"SEP000000000002\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "global_call_id": 7015,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    7015
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7015,
+                    "globalCallID_callManagerId": 2,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7015,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.015",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7015,7015,1793966400,,,,\"5555100\",,,,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,,,,,,,,,,,,,,,,1793966460,,,,,,,0,\"SEP000000000001\",\"SEP000000000002\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 16,
+                    "cause_text": "Normal call clearing",
+                    "global_call_id": 7016,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    7016
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 0,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7016,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 5,
+                    "origCause_value": 16,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7016,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.016",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7016,7016,1793966400,,,,\"5555100\",,,16,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,0,,,,,,,,,,,,,,,1793966460,,,,,,,0,\"SEP000000000001\",\"SEP000000000002\",,,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 17,
+                    "cause_text": "User busy",
+                    "global_call_id": 7017,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Busy"
+                },
+                "call_identifier": [
+                    7017
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 17,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7017,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 0,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7017,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.017",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7017,7017,1793966400,,,,\"5555100\",,,0,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,17,,,,,,,,,,,,,,,1793966460,,,,,,,0,\"SEP000000000001\",\"SEP000000000002\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7018,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Transferred"
+                },
+                "call_identifier": [
+                    7018
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7018,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 4,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7018,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.018",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7018,7018,1793966400,,,,5555100,,,,,,,,,,,,,,,,,,,,,5555200,5555200,,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,SEP000000000001,SEP000000000002,,,,,,4,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7019,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Transferred"
+                },
+                "call_identifier": [
+                    7019
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7019,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 34,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7019,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.019",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7019,7019,1793966400,,,,5555100,,,,,,,,,,,,,,,,,,,,,5555200,5555200,,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,SEP000000000001,SEP000000000002,,,,,,34,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7020,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Parked"
+                },
+                "call_identifier": [
+                    7020
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7020,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 7,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7020,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.020",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7020,7020,1793966400,,,,5555100,,,,,,,,,,,,,,,,,,,,,5555200,5555200,,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,SEP000000000001,SEP000000000002,,,,,,7,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7021,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Parked"
+                },
+                "call_identifier": [
+                    7021
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7021,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 8,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7021,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.021",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7021,7021,1793966400,,,,5555100,,,,,,,,,,,,,,,,,,,,,5555200,5555200,,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,SEP000000000001,SEP000000000002,,,,,,8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7022,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Parked"
+                },
+                "call_identifier": [
+                    7022
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7022,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 11,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7022,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.022",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7022,7022,1793966400,,,,5555100,,,,,,,,,,,,,,,,,,,,,5555200,5555200,,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,SEP000000000001,SEP000000000002,,,,,,11,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7023,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Conferenced"
+                },
+                "call_identifier": [
+                    7023
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7023,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 98,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7023,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.023",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7023,7023,1793966400,,,,5555100,,,,,,,,,,,,,,,,,,,,,5555200,5555200,,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,SEP000000000001,SEP000000000002,,,,,,98,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7024,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Referred"
+                },
+                "call_identifier": [
+                    7024
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7024,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 130,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7024,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.024",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7024,7024,1793966400,,,,5555100,,,,,,,,,,,,,,,,,,,,,5555200,5555200,,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,SEP000000000001,SEP000000000002,,,,,,130,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7025,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Referred"
+                },
+                "call_identifier": [
+                    7025
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7025,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 146,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7025,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.025",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7025,7025,1793966400,,,,5555100,,,,,,,,,,,,,,,,,,,,,5555200,5555200,,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,SEP000000000001,SEP000000000002,,,,,,146,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7026,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Forwarded"
+                },
+                "call_identifier": [
+                    7026
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7026,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 114,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7026,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.026",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7026,7026,1793966400,,,,5555100,,,,,,,,,,,,,,,,,,,,,5555200,5555200,,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,SEP000000000001,SEP000000000002,,,,,,114,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7027,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Transferred"
+                },
+                "call_identifier": [
+                    7027
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7027,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 0,
+                    "origCalledPartyRedirectReason": 4,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7027,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.027",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7027,7027,1793966400,,,,5555100,,,,,,,,,,,,,,,,,,,,,5555200,5555200,,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,SEP000000000001,SEP000000000002,,,,,4,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7028,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Referred"
+                },
+                "call_identifier": [
+                    7028
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7028,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 130,
+                    "origCalledPartyRedirectReason": 4,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7028,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.028",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7028,7028,1793966400,,,,5555100,,,,,,,,,,,,,,,,,,,,,5555200,5555200,,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,SEP000000000001,SEP000000000002,,,,,4,130,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7029,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Forwarded"
+                },
+                "call_identifier": [
+                    7029
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7029,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 114,
+                    "origCalledPartyRedirectReason": 4,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7029,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.029",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7029,7029,1793966400,,,,5555100,,,,,,,,,,,,,,,,,,,,,5555200,5555200,,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,SEP000000000001,SEP000000000002,,,,,4,114,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7030,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Forwarded"
+                },
+                "call_identifier": [
+                    7030
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7030,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 12,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7030,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.030",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7030,7030,1793966400,,,,5555100,,,,,,,,,,,,,,,,,,,,,5555200,5555200,,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,SEP000000000001,SEP000000000002,,,,,,12,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "global_call_id": 7031,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    7031
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7031,
+                    "globalCallID_callManagerId": 2,
+                    "lastRedirectRedirectReason": 4,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7031,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.031",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7031,7031,1793966400,,,,5555100,,,,,,,,,,,,,,,,,,,,,5555200,5555200,,,,,,,,,,,,,,,,,,1793966460,,,,,,,0,SEP000000000001,SEP000000000002,,,,,,4,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 21,
+                    "cause_text": "Call rejected",
+                    "global_call_id": 7032,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Rejected"
+                },
+                "call_identifier": [
+                    7032
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 21,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7032,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 16,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7032,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.032",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7032,7032,1793966400,,,,5555100,,,16,,,,,,,,,,,,,,,,,,5555200,5555200,,,21,,,,,,,,,,,,,,,1793966460,,,,,,,0,SEP000000000001,SEP000000000002,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 2717909013,
+                    "cause_text": "SIP 603 Decline",
+                    "global_call_id": 7033,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Rejected"
+                },
+                "call_identifier": [
+                    7033
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 2717909013,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7033,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 16,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7033,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.033",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7033,7033,1793966400,,,,5555100,,,16,,,,,,,,,,,,,,,,,,5555200,5555200,,,2717909013,,,,,,,,,,,,,,,1793966460,,,,,,,0,SEP000000000001,SEP000000000002,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 31,
+                    "cause_text": "Normal, unspecified",
+                    "global_call_id": 7034,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    7034
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 31,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7034,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 16,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7034,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.034",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7034,7034,1793966400,,,,5555100,,,16,,,,,,,,,,,,,,,,,,5555200,5555200,,,31,,,,,,,,,,,,,,,1793966460,,,,,,,0,SEP000000000001,SEP000000000002,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 1191182367,
+                    "cause_text": "SIP 487 Request Terminated",
+                    "global_call_id": 7035,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    7035
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 1191182367,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7035,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 16,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7035,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.035",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7035,7035,1793966400,,,,5555100,,,16,,,,,,,,,,,,,,,,,,5555200,5555200,,,1191182367,,,,,,,,,,,,,,,1793966460,,,,,,,0,SEP000000000001,SEP000000000002,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 18,
+                    "cause_text": "No user responding",
+                    "global_call_id": 7036,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Failed"
+                },
+                "call_identifier": [
+                    7036
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 18,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7036,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 16,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7036,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.036",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7036,7036,1793966400,,,,5555100,,,16,,,,,,,,,,,,,,,,,,5555200,5555200,,,18,,,,,,,,,,,,,,,1793966460,,,,,,,0,SEP000000000001,SEP000000000002,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 1073741842,
+                    "cause_text": "SIP 480 Temporarily Unavailable",
+                    "global_call_id": 7037,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Failed"
+                },
+                "call_identifier": [
+                    7037
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 1073741842,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7037,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 16,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7037,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.037",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7037,7037,1793966400,,,,5555100,,,16,,,,,,,,,,,,,,,,,,5555200,5555200,,,1073741842,,,,,,,,,,,,,,,1793966460,,,,,,,0,SEP000000000001,SEP000000000002,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 21,
+                    "cause_text": "Call rejected",
+                    "global_call_id": 7038,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Rejected"
+                },
+                "call_identifier": [
+                    7038
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 0,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 0,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7038,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 21,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7038,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.038",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7038,7038,1793966400,,,,5555100,,,21,,,,,,,,,,,,,,,,,,5555200,5555200,,,0,,,,,,,,,,,,,,,1793966460,,,,,,,0,SEP000000000001,SEP000000000002,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 21,
+                    "cause_text": "Call rejected",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 7039,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Completed"
+                },
+                "call_identifier": [
+                    7039
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 21,
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 7039,
+                    "globalCallID_callManagerId": 2,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 7039,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.039",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,7039,7039,1793966400,,,,5555100,,,,,,,,,,,,,,,,,,,,,5555200,5555200,,,21,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,SEP000000000001,SEP000000000002,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 12345,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    7001
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 7001,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "SEP000000000001",
+                    "directoryNum": "5555100",
+                    "duration": 60,
+                    "globalCallID_callId": 12345,
+                    "globalCallID_callManagerId": 2,
+                    "jitter": 2,
+                    "latency": 3,
+                    "nodeId": 1,
+                    "numberOctetsReceived": 1440,
+                    "numberOctetsSent": 1600,
+                    "numberPacketsLost": 1,
+                    "numberPacketsReceived": 9,
+                    "numberPacketsSent": 10,
+                    "pkid": "00000000-0000-0000-0000-000000000002",
+                    "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90"
+                },
+                "cmr_vq": {
+                    "cs": 0.0,
+                    "icr": 0.0,
+                    "mlqk": 4.5,
+                    "mlqkav": 4.4
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.099",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,12345,1,\"5555100\",7001,1793966460,10,1600,9,1440,1,2,3,\"00000000-0000-0000-0000-000000000002\",,,\"SEP000000000001\",\"MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90\",60,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,611 @@
+---
+description: Root pipeline for CUCM syslog messages. Reads the syslog frame and the Cisco UC message in it.
+processors:
+  - rename:
+      tag: rename_message_to_event_original
+      description: >-
+        The raw record line is kept in event.original. Every later step reads it from there. The tag preserve_original_event
+        is set on a failure; Elastic's global final pipeline removes event.original when the tag is absent.
+      field: message
+      target_field: event.original
+      ignore_missing: true
+      if: ctx.event?.original == null
+  - remove:
+      tag: remove_message_after_rename
+      description: The raw line is already in event.original, so a message that came in too is dropped.
+      field: message
+      ignore_missing: true
+      if: ctx.event?.original != null
+  - set:
+      tag: set_ecs_version
+      field: ecs.version
+      value: "9.3.0"
+  - set:
+      tag: set_event_module
+      field: event.module
+      value: cisco_cucm
+  - set:
+      tag: set_event_kind
+      field: event.kind
+      value: event
+  - drop:
+      tag: drop_blank_line
+      if: ctx.event?.original instanceof String == false || ctx.event.original.trim().isEmpty()
+  - set:
+      tag: set_reference_ingest_time
+      description: The reference time for estimates is the ingest time, replaced below by event.created if that is a string.
+      field: _tmp.reference
+      value: "{{{_ingest.timestamp}}}"
+  - set:
+      tag: set_reference_created
+      field: _tmp.reference
+      value: "{{{event.created}}}"
+      if: ctx.event?.created instanceof String
+  - script:
+      tag: parse_syslog_header
+      description: >-
+        Reads the syslog frame, `<PRI>[<sequence>: ][<host>: ]<message>` or, with a counter,
+        `<PRI><sequence>: : [<tag>]: <counter>: <host>: <message>`. PRI (0 to 191) gives log.syslog.priority,
+        facility and severity with their names. The sequence and the counter stay in _tmp.sequence and _tmp.counter
+        until the message is known to be a Cisco message. The host is split off only when the text after it starts
+        with a month name, so a message that has no host is not cut. The frame with a counter is read only if the
+        message after the host holds ` %UC_`; its tag goes to log.syslog.appname. Trailing CR and LF are removed. The
+        message goes to _tmp.uc. A message without a valid PRI leaves _tmp.uc unset.
+      lang: painless
+      source: |
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean isAsciiDigit(char c) {
+          return c >= (char) '0' && c <= (char) '9';
+        }
+
+        boolean onlyDigits(String text, int from, int to) {
+          if (to <= from || to > text.length()) {
+            return false;
+          }
+          for (int i = from; i < to; i++) {
+            if (isAsciiDigit(text.charAt(i)) == false) {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        Map section(Map parent, String name) {
+          if (parent.get(name) == null) {
+            parent.put(name, new HashMap());
+          }
+          return parent.get(name);
+        }
+
+        boolean startsWithMonth(String text) {
+          List MONTHS = ['Jan ', 'Feb ', 'Mar ', 'Apr ', 'May ', 'Jun ', 'Jul ', 'Aug ', 'Sep ', 'Oct ', 'Nov ', 'Dec '];
+          for (String month : MONTHS) {
+            if (text.startsWith(month)) {
+              return true;
+            }
+          }
+          return false;
+        }
+
+        // Reads `: [<tag>]: <counter>: <host>: <message>`, the part of the frame with a counter that follows the
+        // sequence. Returns the message and sets the tag, the counter and the host, or returns null if the shape does
+        // not match. The tag and the host have no space. The message must start with a month name and hold a UC tag.
+        String splitCounterFrame(String rest, Map syslog, Map tmp) {
+          String UC_TAG = ' %UC_';
+          String EMPTY_FIELD = ': ';
+          if (rest.startsWith(EMPTY_FIELD) == false) {
+            return null;
+          }
+          String afterEmpty = rest.substring(EMPTY_FIELD.length());
+          int tagEnd = afterEmpty.indexOf(': ');
+          if (tagEnd < 0 || afterEmpty.substring(0, tagEnd).indexOf(' ') >= 0) {
+            return null;
+          }
+          int counterStart = tagEnd + 2;
+          int counterEnd = counterStart;
+          while (counterEnd < afterEmpty.length() && isAsciiDigit(afterEmpty.charAt(counterEnd))) {
+            counterEnd++;
+          }
+          if (counterEnd == counterStart || afterEmpty.startsWith(': ', counterEnd) == false) {
+            return null;
+          }
+          String afterCounter = afterEmpty.substring(counterEnd + 2);
+          int hostEnd = afterCounter.indexOf(': ');
+          if (hostEnd <= 0 || afterCounter.substring(0, hostEnd).indexOf(' ') >= 0) {
+            return null;
+          }
+          String message = afterCounter.substring(hostEnd + 2);
+          if (startsWithMonth(message) == false || message.contains(UC_TAG) == false) {
+            return null;
+          }
+          if (tagEnd > 0) {
+            syslog.put('appname', afterEmpty.substring(0, tagEnd));
+          }
+          tmp.put('counter', afterEmpty.substring(counterStart, counterEnd));
+          syslog.put('hostname', afterCounter.substring(0, hostEnd));
+          return message;
+        }
+
+        List FACILITIES = ['kern', 'user', 'mail', 'daemon', 'auth', 'syslog', 'lpr', 'news', 'uucp', 'cron', 'authpriv',
+            'ftp', 'ntp', 'security', 'console', 'solaris-cron', 'local0', 'local1', 'local2', 'local3', 'local4',
+            'local5', 'local6', 'local7'];
+        List SEVERITIES = ['emergency', 'alert', 'critical', 'error', 'warning', 'notice', 'informational', 'debug'];
+        int FACILITY_DIVISOR = 8;
+        int MAX_PRIORITY = 191;
+        int MAX_PRIORITY_DIGITS = 3;
+        String message = ctx.event.original;
+        int close = message.indexOf('>');
+        if (message.startsWith('<') == false || close < 2 || close > MAX_PRIORITY_DIGITS + 1 || onlyDigits(message, 1, close) == false) {
+          return;
+        }
+        int priority = Integer.parseInt(message.substring(1, close));
+        if (priority > MAX_PRIORITY) {
+          return;
+        }
+        Map syslog = section(section(ctx, 'log'), 'syslog');
+        syslog.put('priority', (long) priority);
+        Map facility = section(syslog, 'facility');
+        facility.put('code', (long) (priority / FACILITY_DIVISOR));
+        facility.put('name', FACILITIES.get(priority / FACILITY_DIVISOR));
+        Map severity = section(syslog, 'severity');
+        severity.put('code', (long) (priority % FACILITY_DIVISOR));
+        severity.put('name', SEVERITIES.get(priority % FACILITY_DIVISOR));
+        // A line terminator is not part of the message.
+        int last = message.length();
+        while (last > close + 1 && (message.charAt(last - 1) == (char) 13 || message.charAt(last - 1) == (char) 10)) {
+          last--;
+        }
+        String rest = message.substring(close + 1, last);
+        int end = 0;
+        while (end < rest.length() && isAsciiDigit(rest.charAt(end))) {
+          end++;
+        }
+        if (end > 0 && rest.startsWith(': ', end)) {
+          ctx._tmp.sequence = rest.substring(0, end);
+          rest = rest.substring(end + 2);
+          String counterFrame = splitCounterFrame(rest, syslog, ctx._tmp);
+          if (counterFrame != null) {
+            ctx._tmp.uc = counterFrame;
+            return;
+          }
+        }
+        int separator = rest.indexOf(': ');
+        if (startsWithMonth(rest) == false && separator > 0 && rest.indexOf(' ') > separator
+            && startsWithMonth(rest.substring(separator + 2))) {
+          syslog.put('hostname', rest.substring(0, separator));
+          rest = rest.substring(separator + 2);
+        }
+        ctx._tmp.uc = rest;
+  - script:
+      tag: parse_uc_message
+      description: >-
+        Reads a Cisco UC message, `<Mon> <d> [<yyyy>] <HH:mm:ss>[.<SSS>] <zone> :  %<facility>-<severity>-<mnemonic>:
+        [%[<key>=<value>][...]: ]<description>`. Reads only _tmp.uc and _tmp.reference (the reference time in ISO
+        8601). If the shape matches, it sets _tmp.uc_known to true, _tmp.time (ISO 8601 with offset), _tmp.params (the
+        parameters in order), event.timezone, the tag cucm_timezone_unknown for a zone that is not known and
+        cisco_cucm.uc.{facility,severity,mnemonic,description}. Otherwise it sets only _tmp.uc_known to false, also for a
+        message with more than 65,536 characters and for a parameter block with a value that holds `%[`, a quoted message. The calendar
+        values are not checked, the date processor after it fails for an invalid date.
+      lang: painless
+      if: ctx._tmp?.uc instanceof String
+      source: |
+        // Painless has no shared code, so these functions are repeated in the other scripts that need them.
+        void addTag(Map record, String tag) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains(tag) == false) {
+            record.get('tags').add(tag);
+          }
+        }
+
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean isAsciiDigit(char c) {
+          return c >= (char) '0' && c <= (char) '9';
+        }
+
+        boolean onlyDigits(String text, int from, int to) {
+          if (to <= from || to > text.length()) {
+            return false;
+          }
+          for (int i = from; i < to; i++) {
+            if (isAsciiDigit(text.charAt(i)) == false) {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        Map section(Map parent, String name) {
+          if (parent.get(name) == null) {
+            parent.put(name, new HashMap());
+          }
+          return parent.get(name);
+        }
+
+        String pad2(int number) {
+          return (number < 10 ? '0' : '') + number;
+        }
+
+        // Returns +HH:MM for a zone name of the table or for +HH:MM and +HHMM (also with -), else null.
+        String zoneOffset(String zone) {
+          int MAX_HOURS = 14;
+          int MAX_MINUTES = 59;
+          Map ZONES = ['UTC': '+00:00', 'GMT': '+00:00', 'WET': '+00:00', 'WEST': '+01:00', 'CET': '+01:00',
+              'CEST': '+02:00', 'EET': '+02:00', 'EEST': '+03:00'];
+          if (ZONES.containsKey(zone)) {
+            return ZONES.get(zone);
+          }
+          boolean colon = zone.length() == 6 && zone.charAt(3) == (char) ':';
+          if ((zone.length() != 5 && colon == false) || (zone.charAt(0) != (char) '+' && zone.charAt(0) != (char) '-')) {
+            return null;
+          }
+          int minutesStart = colon ? 4 : 3;
+          if (onlyDigits(zone, 1, 3) == false || onlyDigits(zone, minutesStart, minutesStart + 2) == false) {
+            return null;
+          }
+          if (Integer.parseInt(zone.substring(1, 3)) > MAX_HOURS || Integer.parseInt(zone.substring(minutesStart)) > MAX_MINUTES) {
+            return null;
+          }
+          return zone.substring(0, 3) + ':' + zone.substring(minutesStart);
+        }
+
+        // The time as HH:mm:ss.SSS, or null if it has another shape. Milliseconds missing mean .000.
+        String clockTime(String time) {
+          boolean withMillis = time.length() == 12;
+          if (time.length() != 8 && withMillis == false) {
+            return null;
+          }
+          if (time.charAt(2) != (char) ':' || time.charAt(5) != (char) ':' || onlyDigits(time, 0, 2) == false
+              || onlyDigits(time, 3, 5) == false || onlyDigits(time, 6, 8) == false) {
+            return null;
+          }
+          if (withMillis == false) {
+            return time + '.000';
+          }
+          return time.charAt(8) == (char) '.' && onlyDigits(time, 9, 12) ? time : null;
+        }
+
+        // Days since 1970-01-01 of a Gregorian date with a positive year (days-from-civil). A day that the month does not
+        // have only shifts the result by a few days, the calendar is checked by the date processor.
+        long epochDay(int year, int month, int day) {
+          int shifted = month <= 2 ? year - 1 : year;
+          int era = shifted / 400;
+          int yearOfEra = shifted - era * 400;
+          int dayOfYear = (153 * (month + (month > 2 ? -3 : 9)) + 2) / 5 + day - 1;
+          int dayOfEra = yearOfEra * 365 + yearOfEra / 4 - yearOfEra / 100 + dayOfYear;
+          return era * 146097L + dayOfEra - 719468L;
+        }
+
+        // The year, among the reference year and the years next to it, that puts the line date nearest to the
+        // reference date (UTC); on a tie the earlier year.
+        int yearOfReference(String reference, int month, int day) {
+          ZonedDateTime utc = ZonedDateTime.parse(reference).withZoneSameInstant(ZoneId.of('UTC'));
+          long today = epochDay(utc.getYear(), utc.getMonthValue(), utc.getDayOfMonth());
+          int best = utc.getYear() - 1;
+          long bestDistance = -1L;
+          for (int year = utc.getYear() - 1; year <= utc.getYear() + 1; year++) {
+            long distance = epochDay(year, month, day) - today;
+            if (distance < 0) {
+              distance = -distance;
+            }
+            if (bestDistance < 0 || distance < bestDistance) {
+              best = year;
+              bestDistance = distance;
+            }
+          }
+          return best;
+        }
+
+        // Where a value ends, found in one forward pass: at the first `][` or `]: `, or at a final `]`. Returns -1 if
+        // the value has no end, or if it holds `%[`, a second block that quotes another message. Then the block is not
+        // read, because a key of the quoted message could be taken for a key of this one.
+        int valueEndOf(String uc, int valueStart) {
+          for (int i = valueStart; i < uc.length(); i++) {
+            char current = uc.charAt(i);
+            if (current == (char) '%' && uc.startsWith('%[', i)) {
+              return -1;
+            }
+            if (current == (char) ']' && (uc.startsWith('][', i) || uc.startsWith(']: ', i) || i == uc.length() - 1)) {
+              return i;
+            }
+          }
+          return -1;
+        }
+
+        // Reads the parameter block that starts at pos (after %[) into params. Returns the description, which
+        // is '' when the block ends the line, or null if the block is not well formed.
+        String parseParams(String uc, int pos, Map params) {
+          Set seen = new HashSet();
+          int next = pos;
+          while (true) {
+            int equals = uc.indexOf('=', next);
+            if (equals < 0) {
+              return null;
+            }
+            String rawKey = uc.substring(next, equals);
+            String key = rawKey.trim();
+            if (key.isEmpty() || rawKey.indexOf('[') >= 0 || rawKey.indexOf(']') >= 0) {
+              return null;
+            }
+            int valueStart = equals + 1;
+            int valueEnd = valueEndOf(uc, valueStart);
+            if (valueEnd < 0) {
+              return null;
+            }
+            String value = uc.substring(valueStart, valueEnd);
+            if (seen.add(key) && value.isEmpty() == false) {
+              params.put(key, value);
+            }
+            if (uc.startsWith('][', valueEnd)) {
+              next = valueEnd + 2;
+            } else {
+              return uc.startsWith(']: ', valueEnd) ? uc.substring(valueEnd + 3) : '';
+            }
+          }
+        }
+
+        // Returns the parsed message, or null if the shape does not match.
+        Map parseMessage(String uc, String reference) {
+          List MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+          int YEAR_LENGTH = 4;
+          int MAX_DAY_LENGTH = 2;
+          int separator = uc.indexOf(' :');
+          if (separator < 0) {
+            return null;
+          }
+          List tokens = new ArrayList();
+          for (String token : uc.substring(0, separator).splitOnToken(' ')) {
+            if (token.isEmpty() == false) {
+              tokens.add(token);
+            }
+          }
+          boolean withYear = tokens.size() == 5;
+          if (withYear == false && tokens.size() != 4) {
+            return null;
+          }
+          int month = MONTHS.indexOf(tokens.get(0)) + 1;
+          String dayText = tokens.get(1);
+          String yearText = withYear ? tokens.get(2) : null;
+          String clock = clockTime(tokens.get(withYear ? 3 : 2));
+          if (month == 0 || onlyDigits(dayText, 0, dayText.length()) == false || dayText.length() > MAX_DAY_LENGTH
+              || clock == null || (withYear && (yearText.length() != YEAR_LENGTH || onlyDigits(yearText, 0, YEAR_LENGTH) == false))) {
+            return null;
+          }
+          int start = separator + 2;
+          if (start >= uc.length() || uc.charAt(start) != (char) ' ') {
+            return null;
+          }
+          while (start < uc.length() && uc.charAt(start) == (char) ' ') {
+            start++;
+          }
+          int tagEnd = uc.indexOf(': ', start);
+          if (start >= uc.length() || uc.charAt(start) != (char) '%' || tagEnd < 0) {
+            return null;
+          }
+          String tag = uc.substring(start + 1, tagEnd);
+          int mnemonicDash = tag.lastIndexOf('-');
+          int severityDash = mnemonicDash > 0 ? tag.lastIndexOf('-', mnemonicDash - 1) : -1;
+          if (severityDash < 1 || mnemonicDash - severityDash != 2 || mnemonicDash == tag.length() - 1) {
+            return null;
+          }
+          char severity = tag.charAt(severityDash + 1);
+          if (severity < (char) '0' || severity > (char) '7') {
+            return null;
+          }
+          Map params = new LinkedHashMap();
+          String description = uc.substring(tagEnd + 2);
+          if (description.startsWith('%[')) {
+            description = parseParams(uc, tagEnd + 4, params);
+            if (description == null) {
+              return null;
+            }
+          }
+          int day = Integer.parseInt(dayText);
+          String year = withYear ? yearText : String.valueOf(yearOfReference(reference, month, day));
+          String offset = zoneOffset(tokens.get(tokens.size() - 1));
+          return [
+            'time': year + '-' + pad2(month) + '-' + pad2(day) + 'T' + clock + (offset == null ? '+00:00' : offset),
+            'zone': offset,
+            'facility': tag.substring(0, severityDash),
+            'severity': (long) (severity - (char) '0'),
+            'mnemonic': tag.substring(mnemonicDash + 1),
+            'params': params,
+            'description': description
+          ];
+        }
+
+        // Longer than any UDP datagram (65,507 bytes), so a message that came by UDP is never cut off by it. A longer
+        // line is not parsed, and the parser never has to read more than this.
+        int MAX_MESSAGE_LENGTH = 65536;
+        Map message = ctx._tmp.uc.length() > MAX_MESSAGE_LENGTH ? null : parseMessage(ctx._tmp.uc, ctx._tmp.reference);
+        if (message == null) {
+          ctx._tmp.uc_known = false;
+          return;
+        }
+        ctx._tmp.uc_known = true;
+        ctx._tmp.time = message.get('time');
+        ctx._tmp.params = message.get('params');
+        if (message.get('zone') == null) {
+          addTag(ctx, 'cucm_timezone_unknown');
+        } else {
+          ctx.event.timezone = message.get('zone');
+        }
+        if (ctx.cisco_cucm == null) {
+          ctx.cisco_cucm = new HashMap();
+        }
+        Map uc = section(ctx.cisco_cucm, 'uc');
+        uc.put('facility', message.get('facility'));
+        uc.put('severity', message.get('severity'));
+        uc.put('mnemonic', message.get('mnemonic'));
+        if (message.get('description').isEmpty() == false) {
+          uc.put('description', message.get('description'));
+        }
+  - script:
+      tag: map_uc_params
+      description: >-
+        Stores the sequence number and the counter (_tmp.sequence, _tmp.counter) and maps the parameters of the Cisco
+        message (_tmp.params). For a cisco_cucm.uc.* field the first spelling of a parameter wins. cisco_cucm.node is the NodeID
+        of the message. The other parameters go to cisco_cucm.uc.params. For the mnemonic RTMT_ALERT, AlertName and
+        AlertDetail are also copied to cisco_cucm.alert.name (and cisco_cucm.alert.display_name) and cisco_cucm.alert.description, where #012 becomes a line break.
+      lang: painless
+      if: ctx._tmp?.uc_known == true
+      source: |
+        // Painless has no shared code, so this function is repeated in the other scripts that convert.
+        // A value that cannot be converted is removed by the caller, and the record is tagged.
+        void reject(Map record, String name) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains('cucm_value_not_converted') == false) {
+            record.get('tags').add('cucm_value_not_converted');
+          }
+          Map cisco_cucm = record.get('cisco_cucm');
+          if (cisco_cucm.get('unconverted_fields') == null) {
+            cisco_cucm.put('unconverted_fields', new ArrayList());
+          }
+          cisco_cucm.get('unconverted_fields').add(name);
+        }
+
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean isAsciiDigit(char c) {
+          return c >= (char) '0' && c <= (char) '9';
+        }
+
+        // Returns -1 for a value that is not ASCII digits only or does not fit a long.
+        long parseDigits(String text) {
+          if (text.isEmpty()) {
+            return -1L;
+          }
+          for (int i = 0; i < text.length(); i++) {
+            if (isAsciiDigit(text.charAt(i)) == false) {
+              return -1L;
+            }
+          }
+          try {
+            return Long.parseLong(text);
+          } catch (NumberFormatException e) {
+            return -1L;
+          }
+        }
+
+        Map section(Map parent, String name) {
+          if (parent.get(name) == null) {
+            parent.put(name, new HashMap());
+          }
+          return parent.get(name);
+        }
+
+        // The syslog numbers are stored as long. A number that does not fit is rejected like any other value.
+        void storeNumber(Map record, String text, String name) {
+          long number = parseDigits(text);
+          if (number < 0) {
+            reject(record, 'cisco_cucm.syslog.' + name);
+          } else {
+            section(section(record, 'cisco_cucm'), 'syslog').put(name, number);
+          }
+        }
+
+        String NEWLINE_CODE = '#012';
+        // Painless strings have no backslash-n escape.
+        String LINE_BREAK = String.valueOf((char) 10);
+        String ALERT_MNEMONIC = 'RTMT_ALERT';
+        Map UC_FIELDS = ['App ID': 'app_id', 'AppID': 'app_id', 'Cluster ID': 'cluster_id', 'ClusterID': 'cluster_id',
+            'Node ID': 'node_id', 'NodeID': 'node_id'];
+        // reject() needs ctx.cisco_cucm before the first value is mapped.
+        if (ctx.cisco_cucm == null) {
+          ctx.cisco_cucm = new HashMap();
+        }
+        if (ctx._tmp.sequence != null) {
+          storeNumber(ctx, ctx._tmp.sequence, 'sequence');
+        }
+        if (ctx._tmp.counter != null) {
+          storeNumber(ctx, ctx._tmp.counter, 'counter');
+        }
+        Map uc = section(ctx.cisco_cucm, 'uc');
+        Map others = new LinkedHashMap();
+        for (Map.Entry entry : ctx._tmp.params.entrySet()) {
+          String slot = UC_FIELDS.get(entry.getKey());
+          if (slot == null) {
+            others.put(entry.getKey(), entry.getValue());
+          } else if (uc.containsKey(slot) == false) {
+            uc.put(slot, entry.getValue());
+          }
+        }
+        if (others.isEmpty() == false) {
+          uc.put('params', others);
+        }
+        if (uc.containsKey('node_id')) {
+          ctx.cisco_cucm.node = uc.get('node_id');
+        }
+        if (uc.get('mnemonic') == ALERT_MNEMONIC) {
+          Map alert = section(ctx.cisco_cucm, 'alert');
+          if (ctx._tmp.params.get('AlertName') != null) {
+            alert.put('name', ctx._tmp.params.get('AlertName'));
+            alert.put('display_name', ctx._tmp.params.get('AlertName'));
+          }
+          if (ctx._tmp.params.get('AlertDetail') != null) {
+            alert.put('description', ctx._tmp.params.get('AlertDetail').replace(NEWLINE_CODE, LINE_BREAK));
+          }
+          if (alert.isEmpty()) {
+            ctx.cisco_cucm.remove('alert');
+          }
+        }
+  - append:
+      tag: tag_layout_unknown
+      field: tags
+      value: cucm_syslog_layout_unknown
+      allow_duplicates: false
+      if: ctx._tmp?.uc_known != true
+  - set:
+      tag: set_reference_timestamp
+      description: The Agent sets @timestamp to the time of receipt; without it the reference time is used.
+      field: "@timestamp"
+      value: "{{{_tmp.reference}}}"
+      override: false
+      if: ctx._tmp?.uc_known != true
+  - date:
+      tag: parse_time
+      if: ctx._tmp?.uc_known == true
+      field: _tmp.time
+      formats:
+        - ISO8601
+      target_field: "@timestamp"
+  - append:
+      tag: append_event_category
+      field: event.category
+      value: host
+      allow_duplicates: false
+  - append:
+      tag: append_event_type
+      field: event.type
+      value: info
+      allow_duplicates: false
+  - remove:
+      tag: remove_tmp
+      field: _tmp
+      ignore_missing: true
+  - set:
+      tag: set_message_from_event_original
+      description: message keeps the received line, because the dashboards and the saved search show it.
+      field: message
+      copy_from: event.original
+      ignore_empty_value: true
+on_failure:
+  - append:
+      tag: append_pipeline_error_message
+      field: error.message
+      value: >-
+        Processor '{{{ _ingest.on_failure_processor_type }}}'
+        {{{#_ingest.on_failure_processor_tag}}}with tag '{{{ _ingest.on_failure_processor_tag }}}'
+        {{{/_ingest.on_failure_processor_tag}}}in pipeline '{{{ _ingest.pipeline }}}'
+        failed with message '{{{ _ingest.on_failure_message }}}'
+  - set:
+      tag: set_pipeline_error_to_event_kind
+      field: event.kind
+      value: pipeline_error
+  - append:
+      tag: append_preserve_original_event_on_failure
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false

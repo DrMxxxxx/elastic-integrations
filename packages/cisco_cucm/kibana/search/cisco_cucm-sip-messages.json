@@ -1,0 +1,93 @@
+{
+    "attributes": {
+        "description": "SIP messages of a call in the order of the SIP sequence diagram.",
+        "tabs": [
+            {
+                "attributes": {
+                    "columns": [
+                        "@timestamp",
+                        "network.direction",
+                        "cisco_cucm.sip.method",
+                        "cisco_cucm.sip.status_code",
+                        "source.ip",
+                        "destination.ip",
+                        "cisco_cucm.node",
+                        "cisco_cucm.sip.cseq_number",
+                        "cisco_cucm.sip.from_tag",
+                        "cisco_cucm.sip.call_id"
+                    ],
+                    "grid": {
+                        "columns": {
+                            "@timestamp": {
+                                "width": 170
+                            },
+                            "cisco_cucm.node": {
+                                "width": 110
+                            },
+                            "cisco_cucm.sip.cseq_number": {
+                                "width": 90
+                            },
+                            "cisco_cucm.sip.from_tag": {
+                                "width": 140
+                            },
+                            "cisco_cucm.sip.method": {
+                                "width": 100
+                            },
+                            "cisco_cucm.sip.status_code": {
+                                "width": 95
+                            },
+                            "destination.ip": {
+                                "width": 120
+                            },
+                            "network.direction": {
+                                "width": 90
+                            },
+                            "source.ip": {
+                                "width": 120
+                            }
+                        }
+                    },
+                    "headerRowHeight": 1,
+                    "hideChart": true,
+                    "isTextBasedQuery": false,
+                    "kibanaSavedObjectMeta": {
+                        "searchSourceJSON": "{\"query\": {\"query\": \"cisco_cucm.sip.call_id:*\", \"language\": \"kuery\"}, \"filter\": [], \"indexRefName\": \"kibanaSavedObjectMeta.searchSourceJSON.index\"}"
+                    },
+                    "rowHeight": 1,
+                    "sort": [
+                        [
+                            "@timestamp",
+                            "asc"
+                        ],
+                        [
+                            "cisco_cucm.node",
+                            "asc"
+                        ],
+                        [
+                            "cisco_cucm.sdl.file_number",
+                            "asc"
+                        ],
+                        [
+                            "cisco_cucm.sdl.sequence",
+                            "asc"
+                        ]
+                    ]
+                },
+                "id": "661b7cf2-73b7-5c0b-9b41-d9752e564e39",
+                "label": "Untitled"
+            }
+        ],
+        "title": "[Logs Cisco CUCM] SIP messages"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "id": "cisco_cucm-sip-messages",
+    "references": [
+        {
+            "id": "cisco_cucm-logs-sip",
+            "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+            "type": "index-pattern"
+        }
+    ],
+    "type": "search",
+    "typeMigrationVersion": "10.13.0"
+}

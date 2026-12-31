@@ -1,0 +1,791 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-14T10:00:00.001Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "CC",
+                    "type": "SETUP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.001|CC|SETUP|*|*|*|*|*|*|*",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.002Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "CC",
+                    "type": "SETUP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.002|CC|SETUP|||||||",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.003Z",
+            "cisco_cucm": {
+                "call_identifier": [
+                    1001
+                ],
+                "calllog": {
+                    "cause_value": 16,
+                    "class": "CC",
+                    "dest_call_identifier": 0,
+                    "orig_call_identifier": 1001,
+                    "type": "RELEASE"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.003|CC|RELEASE|1001|0|00000000000000000000000000000000|0|16",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.004Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "cause_value": 0,
+                    "class": "CC",
+                    "dest_call_identifier": 0,
+                    "local_session_id": "00000000000000000000000000000001",
+                    "orig_call_identifier": 0,
+                    "remote_session_id": "10000000000000000000000000000000",
+                    "type": "RELEASE"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "session_id": [
+                    "00000000000000000000000000000001",
+                    "10000000000000000000000000000000"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.004|CC|RELEASE|0|0|00000000000000000000000000000001|10000000000000000000000000000000|0",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.005Z",
+            "cisco_cucm": {
+                "call_identifier": [
+                    2000,
+                    1000
+                ],
+                "calllog": {
+                    "called_party_number": " 5550101 ",
+                    "calling_party_number": "00550101",
+                    "class": "CC",
+                    "dest_call_identifier": 1000,
+                    "final_called_party_number": "NULL",
+                    "local_session_id": "ABCDEF",
+                    "orig_call_identifier": 2000,
+                    "remote_session_id": "ann",
+                    "type": "SETUP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "session_id": [
+                    "ABCDEF",
+                    "ann"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.005|CC|SETUP|2000|1000|00550101| 5550101 |NULL|ABCDEF|ann",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.006Z",
+            "cisco_cucm": {
+                "call_identifier": [
+                    1001
+                ],
+                "calllog": {
+                    "called_party_number": "+15550101",
+                    "calling_party_number": "+15550100",
+                    "class": "CC",
+                    "dest_call_identifier": 1001,
+                    "final_called_party_number": "+15550101",
+                    "local_session_id": "0123456789abcdef0123456789abcdef",
+                    "orig_call_identifier": 1001,
+                    "remote_session_id": "fedcba9876543210fedcba9876543210",
+                    "type": "SETUP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "session_id": [
+                    "0123456789abcdef0123456789abcdef",
+                    "fedcba9876543210fedcba9876543210"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.006|CC|SETUP|1001|1001|+15550100|+15550101|+15550101|0123456789abcdef0123456789abcdef|fedcba9876543210fedcba9876543210",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.007Z",
+            "cisco_cucm": {
+                "call_identifier": [
+                    1001
+                ],
+                "calllog": {
+                    "class": "CC",
+                    "new_call_identifier": 1001,
+                    "old_call_identifier": 1001,
+                    "redirect_reason": "Recording",
+                    "type": "REDIRECTRES",
+                    "unnamed_5": "1",
+                    "unnamed_8": "2"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.007|CC|REDIRECTRES|Recording|1|1001|1001|2|",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.008Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "CC",
+                    "new_call_identifier": 0,
+                    "old_call_identifier": 0,
+                    "type": "REDIRECTRES"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.008|CC|REDIRECTRES|*|*|0|0|*|",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.009Z",
+            "cisco_cucm": {
+                "call_identifier": [
+                    9223372036854775807
+                ],
+                "calllog": {
+                    "cause_value": 16,
+                    "class": "CC",
+                    "orig_call_identifier": 9223372036854775807,
+                    "type": "RELEASE"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.calllog.dest_call_identifier"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.009|CC|RELEASE|9223372036854775807|9223372036854775808|*|*|16",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.010Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "called_party_number": "5550101",
+                    "calling_party_number": "+15550100",
+                    "class": "CC",
+                    "final_called_party_number": "5550101",
+                    "local_session_id": "0123456789abcdef0123456789abcdef",
+                    "type": "SETUP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "session_id": [
+                    "0123456789abcdef0123456789abcdef"
+                ],
+                "unconverted_fields": [
+                    "cisco_cucm.calllog.orig_call_identifier",
+                    "cisco_cucm.calllog.dest_call_identifier"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.010|CC|SETUP|12a|99999999999999999999|+15550100|5550101|5550101|0123456789abcdef0123456789abcdef|*",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.011Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "called_party_number": "5550101",
+                    "calling_party_number": "+15550100",
+                    "class": "CC",
+                    "final_called_party_number": "5550101",
+                    "local_session_id": "0123456789abcdef0123456789abcdef",
+                    "type": "REJECT"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "session_id": [
+                    "0123456789abcdef0123456789abcdef"
+                ],
+                "unconverted_fields": [
+                    "cisco_cucm.calllog.orig_call_identifier",
+                    "cisco_cucm.calllog.dest_call_identifier",
+                    "cisco_cucm.calllog.cause_value"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.011|CC|REJECT|-1|١٢|+15550100|5550101|5550101|0123456789abcdef0123456789abcdef|*|abc",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.012Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "CC",
+                    "redirect_from_number": "+15550100",
+                    "redirect_reason": "Recording",
+                    "redirect_to_number": "+15550102",
+                    "type": "REDIRECTREQ",
+                    "unnamed_5": "1",
+                    "unnamed_9": "2"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.call_identifier"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.012|CC|REDIRECTREQ|Recording|1|abc|+15550100|+15550102|2|",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.013Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "MRM",
+                    "resource": "ANN",
+                    "type": "REQ",
+                    "unnamed_5": "NULL"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.013|MRM|REQ|ANN|NULL|0|*",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.014Z",
+            "cisco_cucm": {
+                "call_identifier": [
+                    1001,
+                    1002
+                ],
+                "calllog": {
+                    "called_party_number": "日本語",
+                    "calling_party_number": "+1555ÜBUNG",
+                    "class": "CC",
+                    "dest_call_identifier": 1002,
+                    "final_called_party_number": "😀",
+                    "local_session_id": "0123456789abcdef0123456789abcdef",
+                    "orig_call_identifier": 1001,
+                    "type": "SETUP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "session_id": [
+                    "0123456789abcdef0123456789abcdef"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.014|CC|SETUP|1001|1002|+1555ÜBUNG|日本語|😀|0123456789abcdef0123456789abcdef|*",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.015Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFÜBUNG-日本",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sip": {
+                    "call_id": "abc@192.0.2.13",
+                    "method": "INVITE"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.calllog.message_index"
+                ]
+            },
+            "destination": {
+                "ip": "192.0.2.141",
+                "port": 5060
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.015|SIPL|0|TCP|IN|192.0.2.141|5060|CSFÜBUNG-日本|192.0.2.13|52388|*|x|abc@192.0.2.13^*^*|INVITE",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.13",
+                    "192.0.2.141"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.13",
+                "port": 52388
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.016Z",
+            "cisco_cucm": {
+                "call_identifier": [
+                    1001,
+                    1002
+                ],
+                "calllog": {
+                    "called_party_number": "5550101",
+                    "calling_party_number": "+15550100",
+                    "class": "CC",
+                    "dest_call_identifier": 1002,
+                    "final_called_party_number": "5550101",
+                    "local_session_id": "0123456789abcdef0123456789abcdef",
+                    "orig_call_identifier": 1001,
+                    "type": "SETUP"
+                },
+                "session_id": [
+                    "0123456789abcdef0123456789abcdef"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.016|CC|SETUP|1001|1002|+15550100|5550101|5550101|0123456789abcdef0123456789abcdef|*",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-12-31T23:59:59.999Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "CC",
+                    "type": "SETUP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/12/31 23:59:59.999|CC|SETUP|*|*|*|*|*|*|*",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

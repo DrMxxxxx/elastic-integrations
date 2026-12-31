@@ -1,0 +1,39 @@
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: cluster
+      type: keyword
+      description: Cluster name, taken from the file path.
+    - name: node
+      type: keyword
+      description: Node name, taken from the file path.
+    - name: service
+      type: keyword
+      description: CUCM service, taken from the file path.
+    - name: log_dir
+      type: keyword
+      description: Folder of the file on the node below the log root of its service, taken from the part of the file path between the day folder and the file name. Missing when the file lies directly in the day folder.
+    - name: unconverted_fields
+      type: keyword
+      description: Fields whose value could not be converted to the mapped type. The value was removed, and the record has the tag cucm_value_not_converted.
+    - name: sdl
+      type: group
+      fields:
+        - name: sequence
+          type: keyword
+          description: Sequence field at the start of the record. Orders records within one millisecond. Keyword, because of leading zeros.
+        - name: signal_number
+          type: long
+          description: Integer part of sequence, the SDL signal number. All records of one signal and its digit analysis share it, while the part after the dot differs. Not set if the integer part is not digits or does not fit a long.
+        - name: type
+          type: keyword
+          description: Record type, such as AppInfo or SdlSig.
+        - name: node_id
+          type: long
+          description: Node ID from the file name, the first number of SDL<node>_<process>_<file>. Process references such as (10,100,167,52412) start with it. Not set if the file name does not have this form.
+        - name: process_id
+          type: long
+          description: Process ID from the file name, the second number of SDL<node>_<process>_<file>. Not set if the file name does not have this form.
+        - name: file_number
+          type: long
+          description: File number from the file name, the third number of SDL<node>_<process>_<file>. Not set if the file name does not have this form.

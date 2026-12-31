@@ -1,0 +1,183 @@
+# Runs as the installing user (_meta.run_as_kibana_system: false), because kibana_system has no privileges on the cisco_cucm
+# indices. Skips the cold and frozen tiers, which are slow searchable storage while dashboards need current data.
+# One document per call: the call list and the call quality panels read it. The CDR record of the call and the grades
+# of its CMR records (set by the cdr ingest pipeline, see set_cmr_grade) are merged here, because Discover can show one
+# index only and the grade needs both record kinds.
+# - Group: cisco_cucm.cluster and the global call ID. The cdr pipeline copies the global call ID of a CDR and of a CMR to
+#   cisco_cucm.call.global_call_manager_id and cisco_cucm.call.global_call_id, because the CDR columns and the CMR columns are
+#   stored under different names. The Cisco CDR guide (release 15, CDR field descriptions) says that globalCallID_callId
+#   is unique per call, allocated per call server and kept over restarts of Unified CM, so cluster, manager ID and call
+#   ID are the key and no time part is added. Known limit: the call ID repeats only after the counter
+#   wraps, after a very long time and an enormous number of calls, not after a restart. Only then could two calls of one
+#   cluster and manager merge into one document. The group names are cisco_cucm.global_call_*, because cisco_cucm.call is the object
+#   of the scripted metric and a name cannot be an object and a field.
+# - Values: the latest CDR of the call (by @timestamp, for a transferred or conferenced call that is the one that
+#   describes the end) and the worst grade (highest cisco_cucm.cmr.grade_rank) of all its CMRs. A scripted metric builds the
+#   object cisco_cucm.call with clean field names; top_metrics would nest every field under the name of the aggregation.
+#   The reduce script also writes cisco_cucm.call.devices (both device names, once each) and, for a call with a CDR but no
+#   graded CMR, the grade text "No quality values" (the NO_DATA_GRADE of the dashboards) without grade_rank.
+#   The script reads a field only if the backing index maps it (doc.containsKey), because the CDR indices from before
+#   0.21.0 have no cisco_cucm.call.* fields.
+# - @timestamp is the start of the call (dateTimeOrigination). A call with a CMR but no CDR yet has no @timestamp and
+#   is not shown by a data view with this time field; the CDR replaces the document when it arrives.
+# - Continuous: a checkpoint reads the calls that have documents with a new event.ingested and builds only these again.
+#   The source has no time range, so a call is complete even when its records arrive far apart. The first start reads
+#   the whole history once.
+# - No retention_policy (on purpose): the call list keeps every call, one small document per call, also after
+#   the CDR stream deleted its records, for long-term statistics. A call with a CMR but no CDR has no @timestamp.
+# - Documents with error.message (pipeline failures) are skipped, because they have no fields to group on.
+description: One document per call (cluster and global call ID) of logs-cisco_cucm.cdr-*, with the latest CDR fields and the worst call quality grade of the CMR records.
+source:
+  index:
+    - "logs-cisco_cucm.cdr-*"
+  query:
+    bool:
+      must_not:
+        - exists:
+            field: error.message
+        - terms:
+            _tier: [data_frozen, data_cold]
+dest:
+  index: "logs-cisco_cucm_latest.call-2"
+  aliases:
+    - alias: "logs-cisco_cucm_latest.call"
+      move_on_creation: true
+pivot:
+  group_by:
+    cisco_cucm.cluster:
+      terms:
+        field: cisco_cucm.cluster
+    cisco_cucm.global_call_manager_id:
+      terms:
+        field: cisco_cucm.call.global_call_manager_id
+    cisco_cucm.global_call_id:
+      terms:
+        field: cisco_cucm.call.global_call_id
+  aggregations:
+    "@timestamp":
+      min:
+        field: cisco_cucm.cdr.dateTimeOrigination
+    cisco_cucm.call:
+      scripted_metric:
+        init_script: |
+          state.cdr = null;
+          state.rank = -1;
+          state.grade = null;
+        map_script: |
+          // Painless functions cannot see doc, so it is passed in. A date becomes text for the date mapping.
+          def read(def doc, String name) {
+            if (doc.containsKey(name) == false || doc[name].size() == 0) {
+              return null;
+            }
+            def value = doc[name].value;
+            return value instanceof ZonedDateTime ? value.toInstant().toString() : value;
+          }
+          def record = read(doc, 'cisco_cucm.record');
+          if (record == 'cdr') {
+            long stamp = doc['@timestamp'].value.toInstant().toEpochMilli();
+            if (state.cdr == null || stamp > state.cdr.get('stamp')) {
+              // Name in the call document -> field of the CDR record.
+              Map cdrFields = [
+                'calling': 'cisco_cucm.cdr.callingPartyNumber',
+                'calling_partition': 'cisco_cucm.cdr.callingPartyNumberPartition',
+                'original_called': 'cisco_cucm.cdr.originalCalledPartyNumber',
+                'final_called': 'cisco_cucm.cdr.finalCalledPartyNumber',
+                'final_called_partition': 'cisco_cucm.cdr.finalCalledPartyNumberPartition',
+                'hunt_pilot': 'cisco_cucm.cdr.huntPilotDN',
+                'duration': 'cisco_cucm.cdr.duration',
+                'connect_time': 'cisco_cucm.cdr.dateTimeConnect',
+                'disconnect_time': 'cisco_cucm.cdr.dateTimeDisconnect',
+                'orig_leg': 'cisco_cucm.cdr.origLegCallIdentifier',
+                'dest_leg': 'cisco_cucm.cdr.destLegIdentifier',
+                'orig_device': 'cisco_cucm.cdr.origDeviceName',
+                'dest_device': 'cisco_cucm.cdr.destDeviceName',
+                'orig_ip': 'cisco_cucm.cdr.origIpv4v6Addr',
+                'dest_ip': 'cisco_cucm.cdr.destIpv4v6Addr',
+                'status': 'cisco_cucm.call.status',
+                'cause': 'cisco_cucm.call.cause',
+                'cause_text': 'cisco_cucm.call.cause_text',
+                'security': 'cisco_cucm.call.security',
+                'orig_codec': 'cisco_cucm.call.orig_codec',
+                'dest_codec': 'cisco_cucm.call.dest_codec',
+                'codec': 'cisco_cucm.call.codec',
+                'local_hour': 'cisco_cucm.call.local_hour',
+                'local_weekday': 'cisco_cucm.call.local_weekday',
+                'duration_class': 'cisco_cucm.call.duration_class',
+                'duration_range': 'cisco_cucm.call.duration_range',
+                'orig_media_ip': 'cisco_cucm.call.orig_media_ip',
+                'dest_media_ip': 'cisco_cucm.call.dest_media_ip',
+                'timezone': 'event.timezone'
+              ];
+              Map row = new HashMap();
+              row.put('stamp', stamp);
+              for (def entry : cdrFields.entrySet()) {
+                def value = read(doc, entry.getValue());
+                if (value != null) {
+                  row.put(entry.getKey(), value);
+                }
+              }
+              state.cdr = row;
+            }
+          } else if (record == 'cmr') {
+            def rank = read(doc, 'cisco_cucm.cmr.grade_rank');
+            if (rank != null && rank > state.rank) {
+              state.rank = rank;
+              state.grade = read(doc, 'cisco_cucm.cmr.grade');
+            }
+          }
+        combine_script: |
+          return state;
+        reduce_script: |
+          // Merges the states of the shards: the CDR with the latest @timestamp, the highest grade.
+          Map latest = null;
+          long rank = -1;
+          def grade = null;
+          for (def state : states) {
+            if (state == null) {
+              continue;
+            }
+            if (state.cdr != null && (latest == null || state.cdr.get('stamp') > latest.get('stamp'))) {
+              latest = state.cdr;
+            }
+            if (state.rank > rank) {
+              rank = state.rank;
+              grade = state.grade;
+            }
+          }
+          Map call = new HashMap();
+          if (latest != null) {
+            call.putAll(latest);
+            call.remove('stamp');
+          }
+          // A call with a CDR but no graded CMR gets the text of NO_DATA_GRADE in the dashboards (no grade_rank).
+          if (grade != null) {
+            call.put('grade_rank', rank);
+            call.put('grade', grade);
+          } else if (latest != null) {
+            call.put('grade', 'No quality values');
+          }
+          // The names of both devices, once each, for one term or one STATS BY over the devices of a call.
+          if (latest != null) {
+            List devices = new ArrayList();
+            for (String key : ['orig_device', 'dest_device']) {
+              def device = latest.get(key);
+              if (device != null && devices.contains(device) == false) {
+                devices.add(device);
+              }
+            }
+            if (devices.isEmpty() == false) {
+              call.put('devices', devices);
+            }
+          }
+          return call.isEmpty() ? null : call;
+frequency: 1m
+sync:
+  time:
+    field: event.ingested
+    delay: 60s
+settings:
+  unattended: true
+_meta:
+  managed: true
+  run_as_kibana_system: false
+  fleet_transform_version: 0.5.2

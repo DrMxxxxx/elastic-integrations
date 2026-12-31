@@ -1,0 +1,315 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2023-11-14T22:13:20.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Alert text. UserID : readonly AppID : Cisco Tomcat ClusterID :  NodeID : host1.example.com  TimeStamp : Sun Dec 20 10:00:00 CET 2026",
+                    "display_name": "TomcatOneLine",
+                    "group_id": "System",
+                    "name": "TomcatOneLine",
+                    "node": "host1.example.com",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "host1.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:21.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Alert text. AppID : Cisco Smart License Manager ClusterID :  NodeID : host1.example.com  TimeStamp : Fri Dec 18 10:00:00 CET 2026",
+                    "display_name": "LicenseOneLine",
+                    "group_id": "System",
+                    "name": "LicenseOneLine",
+                    "node": "host1.example.com",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "host1.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:22.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Alert text. AppID : Example Tool ClusterID :  NodeID :  TimeStamp : Fri Dec 18 10:00:00 CET 2026",
+                    "display_name": "EmptyNodeId",
+                    "group_id": "System",
+                    "name": "EmptyNodeId",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:23.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Link out of service. LocalNodeId : 1 RemoteIPAddress : HOST2.EXAMPLE.COM RemoteNodeID : 2 AppID : Example Tool NodeID : host1.example.com  TimeStamp : x",
+                    "display_name": "RemoteNodeId",
+                    "group_id": "System",
+                    "name": "RemoteNodeId",
+                    "node": "host1.example.com",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "host1.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:24.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "On Wed Dec 02 20:09:09 CET 2026, alert DBReplicationFailure has occured. Counter Replicate_State of Example on node host1.example.com has state value of 3.",
+                    "display_name": "DbReplication",
+                    "group_id": "System",
+                    "name": "DbReplication",
+                    "node": "host1.example.com",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "host1.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:25.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "ServerDown occurred. Node host2.example.com is unreachable. The alert is generated on Wed Dec 02 20:09:39 CET 2026 on node host2.example.com.",
+                    "display_name": "ServerDownText",
+                    "group_id": "System",
+                    "name": "ServerDownText",
+                    "node": "host2.example.com",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "host2.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:26.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "At Thu Dec 03 08:03:52 CET 2026 on node , the following events generated: AppID : Example Tool NodeID : host2.example.com  TimeStamp : x",
+                    "display_name": "EmptyOnNode",
+                    "group_id": "System",
+                    "name": "EmptyOnNode",
+                    "node": "host2.example.com",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "host2.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:27.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "The alert is generated on Wed Dec 02 20:09:39 CET 2026 on cluster StandAloneCluster.",
+                    "display_name": "ClusterWide",
+                    "group_id": "System",
+                    "name": "ClusterWide",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:28.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Text mentions NodeID : host5.example.com in a sentence.",
+                    "display_name": "InlineNodeId",
+                    "group_id": "System",
+                    "name": "InlineNodeId",
+                    "node": "host5.example.com",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "host5.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

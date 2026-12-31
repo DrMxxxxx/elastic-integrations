@@ -1,0 +1,24 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-na",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "Café Dienst",
+                        "status": "1",
+                        "elapsed": "7",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        }
+    ]
+}

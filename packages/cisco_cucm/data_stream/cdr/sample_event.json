@@ -1,0 +1,121 @@
+{
+    "@timestamp": "2026-01-15T08:30:02.500Z",
+    "agent": {
+        "ephemeral_id": "5e45000a-eb4d-4e6f-a9f4-f3e83eb20c22",
+        "id": "9f53ff07-0676-4d3f-8225-cdb8f930926d",
+        "name": "elastic-agent-27573",
+        "type": "filebeat",
+        "version": "9.6.0"
+    },
+    "cisco_cucm": {
+        "call": {
+            "global_call_id": 12345,
+            "global_call_manager_id": 2
+        },
+        "call_identifier": [
+            16777216
+        ],
+        "cluster": "cluster1",
+        "cmr": {
+            "callIdentifier": 16777216,
+            "cdrRecordType": 2,
+            "dateTimeStamp": "2026-11-06T12:01:00.000Z",
+            "deviceName": "SEP000000000001",
+            "directoryNum": "5555100",
+            "duration": 60,
+            "globalCallID_callId": 12345,
+            "globalCallID_callManagerId": 2,
+            "jitter": 2,
+            "latency": 3,
+            "nodeId": 1,
+            "numberOctetsReceived": 1440,
+            "numberOctetsSent": 1600,
+            "numberPacketsLost": 1,
+            "numberPacketsReceived": 9,
+            "numberPacketsSent": 10,
+            "pkid": "00000000-0000-0000-0000-000000000002",
+            "varVQMetrics": "MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90"
+        },
+        "cmr_vq": {
+            "cs": 0.0,
+            "icr": 0.0,
+            "mlqk": 4.5,
+            "mlqkav": 4.4
+        },
+        "node": "cucm-pub",
+        "record": "cmr",
+        "sdl": {
+            "file_number": 123,
+            "node_id": 1,
+            "process_id": 100,
+            "sequence": "00123456.006",
+            "signal_number": 123456,
+            "type": "AppInfo"
+        },
+        "service": "CiscoCallManager"
+    },
+    "data_stream": {
+        "dataset": "cisco_cucm.cdr",
+        "namespace": "47246",
+        "type": "logs"
+    },
+    "ecs": {
+        "version": "9.3.0"
+    },
+    "elastic_agent": {
+        "id": "9f53ff07-0676-4d3f-8225-cdb8f930926d",
+        "snapshot": false,
+        "version": "9.6.0"
+    },
+    "event": {
+        "agent_id_status": "verified",
+        "category": [
+            "network"
+        ],
+        "dataset": "cisco_cucm.cdr",
+        "ingested": "2026-12-23T10:55:38Z",
+        "kind": "event",
+        "module": "cisco_cucm",
+        "timezone": "+01:00",
+        "type": [
+            "info"
+        ]
+    },
+    "file": {
+        "name": "SDL001_100_000123.txt"
+    },
+    "host": {
+        "architecture": "x86_64",
+        "containerized": false,
+        "hostname": "elastic-agent-27573",
+        "ip": [
+            "192.0.2.101",
+            "192.0.2.102"
+        ],
+        "mac": [
+            "00-00-5E-00-53-01",
+            "00-00-5E-00-53-02"
+        ],
+        "name": "elastic-agent-27573",
+        "os": {
+            "family": "",
+            "kernel": "6.18.58.1-microsoft-standard-WSL2",
+            "name": "Wolfi",
+            "platform": "wolfi",
+            "type": "linux",
+            "version": "20230201"
+        }
+    },
+    "input": {
+        "type": "filestream"
+    },
+    "log": {
+        "file": {
+            "device_id": "51",
+            "inode": "11258999068817634",
+            "path": "/tmp/service_logs/logs/cluster1/cucm-pub/CiscoCallManager/2026-01-15/SDL001_100_000123~h20260115T093000250+0100.txt"
+        },
+        "offset": 1862
+    },
+    "message": "EnvProcessCdr::write CMR record 2,2,12345,1,\"5555100\",16777216,1793966460,10,1600,9,1440,1,2,3,\"00000000-0000-0000-0000-000000000002\",,,\"SEP000000000001\",\"MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90\",60,,,,,,,,,,,,,,,,,,,,,,,,,,,,"
+}

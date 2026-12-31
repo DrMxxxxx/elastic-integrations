@@ -1,0 +1,23 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "POLL_TIME",
+                        "node": "node-a",
+                        "status": "1"
+                    }
+                }
+            },
+            "@timestamp": "2026-11-11T10:00:00.700Z"
+        }
+    ]
+}

@@ -1,0 +1,24 @@
+service: cucm-logs
+input: filestream
+policy_template: cisco_cucm
+# The service cucm-logs (_dev/deploy/docker) puts the synthetic tree of sample_logs into the folder that the Agent reads.
+# keep_all_records is on, so the internal record stays. The two SDL files hold 8 records: the internal record stays in
+# cisco_cucm.sdl, and the other 7 are routed by routing_rules.yml to cisco_cucm.file_header (1), cisco_cucm.sip (2), cisco_cucm.dna (1), cisco_cucm.cdr (2)
+# and cisco_cucm.cti (1). elastic-package v0.128.0 counts only the tested data stream, so it sees 1 document. A broken routing
+# rule keeps a record in cisco_cucm.sdl and raises the count above 1.
+# event.created is not asserted: the stream does not add it. The pipeline reads it when present, as the reference time of its
+# estimates.
+data_stream:
+  vars:
+    paths:
+      - "{{SERVICE_LOGS_DIR}}/logs/*/*/*/*/**/SDL*"
+    keep_all_records: true
+wait_for_data_timeout: 2m
+assert:
+  hit_count: 1
+  fields_present:
+    - cisco_cucm.cluster
+    - cisco_cucm.node
+    - cisco_cucm.service
+    - cisco_cucm.sdl.sequence
+    - event.ingested

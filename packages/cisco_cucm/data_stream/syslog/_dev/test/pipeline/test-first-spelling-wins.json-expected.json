@@ -1,0 +1,367 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "uc": {
+                    "app_id": "A",
+                    "description": "d",
+                    "facility": "UC_CALLMANAGER",
+                    "mnemonic": "DeviceUnregistered",
+                    "severity": 3
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[App ID=A][AppID=B]: d",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[App ID=A][AppID=B]: d",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "uc": {
+                    "app_id": "B",
+                    "description": "d",
+                    "facility": "UC_CALLMANAGER",
+                    "mnemonic": "DeviceUnregistered",
+                    "severity": 3
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[AppID=B][App ID=A]: d",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[AppID=B][App ID=A]: d",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "node": "C",
+                "uc": {
+                    "cluster_id": "A",
+                    "description": "d",
+                    "facility": "UC_CALLMANAGER",
+                    "mnemonic": "DeviceUnregistered",
+                    "node_id": "C",
+                    "severity": 3
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[Cluster ID=A][ClusterID=B][Node ID=C][NodeID=D]: d",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[Cluster ID=A][ClusterID=B][Node ID=C][NodeID=D]: d",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "node": "D",
+                "uc": {
+                    "cluster_id": "B",
+                    "description": "d",
+                    "facility": "UC_CALLMANAGER",
+                    "mnemonic": "DeviceUnregistered",
+                    "node_id": "D",
+                    "severity": 3
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[NodeID=D][Node ID=C][ClusterID=B][Cluster ID=A]: d",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[NodeID=D][Node ID=C][ClusterID=B][Cluster ID=A]: d",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "uc": {
+                    "app_id": "B",
+                    "facility": "UC_CALLMANAGER",
+                    "mnemonic": "DeviceUnregistered",
+                    "severity": 3
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[AppID=B]",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[AppID=B]",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "node": "n1",
+                "uc": {
+                    "description": "d",
+                    "facility": "UC_CALLMANAGER",
+                    "mnemonic": "DeviceUnregistered",
+                    "node_id": "n1",
+                    "severity": 3
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[Node ID=n1]: d",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[Node ID=n1]: d",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "uc": {
+                    "cluster_id": "only",
+                    "description": "d",
+                    "facility": "UC_CALLMANAGER",
+                    "mnemonic": "DeviceUnregistered",
+                    "severity": 3
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[ClusterID=only]: d",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[ClusterID=only]: d",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "uc": {
+                    "description": "d",
+                    "facility": "UC_CALLMANAGER",
+                    "mnemonic": "DeviceUnregistered",
+                    "severity": 3
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[NodeID=]: d",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[NodeID=]: d",
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

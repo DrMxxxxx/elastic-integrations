@@ -1,0 +1,173 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "ExampleAlert",
+                        "timestamp": "1700000000000",
+                        "severity": "2",
+                        "description": "Found events. AppID : Example Monitor ClusterID :  NodeID : cucm2.example.com  TimeStamp : x",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "ExampleAlert",
+                        "timestamp": "1700000000000",
+                        "severity": "2",
+                        "description": "NodeID : other.example.com in text",
+                        "sent_to": "",
+                        "group_id": "System",
+                        "node": "cucm-pub"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "ExampleAlert",
+                        "timestamp": "1700000000000",
+                        "severity": "2",
+                        "description": "Cluster wide alert without a node",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "ExampleAlert",
+                        "timestamp": "1700000000000",
+                        "severity": "2",
+                        "description": "Compact NodeID:cucm3.example.com end",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "ExampleAlert",
+                        "timestamp": "1700000000000",
+                        "severity": "2",
+                        "description": "Empty value NodeID : ",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "ExampleAlert",
+                        "timestamp": "1700000000000",
+                        "severity": "2",
+                        "description": "NodeID : first.example.com and NodeID : second.example.com",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "ExampleAlert",
+                        "timestamp": "1700000000000",
+                        "severity": "2",
+                        "description": "AppID : Example\nClusterID : \nNodeID : \nTimeStamp : Thu Dec 03",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "ExampleAlert",
+                        "timestamp": "1700000000000",
+                        "severity": "2",
+                        "description": "NodeID : \nTimeStamp : x\nNodeID : later.example.com",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,666 @@
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: cluster
+      type: keyword
+      description: Cluster name, taken from the file path.
+    - name: node
+      type: keyword
+      description: Node name, taken from the file path.
+    - name: service
+      type: keyword
+      description: CUCM service, taken from the file path.
+    - name: log_dir
+      type: keyword
+      description: Folder of the file on the node below the log root of its service, taken from the part of the file path between the day folder and the file name. Missing when the file lies directly in the day folder.
+    - name: sdl
+      type: group
+      fields:
+        - name: sequence
+          type: keyword
+          description: Sequence field at the start of the record. Orders records within one millisecond. Keyword, because of leading zeros.
+        - name: signal_number
+          type: long
+          description: Integer part of sequence, the SDL signal number. All records of one signal and its digit analysis share it, while the part after the dot differs. Not set if the integer part is not digits or does not fit a long.
+        - name: type
+          type: keyword
+          description: Record type, such as AppInfo or SdlSig.
+        - name: node_id
+          type: long
+          description: Node ID from the file name, the first number of SDL<node>_<process>_<file>. Process references such as (10,100,167,52412) start with it. Not set if the file name does not have this form.
+        - name: process_id
+          type: long
+          description: Process ID from the file name, the second number of SDL<node>_<process>_<file>. Not set if the file name does not have this form.
+        - name: file_number
+          type: long
+          description: File number from the file name, the third number of SDL<node>_<process>_<file>. Not set if the file name does not have this form.
+    - name: record
+      type: keyword
+      description: Either cdr or cmr.
+    - name: unconverted_fields
+      type: keyword
+      description: Fields whose value could not be converted to the mapped type. The value was removed, and the record has the tag cucm_value_not_converted.
+    - name: call_identifier
+      type: long
+      description: Call Identifier of the legs of a call, as a list. SIP gives the numbers from the tags of From and To, CDR gives origLegCallIdentifier and destLegIdentifier, CMR gives callIdentifier. The same name and type in both streams, so one term finds a leg in both. A leg that is not set or is 0 is left out.
+    - name: call
+      type: group
+      fields:
+        - name: global_call_manager_id
+          type: long
+          description: 'Call Manager id of the global call ID (column globalCallID_callManagerId), set for CDR and CMR records. With global_call_id it is the key that links a CDR to the CMRs of its call.'
+        - name: global_call_id
+          type: long
+          description: 'Call id of the global call ID (column globalCallID_callId), set for CDR and CMR records. With global_call_manager_id it is the key that links a CDR to the CMRs of its call.'
+        - name: status
+          type: keyword
+          description: 'Outcome of a call, set for CDR records only: Completed, Forwarded, Transferred, Parked, Picked up, Conferenced, Referred, Busy, No answer, Not answered, Rejected or Failed. A connected call is Completed without a redirect reason, otherwise the redirect reason (lastRedirectRedirectReason, else origCalledPartyRedirectReason) gives Transferred (4, 34), Parked (7, 8, 11), Picked up (5), Conferenced (98), Referred (130, 146) or Forwarded (any other). A call that was not connected is Busy (17, SIP 486 Busy Here, SIP 600 Busy Everywhere), No answer (19), Rejected (21, SIP 603 Decline), Not answered (16, 0, 31, SIP 487 Request Terminated) or Failed (any other cause, also 18 and SIP 480 Temporarily Unavailable). The reason of a failure is cisco_cucm.call.cause_text. The cause is destCause_value if it is not 0, else origCause_value.'
+        - name: cause
+          type: long
+          description: 'Release cause of a call, set for CDR records only: destCause_value if it is not 0, else origCause_value (0 if both are missing). A long, because the Cisco-specific SIP causes are above the 32-bit range.'
+        - name: cause_text
+          type: keyword
+          description: 'Text of cisco_cucm.call.cause from Table 4 and Table 5 of the Cisco CUCM Release 15 Call Reporting and Billing Administration Guide, set for CDR records only. Always set for a CDR record: a cause that is not in the tables gets the text Cause <n>, for example Cause 9999.'
+        - name: security
+          type: keyword
+          description: 'Security of a call from callSecuredStatus, set for CDR records only: Non-secured (0), Authenticated (1), Encrypted (2), any other value code_<n>.'
+        - name: orig_codec
+          type: keyword
+          description: 'Audio codec name of the originating side from origMediaCap_payloadCapability (Cisco CUCM Release 15 guide, Table 3), set for CDR records only. Not set for 0 or a code that is not in the table.'
+        - name: dest_codec
+          type: keyword
+          description: 'Audio codec name of the destination side from destMediaCap_payloadCapability (Cisco CUCM Release 15 guide, Table 3), set for CDR records only. Not set for 0 or a code that is not in the table.'
+        - name: codec
+          type: keyword
+          description: 'Audio codec name of the call, set for CDR records only: dest_codec if it is set, else orig_codec. Not set if neither side has a known codec.'
+        - name: local_hour
+          type: long
+          description: 'Hour of the day (0 to 23) of the dateTimeOrigination of the CDR in the local time of the node that wrote it: the offset [-+]HH:MM of event.timezone, UTC if there is no readable offset. Set for CDR records only.'
+        - name: local_weekday
+          type: keyword
+          description: 'Weekday of the dateTimeOrigination of the CDR in the local time of the node that wrote it (1 Mon, 2 Tue, 3 Wed, 4 Thu, 5 Fri, 6 Sat, 7 Sun; the ISO number prefix makes Kibana sort the days), with the same offset rule as local_hour. Set for CDR records only, exactly when local_hour is set.'
+        - name: duration_class
+          type: long
+          description: 'Duration class of a connected call, set for CDR records that have dateTimeConnect and duration only. The value is the lower bound in seconds of the class: 0 (under 10 s), 10 (10 to 30 s), 30 (30 s to 1 min), 60 (1 to 3 min), 180 (3 to 5 min), 300 (5 to 10 min), 600 (10 to 30 min), 1800 (30 to 60 min), 3600 (1 h or longer). Not set for a negative duration.'
+        - name: duration_range
+          type: keyword
+          description: 'Label of duration_class: 0-10 s, 10-30 s, 30-60 s, 1-3 min, 3-5 min, 5-10 min, 10-30 min, 30-60 min or 1 h or more. Set exactly when duration_class is set.'
+        - name: orig_media_ip
+          type: ip
+          description: 'IP address of the originating media endpoint from origMediaTransportAddress_IP (a signed 32-bit integer, first octet in the lowest byte), set for CDR records only. Not set for 0.'
+        - name: dest_media_ip
+          type: ip
+          description: 'IP address of the destination media endpoint from destMediaTransportAddress_IP (a signed 32-bit integer, first octet in the lowest byte), set for CDR records only. Not set for 0.'
+    - name: cdr
+      type: group
+      fields:
+        - name: cdrRecordType
+          type: long
+          description: CDR field cdrRecordType.
+        - name: globalCallID_callManagerId
+          type: long
+          description: CDR field globalCallID_callManagerId.
+        - name: globalCallID_callId
+          type: long
+          description: CDR field globalCallID_callId.
+        - name: origLegCallIdentifier
+          type: long
+          description: CDR field origLegCallIdentifier.
+        - name: dateTimeOrigination
+          type: date
+          description: CDR field dateTimeOrigination.
+        - name: origNodeId
+          type: long
+          description: CDR field origNodeId.
+        - name: origSpan
+          type: long
+          description: CDR field origSpan.
+        - name: origIpAddr
+          type: long
+          description: CDR field origIpAddr. A signed 32-bit integer, not an IP address. 0 means empty and is not stored.
+        - name: callingPartyNumber
+          type: keyword
+          description: CDR field callingPartyNumber.
+        - name: callingPartyUnicodeLoginUserID
+          type: keyword
+          description: CDR field callingPartyUnicodeLoginUserID.
+        - name: origCause_location
+          type: long
+          description: CDR field origCause_location.
+        - name: origCause_value
+          type: long
+          description: CDR field origCause_value.
+        - name: origPrecedenceLevel
+          type: long
+          description: CDR field origPrecedenceLevel.
+        - name: origMediaTransportAddress_IP
+          type: long
+          description: CDR field origMediaTransportAddress_IP. A signed 32-bit integer, not an IP address. 0 means empty and is not stored.
+        - name: origMediaTransportAddress_Port
+          type: long
+          description: CDR field origMediaTransportAddress_Port.
+        - name: origMediaCap_payloadCapability
+          type: long
+          description: CDR field origMediaCap_payloadCapability.
+        - name: origMediaCap_maxFramesPerPacket
+          type: long
+          description: CDR field origMediaCap_maxFramesPerPacket.
+        - name: origMediaCap_g723BitRate
+          type: long
+          description: CDR field origMediaCap_g723BitRate.
+        - name: origVideoCap_Codec
+          type: long
+          description: CDR field origVideoCap_Codec.
+        - name: origVideoCap_Bandwidth
+          type: long
+          description: CDR field origVideoCap_Bandwidth.
+        - name: origVideoCap_Resolution
+          type: long
+          description: CDR field origVideoCap_Resolution.
+        - name: origVideoTransportAddress_IP
+          type: long
+          description: CDR field origVideoTransportAddress_IP. A signed 32-bit integer, not an IP address. 0 means empty and is not stored.
+        - name: origVideoTransportAddress_Port
+          type: long
+          description: CDR field origVideoTransportAddress_Port.
+        - name: origRSVPAudioStat
+          type: keyword
+          description: CDR field origRSVPAudioStat.
+        - name: origRSVPVideoStat
+          type: keyword
+          description: CDR field origRSVPVideoStat.
+        - name: destLegIdentifier
+          type: long
+          description: CDR field destLegIdentifier.
+        - name: destNodeId
+          type: long
+          description: CDR field destNodeId.
+        - name: destSpan
+          type: long
+          description: CDR field destSpan.
+        - name: destIpAddr
+          type: long
+          description: CDR field destIpAddr. A signed 32-bit integer, not an IP address. 0 means empty and is not stored.
+        - name: originalCalledPartyNumber
+          type: keyword
+          description: CDR field originalCalledPartyNumber.
+        - name: finalCalledPartyNumber
+          type: keyword
+          description: CDR field finalCalledPartyNumber.
+        - name: finalCalledPartyUnicodeLoginUserID
+          type: keyword
+          description: CDR field finalCalledPartyUnicodeLoginUserID.
+        - name: destCause_location
+          type: long
+          description: CDR field destCause_location.
+        - name: destCause_value
+          type: long
+          description: CDR field destCause_value.
+        - name: destPrecedenceLevel
+          type: long
+          description: CDR field destPrecedenceLevel.
+        - name: destMediaTransportAddress_IP
+          type: long
+          description: CDR field destMediaTransportAddress_IP. A signed 32-bit integer, not an IP address. 0 means empty and is not stored.
+        - name: destMediaTransportAddress_Port
+          type: long
+          description: CDR field destMediaTransportAddress_Port.
+        - name: destMediaCap_payloadCapability
+          type: long
+          description: CDR field destMediaCap_payloadCapability.
+        - name: destMediaCap_maxFramesPerPacket
+          type: long
+          description: CDR field destMediaCap_maxFramesPerPacket.
+        - name: destMediaCap_g723BitRate
+          type: long
+          description: CDR field destMediaCap_g723BitRate.
+        - name: destVideoCap_Codec
+          type: long
+          description: CDR field destVideoCap_Codec.
+        - name: destVideoCap_Bandwidth
+          type: long
+          description: CDR field destVideoCap_Bandwidth.
+        - name: destVideoCap_Resolution
+          type: long
+          description: CDR field destVideoCap_Resolution.
+        - name: destVideoTransportAddress_IP
+          type: long
+          description: CDR field destVideoTransportAddress_IP. A signed 32-bit integer, not an IP address. 0 means empty and is not stored.
+        - name: destVideoTransportAddress_Port
+          type: long
+          description: CDR field destVideoTransportAddress_Port.
+        - name: destRSVPAudioStat
+          type: keyword
+          description: CDR field destRSVPAudioStat.
+        - name: destRSVPVideoStat
+          type: keyword
+          description: CDR field destRSVPVideoStat.
+        - name: dateTimeConnect
+          type: date
+          description: CDR field dateTimeConnect.
+        - name: dateTimeDisconnect
+          type: date
+          description: CDR field dateTimeDisconnect.
+        - name: lastRedirectDn
+          type: keyword
+          description: CDR field lastRedirectDn.
+        - name: pkid
+          type: keyword
+          description: CDR field pkid.
+        - name: originalCalledPartyNumberPartition
+          type: keyword
+          description: CDR field originalCalledPartyNumberPartition.
+        - name: callingPartyNumberPartition
+          type: keyword
+          description: CDR field callingPartyNumberPartition.
+        - name: finalCalledPartyNumberPartition
+          type: keyword
+          description: CDR field finalCalledPartyNumberPartition.
+        - name: lastRedirectDnPartition
+          type: keyword
+          description: CDR field lastRedirectDnPartition.
+        - name: duration
+          type: long
+          description: CDR field duration.
+        - name: origDeviceName
+          type: keyword
+          description: CDR field origDeviceName.
+        - name: destDeviceName
+          type: keyword
+          description: CDR field destDeviceName.
+        - name: origCallTerminationOnBehalfOf
+          type: long
+          description: CDR field origCallTerminationOnBehalfOf.
+        - name: destCallTerminationOnBehalfOf
+          type: long
+          description: CDR field destCallTerminationOnBehalfOf.
+        - name: origCalledPartyRedirectOnBehalfOf
+          type: long
+          description: CDR field origCalledPartyRedirectOnBehalfOf.
+        - name: lastRedirectRedirectOnBehalfOf
+          type: long
+          description: CDR field lastRedirectRedirectOnBehalfOf.
+        - name: origCalledPartyRedirectReason
+          type: long
+          description: CDR field origCalledPartyRedirectReason.
+        - name: lastRedirectRedirectReason
+          type: long
+          description: CDR field lastRedirectRedirectReason.
+        - name: destConversationID
+          type: long
+          description: CDR field destConversationID.
+        - name: globalCallId_ClusterId
+          type: keyword
+          description: CDR field globalCallId_ClusterId.
+        - name: joinOnBehalfOf
+          type: long
+          description: CDR field joinOnBehalfOf.
+        - name: comment
+          type: match_only_text
+          description: CDR field comment.
+        - name: authCodeDescription
+          type: keyword
+          description: CDR field authCodeDescription.
+        - name: authorizationLevel
+          type: long
+          description: CDR field authorizationLevel.
+        - name: clientMatterCode
+          type: keyword
+          description: CDR field clientMatterCode.
+        - name: origDTMFMethod
+          type: long
+          description: CDR field origDTMFMethod.
+        - name: destDTMFMethod
+          type: long
+          description: CDR field destDTMFMethod.
+        - name: callSecuredStatus
+          type: long
+          description: CDR field callSecuredStatus.
+        - name: origConversationID
+          type: long
+          description: CDR field origConversationID.
+        - name: origMediaCap_Bandwidth
+          type: long
+          description: CDR field origMediaCap_Bandwidth.
+        - name: destMediaCap_Bandwidth
+          type: long
+          description: CDR field destMediaCap_Bandwidth.
+        - name: authorizationCodeValue
+          type: keyword
+          description: CDR field authorizationCodeValue.
+        - name: outpulsedCallingPartyNumber
+          type: keyword
+          description: CDR field outpulsedCallingPartyNumber.
+        - name: outpulsedCalledPartyNumber
+          type: keyword
+          description: CDR field outpulsedCalledPartyNumber.
+        - name: origIpv4v6Addr
+          type: ip
+          description: CDR field origIpv4v6Addr.
+        - name: destIpv4v6Addr
+          type: ip
+          description: CDR field destIpv4v6Addr.
+        - name: origVideoCap_Codec_Channel2
+          type: long
+          description: CDR field origVideoCap_Codec_Channel2.
+        - name: origVideoCap_Bandwidth_Channel2
+          type: long
+          description: CDR field origVideoCap_Bandwidth_Channel2.
+        - name: origVideoCap_Resolution_Channel2
+          type: long
+          description: CDR field origVideoCap_Resolution_Channel2.
+        - name: origVideoTransportAddress_IP_Channel2
+          type: long
+          description: CDR field origVideoTransportAddress_IP_Channel2. A signed 32-bit integer, not an IP address. 0 means empty and is not stored.
+        - name: origVideoTransportAddress_Port_Channel2
+          type: long
+          description: CDR field origVideoTransportAddress_Port_Channel2.
+        - name: origVideoChannel_Role_Channel2
+          type: long
+          description: CDR field origVideoChannel_Role_Channel2.
+        - name: destVideoCap_Codec_Channel2
+          type: long
+          description: CDR field destVideoCap_Codec_Channel2.
+        - name: destVideoCap_Bandwidth_Channel2
+          type: long
+          description: CDR field destVideoCap_Bandwidth_Channel2.
+        - name: destVideoCap_Resolution_Channel2
+          type: long
+          description: CDR field destVideoCap_Resolution_Channel2.
+        - name: destVideoTransportAddress_IP_Channel2
+          type: long
+          description: CDR field destVideoTransportAddress_IP_Channel2. A signed 32-bit integer, not an IP address. 0 means empty and is not stored.
+        - name: destVideoTransportAddress_Port_Channel2
+          type: long
+          description: CDR field destVideoTransportAddress_Port_Channel2.
+        - name: destVideoChannel_Role_Channel2
+          type: long
+          description: CDR field destVideoChannel_Role_Channel2.
+        - name: incomingProtocolID
+          type: long
+          description: CDR field incomingProtocolID.
+        - name: incomingProtocolCallRef
+          type: keyword
+          description: CDR field incomingProtocolCallRef.
+        - name: outgoingProtocolID
+          type: long
+          description: CDR field outgoingProtocolID.
+        - name: outgoingProtocolCallRef
+          type: keyword
+          description: CDR field outgoingProtocolCallRef.
+        - name: currentRoutingReason
+          type: long
+          description: CDR field currentRoutingReason.
+        - name: origRoutingReason
+          type: long
+          description: CDR field origRoutingReason.
+        - name: lastRedirectingRoutingReason
+          type: long
+          description: CDR field lastRedirectingRoutingReason.
+        - name: huntPilotPartition
+          type: keyword
+          description: CDR field huntPilotPartition.
+        - name: huntPilotDN
+          type: keyword
+          description: CDR field huntPilotDN.
+        - name: calledPartyPatternUsage
+          type: long
+          description: CDR field calledPartyPatternUsage.
+        - name: incomingICID
+          type: keyword
+          description: CDR field incomingICID.
+        - name: incomingOrigIOI
+          type: keyword
+          description: CDR field incomingOrigIOI.
+        - name: incomingTermIOI
+          type: keyword
+          description: CDR field incomingTermIOI.
+        - name: outgoingICID
+          type: keyword
+          description: CDR field outgoingICID.
+        - name: outgoingOrigIOI
+          type: keyword
+          description: CDR field outgoingOrigIOI.
+        - name: outgoingTermIOI
+          type: keyword
+          description: CDR field outgoingTermIOI.
+        - name: outpulsedOriginalCalledPartyNumber
+          type: keyword
+          description: CDR field outpulsedOriginalCalledPartyNumber.
+        - name: outpulsedLastRedirectingNumber
+          type: keyword
+          description: CDR field outpulsedLastRedirectingNumber.
+        - name: wasCallQueued
+          type: long
+          description: CDR field wasCallQueued.
+        - name: totalWaitTimeInQueue
+          type: long
+          description: CDR field totalWaitTimeInQueue.
+        - name: callingPartyNumber_uri
+          type: keyword
+          description: CDR field callingPartyNumber_uri.
+        - name: originalCalledPartyNumber_uri
+          type: keyword
+          description: CDR field originalCalledPartyNumber_uri.
+        - name: finalCalledPartyNumber_uri
+          type: keyword
+          description: CDR field finalCalledPartyNumber_uri.
+        - name: lastRedirectDn_uri
+          type: keyword
+          description: CDR field lastRedirectDn_uri.
+        - name: mobileCallingPartyNumber
+          type: keyword
+          description: CDR field mobileCallingPartyNumber.
+        - name: finalMobileCalledPartyNumber
+          type: keyword
+          description: CDR field finalMobileCalledPartyNumber.
+        - name: origMobileDeviceName
+          type: keyword
+          description: CDR field origMobileDeviceName.
+        - name: destMobileDeviceName
+          type: keyword
+          description: CDR field destMobileDeviceName.
+        - name: origMobileCallDuration
+          type: long
+          description: CDR field origMobileCallDuration.
+        - name: destMobileCallDuration
+          type: long
+          description: CDR field destMobileCallDuration.
+        - name: mobileCallType
+          type: long
+          description: CDR field mobileCallType.
+        - name: originalCalledPartyPattern
+          type: keyword
+          description: CDR field originalCalledPartyPattern.
+        - name: finalCalledPartyPattern
+          type: keyword
+          description: CDR field finalCalledPartyPattern.
+        - name: lastRedirectingPartyPattern
+          type: keyword
+          description: CDR field lastRedirectingPartyPattern.
+        - name: huntPilotPattern
+          type: keyword
+          description: CDR field huntPilotPattern.
+        - name: origDeviceType
+          type: keyword
+          description: CDR field origDeviceType.
+        - name: destDeviceType
+          type: keyword
+          description: CDR field destDeviceType.
+        - name: origDeviceSessionID
+          type: keyword
+          description: CDR field origDeviceSessionID.
+        - name: destDeviceSessionID
+          type: keyword
+          description: CDR field destDeviceSessionID.
+    - name: cmr
+      type: group
+      fields:
+        - name: cdrRecordType
+          type: long
+          description: CMR field cdrRecordType.
+        - name: globalCallID_callManagerId
+          type: long
+          description: CMR field globalCallID_callManagerId.
+        - name: globalCallID_callId
+          type: long
+          description: CMR field globalCallID_callId.
+        - name: nodeId
+          type: long
+          description: CMR field nodeId.
+        - name: directoryNum
+          type: keyword
+          description: CMR field directoryNum.
+        - name: callIdentifier
+          type: long
+          description: CMR field callIdentifier.
+        - name: dateTimeStamp
+          type: date
+          description: CMR field dateTimeStamp.
+        - name: numberPacketsSent
+          type: long
+          description: CMR field numberPacketsSent.
+        - name: numberOctetsSent
+          type: long
+          description: CMR field numberOctetsSent.
+        - name: numberPacketsReceived
+          type: long
+          description: CMR field numberPacketsReceived.
+        - name: numberOctetsReceived
+          type: long
+          description: CMR field numberOctetsReceived.
+        - name: numberPacketsLost
+          type: long
+          description: CMR field numberPacketsLost.
+        - name: jitter
+          type: long
+          description: CMR field jitter.
+        - name: latency
+          type: long
+          description: CMR field latency.
+        - name: pkid
+          type: keyword
+          description: CMR field pkid.
+        - name: directoryNumPartition
+          type: keyword
+          description: CMR field directoryNumPartition.
+        - name: globalCallId_ClusterID
+          type: keyword
+          description: CMR field globalCallId_ClusterID.
+        - name: deviceName
+          type: keyword
+          description: CMR field deviceName.
+        - name: varVQMetrics
+          type: keyword
+          description: CMR field varVQMetrics.
+        - name: duration
+          type: long
+          description: CMR field duration.
+        - name: videoContentType
+          type: keyword
+          description: CMR field videoContentType.
+        - name: videoDuration
+          type: long
+          description: CMR field videoDuration.
+        - name: numberVideoPacketsSent
+          type: long
+          description: CMR field numberVideoPacketsSent.
+        - name: numberVideoOctetsSent
+          type: long
+          description: CMR field numberVideoOctetsSent.
+        - name: numberVideoPacketsReceived
+          type: long
+          description: CMR field numberVideoPacketsReceived.
+        - name: numberVideoOctetsReceived
+          type: long
+          description: CMR field numberVideoOctetsReceived.
+        - name: numberVideoPacketsLost
+          type: long
+          description: CMR field numberVideoPacketsLost.
+        - name: videoAverageJitter
+          type: long
+          description: CMR field videoAverageJitter.
+        - name: videoRoundTripTime
+          type: long
+          description: CMR field videoRoundTripTime.
+        - name: videoOneWayDelay
+          type: long
+          description: CMR field videoOneWayDelay.
+        - name: videoReceptionMetrics
+          type: keyword
+          description: CMR field videoReceptionMetrics.
+        - name: videoTransmissionMetrics
+          type: keyword
+          description: CMR field videoTransmissionMetrics.
+        - name: videoContentType_channel2
+          type: keyword
+          description: CMR field videoContentType_channel2.
+        - name: videoDuration_channel2
+          type: long
+          description: CMR field videoDuration_channel2.
+        - name: numberVideoPacketsSent_channel2
+          type: long
+          description: CMR field numberVideoPacketsSent_channel2.
+        - name: numberVideoOctetsSent_channel2
+          type: long
+          description: CMR field numberVideoOctetsSent_channel2.
+        - name: numberVideoPacketsReceived_channel2
+          type: long
+          description: CMR field numberVideoPacketsReceived_channel2.
+        - name: numberVideoOctetsReceived_channel2
+          type: long
+          description: CMR field numberVideoOctetsReceived_channel2.
+        - name: numberVideoPacketsLost_channel2
+          type: long
+          description: CMR field numberVideoPacketsLost_channel2.
+        - name: videoAverageJitter_channel2
+          type: long
+          description: CMR field videoAverageJitter_channel2.
+        - name: videoRoundTripTime_channel2
+          type: long
+          description: CMR field videoRoundTripTime_channel2.
+        - name: videoOneWayDelay_channel2
+          type: long
+          description: CMR field videoOneWayDelay_channel2.
+        - name: videoReceptionMetrics_channel2
+          type: keyword
+          description: CMR field videoReceptionMetrics_channel2.
+        - name: videoTransmissionMetrics_channel2
+          type: keyword
+          description: CMR field videoTransmissionMetrics_channel2.
+        - name: grade_rank
+          type: byte
+          description: 'Call quality grade of the media of this CMR as a number, set for CMR records only: 0 Good, 1 Acceptable, 2 Poor. Not set without cisco_cucm.cmr_vq.scs or with a duration of 0 or less. Calculated at ingest with the limits of the stream settings of the log policy (Cisco values without them), so a later change of the limits does not change stored documents.'
+        - name: grade
+          type: keyword
+          description: 'Call quality grade of the media of this CMR as text (Good, Acceptable, Poor) for cisco_cucm.cmr.grade_rank. Same conditions as grade_rank.'
+    - name: cmr_vq
+      type: group
+      fields:
+        - name: mlqk
+          type: double
+          description: Voice quality metric mlqk.
+        - name: mlqkav
+          type: double
+          description: Voice quality metric mlqkav.
+        - name: mlqkmn
+          type: double
+          description: Voice quality metric mlqkmn.
+        - name: mlqkmx
+          type: double
+          description: Voice quality metric mlqkmx.
+        - name: icr
+          type: double
+          description: Voice quality metric icr.
+        - name: icrmx
+          type: double
+          description: Voice quality metric icrmx.
+        - name: ccr
+          type: double
+          description: Voice quality metric ccr.
+        - name: cs
+          type: double
+          description: Voice quality metric cs.
+        - name: scs
+          type: double
+          description: Voice quality metric scs.

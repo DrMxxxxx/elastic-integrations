@@ -1,0 +1,278 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2023-11-14T22:13:20.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Found events. AppID : Example Monitor ClusterID :  NodeID : cucm2.example.com  TimeStamp : x",
+                    "display_name": "ExampleAlert",
+                    "group_id": "System",
+                    "name": "ExampleAlert",
+                    "node": "cucm2.example.com",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "cucm2.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:20.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "NodeID : other.example.com in text",
+                    "display_name": "ExampleAlert",
+                    "group_id": "System",
+                    "name": "ExampleAlert",
+                    "node": "cucm-pub",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "cucm-pub"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:20.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Cluster wide alert without a node",
+                    "display_name": "ExampleAlert",
+                    "group_id": "System",
+                    "name": "ExampleAlert",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:20.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Compact NodeID:cucm3.example.com end",
+                    "display_name": "ExampleAlert",
+                    "group_id": "System",
+                    "name": "ExampleAlert",
+                    "node": "cucm3.example.com",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "cucm3.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:20.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Empty value NodeID :",
+                    "display_name": "ExampleAlert",
+                    "group_id": "System",
+                    "name": "ExampleAlert",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:20.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "NodeID : first.example.com and NodeID : second.example.com",
+                    "display_name": "ExampleAlert",
+                    "group_id": "System",
+                    "name": "ExampleAlert",
+                    "node": "first.example.com",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "first.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:20.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "AppID : Example\nClusterID : \nNodeID : \nTimeStamp : Thu Dec 03",
+                    "display_name": "ExampleAlert",
+                    "group_id": "System",
+                    "name": "ExampleAlert",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-11-14T22:13:20.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "NodeID : \nTimeStamp : x\nNodeID : later.example.com",
+                    "display_name": "ExampleAlert",
+                    "group_id": "System",
+                    "name": "ExampleAlert",
+                    "node": "later.example.com",
+                    "severity": 2
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "later.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

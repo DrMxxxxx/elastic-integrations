@@ -1,0 +1,91 @@
+{
+    "events": [
+        {
+            "message": "40000030.005 |10:15:02.120 |AppInfo  |Digit Analysis: star_DaReq: Matching Legacy Numeric, digits=5550100",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "cisco_cucm._quality": {
+                "long_call_seconds": "25",
+                "long_good_below": "2.5",
+                "long_poor_above": "8",
+                "short_good_below": "15",
+                "short_poor_above": "35"
+            }
+        },
+        {
+            "message": "40000031.005 |10:15:02.120 |AppInfo  |Digit Analysis: star_DaReq: Matching SIP URL, Numeric User, user=+15550100",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "cisco_cucm._quality": {
+                "long_call_seconds": "25",
+                "long_good_below": "2.5",
+                "long_poor_above": "8",
+                "short_good_below": "15",
+                "short_poor_above": "35"
+            }
+        },
+        {
+            "message": "40000032.005 |10:15:02.120 |AppInfo  |Digit Analysis: star_DaReq: Matching Legacy Numeric, EnvProcessCdr::x CDR digits=5550100",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "cisco_cucm._quality": {
+                "long_call_seconds": "25",
+                "long_good_below": "2.5",
+                "long_poor_above": "8",
+                "short_good_below": "15",
+                "short_poor_above": "35"
+            }
+        },
+        {
+            "message": "40000033.005 |10:15:02.120 |AppInfo  |Digit Analysis: star_DaReq: Matching Legacy Numeric, digits=5550100",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            }
+        },
+        {
+            "message": "40000034.005 |10:15:02.120 |AppInfo  |Digit Analysis: star_DaReq: something else digits=5550100",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            }
+        },
+        {
+            "message": "40000035.005 |10:15:02.120 |AppInfo  |Digit Analysis: DaReq: Matching Legacy Numeric, digits=5550100",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            }
+        }
+    ]
+}

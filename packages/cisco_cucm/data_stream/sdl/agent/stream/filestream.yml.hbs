@@ -1,0 +1,137 @@
+paths:
+{{#each paths}}
+  - {{this}}
+{{/each}}
+{{#contains "path" file_identity}}
+# The path identifies a file. The cucm-downloader never stores other content under a path that is still recorded,
+# so the path cannot confuse a new file with an old one, as the fingerprint of the first bytes can.
+file_identity.path: ~
+# Elastic Agent 9.0 to 9.5 compares files by the fingerprint of their first 1024 bytes unless this is off. From
+# Agent 9.6 the scanner follows file_identity and this setting is deprecated and ignored. A 9.6 Fleet can still run an older Agent,
+# so it stays.
+prospector.scanner.fingerprint.enabled: false
+{{/contains}}
+{{#contains "fingerprint" file_identity}}
+# The Agent default is the growing fingerprint (file_identity.fingerprint.growing). Since Elastic Agent 9.5
+# it reads files under 1024 bytes.
+# The folder layout stores files decompressed. auto still reads a gzipped file that another tool left in the
+# folder, and gzip needs the fingerprint identity; plain files take the normal, non-beta path.
+compression: auto
+{{/contains}}
+# Stated on purpose. Each byte that is not valid UTF-8 becomes U+FFFD and the record stays.
+encoding: utf-8
+close.reader.on_eof: true
+delete:
+  enabled: true
+  grace_period: {{delete_grace_period}}
+parsers:
+  - multiline:
+      type: pattern
+      pattern: '^[0-9]+\.[0-9]{3,5}\s*\|'
+      negate: true
+      match: after
+      max_lines: 500
+{{#if preserve_original_event}}
+tags:
+  - preserve_original_event
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{else}}
+{{#if tags}}
+tags:
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{/if}}
+{{/if}}
+processors:
+{{#unless keep_all_records}}
+- drop_event:
+    when:
+      not:
+        or:
+          - contains:
+              log.file.path: /CiscoCTIManager/
+          - contains:
+              message: '|FileHead'
+          - contains:
+              message: 'Incoming SIP '
+          - contains:
+              message: 'Outgoing SIP '
+          - contains:
+              message: PretransformDigitString=
+          # The request of a digit analysis (the signal DaReq with the Call Identifier) and its match line.
+          - and:
+              - contains:
+                  message: '|DaReq '
+              - contains:
+                  message: 'CI='
+          - contains:
+              message: 'Digit analysis: match('
+          # The line of star_DaReq that says how CUCM matched the number (Matching Legacy Numeric, Matching SIP URL, ...).
+          - and:
+              - contains:
+                  message: 'star_DaReq'
+              - contains:
+                  message: 'Matching '
+          - and:
+              - contains:
+                  message: 'EnvProcessCdr::'
+              - or:
+                  - contains:
+                      message: ' CDR '
+                  - contains:
+                      message: ' CMR '
+{{/unless}}
+# The limits of the call quality grade, for the records that the routing rules send to cisco_cucm.cdr. The cdr pipeline
+# grades with them and removes cisco_cucm._quality. The values stay text, the pipeline checks them.
+# The condition follows the cisco_cucm.cdr rule of routing_rules.yml and the rules before it (file header, CTI, SIP, DNA).
+# Keep both in step. The sdl pipeline removes cisco_cucm._quality from a record that the rule does not route to cisco_cucm.cdr,
+# so a difference here costs nothing but a field that is removed again.
+- add_fields:
+    target: cisco_cucm._quality
+    fields:
+      long_call_seconds: {{escape_string long_call_seconds}}
+      long_good_below: {{escape_string long_good_below}}
+      long_poor_above: {{escape_string long_poor_above}}
+      short_good_below: {{escape_string short_good_below}}
+      short_poor_above: {{escape_string short_poor_above}}
+    when:
+      and:
+        - not:
+            or:
+              - contains:
+                  log.file.path: /CiscoCTIManager/
+              - contains:
+                  message: '|FileHead'
+              - contains:
+                  message: 'Incoming SIP '
+              - contains:
+                  message: 'Outgoing SIP '
+              - contains:
+                  message: PretransformDigitString=
+              - and:
+                  - contains:
+                      message: '|DaReq '
+                  - contains:
+                      message: 'CI='
+              - contains:
+                  message: 'Digit analysis: match('
+              - and:
+                  - contains:
+                      message: 'star_DaReq'
+                  - contains:
+                      message: 'Matching '
+        - contains:
+            message: 'EnvProcessCdr::'
+        - or:
+            - contains:
+                message: ' CDR '
+            - contains:
+                message: ' CMR '
+        - contains:
+            message: ','
+{{#if processors}}
+{{processors}}
+{{/if}}

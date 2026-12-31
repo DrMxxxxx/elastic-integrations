@@ -1,0 +1,12 @@
+- external: ecs
+  name: network.direction
+- external: ecs
+  name: network.transport
+- external: ecs
+  name: source.ip
+- external: ecs
+  name: source.port
+- external: ecs
+  name: destination.ip
+- external: ecs
+  name: destination.port

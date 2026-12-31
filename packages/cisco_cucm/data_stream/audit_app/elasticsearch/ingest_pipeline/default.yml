@@ -1,0 +1,586 @@
+---
+description: Root pipeline for application audit records. Parses one line of AuditApp/Audit*.log. A log message is parsed here; a header is only marked (cisco_cucm.file_header.kind) and routed to cisco_cucm.file_header.
+processors:
+  - rename:
+      tag: rename_message_to_event_original
+      description: >-
+        The raw record line is kept in event.original. Every later step reads it from there. The tag preserve_original_event
+        is set on a failure; Elastic's global final pipeline removes event.original when the tag is absent.
+      field: message
+      target_field: event.original
+      ignore_missing: true
+      if: ctx.event?.original == null
+  - remove:
+      tag: remove_message_after_rename
+      description: The raw line is already in event.original, so a message that came in too is dropped.
+      field: message
+      ignore_missing: true
+      if: ctx.event?.original != null
+  - set:
+      tag: set_ecs_version
+      field: ecs.version
+      value: "9.3.0"
+  - set:
+      tag: set_event_module
+      field: event.module
+      value: cisco_cucm
+  - set:
+      tag: set_event_kind
+      field: event.kind
+      value: event
+  - script:
+      tag: parse_path
+      description: >-
+        Splits the path of a stored file. Below logs/ it is
+        <data>/logs/<cluster>/<node>/<service>/<YYYY-MM-DD>/[<dir>/]<name>: the first /logs/ whose
+        remainder has the day folder as its fourth segment is the root, so a data root that contains a logs
+        segment is read right. Below live/ it is <data>/live/<cluster>/<node>/<service>/[<dir>/]<name> without a
+        day folder: the last /live/ with at least four segments after it is the root, and only if the
+        name carries a generation tag ~g<YYYYMMDDTHHMMSSZ>, which every live file has. A <dir>
+        segment named live with three more segments below it stays ambiguous: the last /live/ is taken when its
+        remainder fits. The day folder is checked for the shape NNNN-NN-NN only, not as a calendar date. Text after
+        the tag and an earlier valid tag in the same name are accepted: the name only has to hold one valid tag.
+        The last segment is file.name, the segments between the fixed ones and the name are cisco_cucm.log_dir.
+      lang: painless
+      if: ctx.log?.file?.path instanceof String
+      source: |
+        // Painless has no shared code: this script is copied byte for byte into the sdl, calllog, audit_app and audit_os pipelines and the copies must stay identical.
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean isDay(String text) {
+          int DAY_LENGTH = 10;
+          int FIRST_DASH = 4;
+          int SECOND_DASH = 7;
+          if (text.length() != DAY_LENGTH) {
+            return false;
+          }
+          for (int i = 0; i < DAY_LENGTH; i++) {
+            char c = text.charAt(i);
+            if (i == FIRST_DASH || i == SECOND_DASH) {
+              if (c != (char) '-') {
+                return false;
+              }
+            } else if (c < (char) '0' || c > (char) '9') {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        // The segments below the first /logs/ that has the day folder as its fourth segment and a name after it, or null.
+        String[] segmentsBelowLogs(String path, int fixedSegments) {
+          String MARKER = '/logs/';
+          int DAY_INDEX = 3;
+          int at = path.indexOf(MARKER);
+          while (at >= 0) {
+            String[] parts = path.substring(at + MARKER.length()).splitOnToken('/');
+            if (parts.length >= fixedSegments + 1 && isDay(parts[DAY_INDEX])) {
+              return parts;
+            }
+            at = path.indexOf(MARKER, at + 1);
+          }
+          return null;
+        }
+
+        // True if the name holds ~g followed by 8 digits, T, 6 digits and Z (the last ~g that fits counts).
+        boolean hasGenerationTag(String name) {
+          String PREFIX = '~g';
+          String SHAPE = 'DDDDDDDDTDDDDDDZ';
+          int at = name.lastIndexOf(PREFIX);
+          while (at >= 0) {
+            int from = at + PREFIX.length();
+            if (name.length() >= from + SHAPE.length()) {
+              boolean fits = true;
+              for (int i = 0; i < SHAPE.length() && fits; i++) {
+                char c = name.charAt(from + i);
+                fits = SHAPE.charAt(i) == (char) 'D' ? (c >= (char) '0' && c <= (char) '9') : c == SHAPE.charAt(i);
+              }
+              if (fits) {
+                return true;
+              }
+            }
+            at = at == 0 ? -1 : name.lastIndexOf(PREFIX, at - 1);
+          }
+          return false;
+        }
+
+        // The segments below the last /live/ that has at least the fixed segments and a name with a generation tag, or null.
+        String[] segmentsBelowLive(String path, int fixedSegments) {
+          String MARKER = '/live/';
+          int at = path.lastIndexOf(MARKER);
+          while (at >= 0) {
+            String[] parts = path.substring(at + MARKER.length()).splitOnToken('/');
+            if (parts.length >= fixedSegments + 1 && hasGenerationTag(parts[parts.length - 1])) {
+              return parts;
+            }
+            at = at == 0 ? -1 : path.lastIndexOf(MARKER, at - 1);
+          }
+          return null;
+        }
+
+        // Number of segments before <dir>: cluster, node, service and, below logs/, the day folder.
+        int LOGS_FIXED_SEGMENTS = 4;
+        int LIVE_FIXED_SEGMENTS = 3;
+        String path = ctx.log.file.path;
+        int fixedSegments = LOGS_FIXED_SEGMENTS;
+        String[] parts = segmentsBelowLogs(path, fixedSegments);
+        if (parts == null) {
+          fixedSegments = LIVE_FIXED_SEGMENTS;
+          parts = segmentsBelowLive(path, fixedSegments);
+        }
+        if (parts == null) {
+          throw new IllegalArgumentException('log.file.path has neither <cluster>/<node>/<service>/<YYYY-MM-DD>/[<dir>/]<name> below logs/ nor <cluster>/<node>/<service>/[<dir>/]<name>~g<YYYYMMDDTHHMMSSZ><ext> below live/');
+        }
+        if (ctx.cisco_cucm == null) {
+          ctx.cisco_cucm = new HashMap();
+        }
+        ctx.cisco_cucm.cluster = parts[0];
+        ctx.cisco_cucm.node = parts[1];
+        ctx.cisco_cucm.service = parts[2];
+        if (ctx.file == null) {
+          ctx.file = new HashMap();
+        }
+        ctx.file.name = parts[parts.length - 1];
+        if (parts.length > fixedSegments + 1) {
+          StringBuilder dir = new StringBuilder(parts[fixedSegments]);
+          for (int i = fixedSegments + 1; i < parts.length - 1; i++) {
+            dir.append('/').append(parts[i]);
+          }
+          ctx.cisco_cucm.log_dir = dir.toString();
+        }
+  - drop:
+      tag: drop_blank_line
+      if: ctx.event?.original instanceof String == false || ctx.event.original.trim().isEmpty()
+  - set:
+      tag: set_reference_ingest_time
+      description: The reference time for estimates is the ingest time, replaced below by event.created if that is a string.
+      field: _tmp.reference
+      value: "{{{_ingest.timestamp}}}"
+  - set:
+      tag: set_reference_created
+      field: _tmp.reference
+      value: "{{{event.created}}}"
+      if: ctx.event?.created instanceof String
+  - grok:
+      tag: match_audit_stamp
+      description: >-
+        Checks the shape of the stamp ~a<YYYYMMDD>T<HHMMSSmmm>[_<hex offset>-<days>]... in file.name (the first ~a
+        counts). A name without a matching stamp keeps the estimate.
+      if: ctx.file?.name instanceof String && ctx.file.name.contains('~a')
+      field: file.name
+      ignore_failure: true
+      pattern_definitions:
+        STEM: '(?:(?!~a).)*'
+        DAY: '[0-9]{8}'
+        CLOCK: '(?:[01][0-9]|2[0-3])[0-5][0-9][0-5][0-9][0-9]{3}'
+        DAYMAP: '(?:_[1-9a-f][0-9a-f]{0,14}-[1-9][0-9]{0,3})*'
+        TAIL: '(?:~(?:[0-9a-f]{64}|[0-9a-f]{16}|[0-9a-f]{8}))?(?:\.[^.]*)?'
+      patterns:
+        - '\A%{STEM:_tmp.stamp.stem}~a%{DAY:_tmp.stamp.day}T%{CLOCK}%{DAYMAP:_tmp.stamp.map}%{TAIL:_tmp.stamp.tail}\z'
+  - script:
+      tag: date_from_audit_stamp
+      description: >-
+        Takes the date of the records from the stamp: the day of the stamp plus the number of days of the last
+        day map entry whose offset is not above log.offset. A stamp with a day that does not exist or with entries
+        that do not rise leaves the estimate, and file.name keeps the stamp. A valid stamp is cut from file.name; a
+        collision suffix stays. Without a usable log.offset a stamp with a day map is cut but gives no date.
+        The result is _tmp.stamp_date.
+      lang: painless
+      if: ctx._tmp?.stamp != null
+      source: |
+        Map stamp = ctx._tmp.remove('stamp');
+        String day = stamp.day;
+        LocalDate date;
+        try {
+          date = LocalDate.of(Integer.parseInt(day.substring(0, 4)), Integer.parseInt(day.substring(4, 6)), Integer.parseInt(day.substring(6, 8)));
+        } catch (DateTimeException e) {
+          return;
+        }
+        String map = stamp.map == null ? '' : stamp.map;
+        def offset = ctx.log?.offset;
+        boolean usable = map.isEmpty() || (offset instanceof Number && offset.longValue() >= 0);
+        long lastOffset = 0L;
+        int lastDays = 0;
+        int days = 0;
+        if (map.isEmpty() == false) {
+          for (String entry : map.substring(1).splitOnToken('_')) {
+            String[] pair = entry.splitOnToken('-');
+            long start = Long.parseLong(pair[0], 16);
+            int count = Integer.parseInt(pair[1]);
+            if (start <= lastOffset || count <= lastDays) {
+              return;
+            }
+            lastOffset = start;
+            lastDays = count;
+            if (usable && start <= offset.longValue()) {
+              days = count;
+            }
+          }
+        }
+        String tail = stamp.tail == null ? '' : stamp.tail;
+        ctx.file.name = stamp.stem + tail;
+        if (usable) {
+          ctx._tmp.stamp_date = date.plusDays(days).toString();
+        }
+  - script:
+      tag: parse_audit_line
+      description: >-
+        Reads one line of an AuditApp file. A line is `HH:MM:SS.mmm |LogMessage <record>` or
+        `HH:MM:SS.mmm HDR|<MM/DD/YYYY> AuditLog,<cluster id>,<host name>,<log level>,<CUCM version>`. A record is
+        read by the fixed sequence of its keys (see below). A record gets its date from the stamp in file.name
+        (_tmp.stamp_date) or, without a usable stamp, from the estimate. A header gets only the mark
+        cisco_cucm.file_header.kind and its date; its fields are read by the pipeline of cisco_cucm.file_header. The line time
+        goes to _tmp.time (local time of the node, yyyy-MM-ddTHH:mm:ss.SSS) and its zone to _tmp.zone; a line of
+        another layout leaves _tmp.known unset.
+      lang: painless
+      source: |
+        // Painless has no shared code, so this function is repeated in the other scripts that convert.
+        // A value that cannot be converted is removed by the caller, and the record is tagged.
+        void reject(Map record, String name) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains('cucm_value_not_converted') == false) {
+            record.get('tags').add('cucm_value_not_converted');
+          }
+          Map cisco_cucm = record.get('cisco_cucm');
+          if (cisco_cucm.get('unconverted_fields') == null) {
+            cisco_cucm.put('unconverted_fields', new ArrayList());
+          }
+          cisco_cucm.get('unconverted_fields').add(name);
+        }
+
+        void addTag(Map record, String tag) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains(tag) == false) {
+            record.get('tags').add(tag);
+          }
+        }
+
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean isAsciiDigit(char c) {
+          return c >= (char) '0' && c <= (char) '9';
+        }
+
+        boolean onlyDigits(String text, int from, int to) {
+          if (to <= from || to > text.length()) {
+            return false;
+          }
+          for (int i = from; i < to; i++) {
+            if (isAsciiDigit(text.charAt(i)) == false) {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        // Returns -1 for a value that is not ASCII digits only or does not fit a long.
+        long parseDigits(String text) {
+          if (onlyDigits(text, 0, text.length()) == false) {
+            return -1L;
+          }
+          try {
+            return Long.parseLong(text);
+          } catch (NumberFormatException e) {
+            return -1L;
+          }
+        }
+
+        Map section(Map parent, String name) {
+          if (parent.get(name) == null) {
+            parent.put(name, new HashMap());
+          }
+          return parent.get(name);
+        }
+
+        String pad2(int number) {
+          return (number < 10 ? '0' : '') + number;
+        }
+
+        // Removes spaces only; trim() would also remove control characters.
+        String stripSpaces(String text) {
+          int from = 0;
+          int to = text.length();
+          while (from < to && text.charAt(from) == (char) ' ') {
+            from++;
+          }
+          while (to > from && text.charAt(to - 1) == (char) ' ') {
+            to--;
+          }
+          return text.substring(from, to);
+        }
+
+        // HH:MM:SS.mmm at the start of the line.
+        boolean hasClock(String line) {
+          return line.length() > 12 && onlyDigits(line, 0, 2) && line.charAt(2) == (char) ':' && onlyDigits(line, 3, 5)
+              && line.charAt(5) == (char) ':' && onlyDigits(line, 6, 8) && line.charAt(8) == (char) '.' && onlyDigits(line, 9, 12);
+        }
+
+        // The estimate applies only without a usable stamp in file.name. The date of a record, which the line
+        // does not carry, is the local date of the reference time in the zone of the node, one day earlier if
+        // that puts the line more than an hour after the reference time.
+        // Known limit of the estimate: a record that is read more than about 23 hours after it was written gets
+        // a date one day too late. Around a change of daylight saving time the estimate can be off by one hour.
+        // An hour above 23 or a zone that does not exist throws, which gives a pipeline_error.
+        String estimatedDate(String clock, String reference, String zone) {
+          long HOUR_MILLIS = 3600000L;
+          int NANOS_PER_MILLI = 1000000;
+          ZonedDateTime now = ZonedDateTime.parse(reference).withZoneSameInstant(ZoneId.of(zone));
+          ZonedDateTime candidate = now.withHour(Integer.parseInt(clock.substring(0, 2))).withMinute(Integer.parseInt(clock.substring(3, 5)))
+              .withSecond(Integer.parseInt(clock.substring(6, 8))).withNano(Integer.parseInt(clock.substring(9, 12)) * NANOS_PER_MILLI);
+          if (candidate.toInstant().toEpochMilli() > now.toInstant().toEpochMilli() + HOUR_MILLIS) {
+            candidate = candidate.minusDays(1);
+          }
+          return candidate.getYear() + '-' + pad2(candidate.getMonthValue()) + '-' + pad2(candidate.getDayOfMonth());
+        }
+
+        // Header fields: <MM/DD/YYYY> AuditLog,<cluster mode>,<host name>,<detail level>,<CUCM version>. Returns the
+        // date as yyyy-MM-dd, or null if the header has another shape. The other fields are read by cisco_cucm.file_header.
+        String parseHeader(String text) {
+          int HEADER_FIELDS = 5;
+          String[] fields = text.splitOnToken(',');
+          if (fields.length != HEADER_FIELDS || fields[0].length() != 19 || fields[0].endsWith(' AuditLog') == false) {
+            return null;
+          }
+          String date = fields[0];
+          if (onlyDigits(date, 0, 2) == false || date.charAt(2) != (char) '/' || onlyDigits(date, 3, 5) == false
+              || date.charAt(5) != (char) '/' || onlyDigits(date, 6, 10) == false) {
+            return null;
+          }
+          return date.substring(6, 10) + '-' + date.substring(0, 2) + '-' + date.substring(3, 5);
+        }
+
+        // Finds the keys of a record. The first eleven keys are searched in order from the left, the last three
+        // from the right, so that free text in AuditDetails cannot hide them. Returns the start of every key, or
+        // null if a key is missing or out of order.
+        List findKeys(String text, List keys) {
+          int HEAD_KEYS = 11;
+          int[] starts = new int[keys.size()];
+          int from = 0;
+          for (int i = 0; i < HEAD_KEYS; i++) {
+            starts[i] = text.indexOf(keys.get(i), from);
+            if (starts[i] < 0) {
+              return null;
+            }
+            from = starts[i] + keys.get(i).length();
+          }
+          int limit = text.length();
+          for (int i = keys.size() - 1; i >= HEAD_KEYS; i--) {
+            starts[i] = limit < 1 ? -1 : text.lastIndexOf(keys.get(i), limit - 1);
+            if (starts[i] < from) {
+              return null;
+            }
+            limit = starts[i];
+          }
+          List result = new ArrayList();
+          for (int start : starts) {
+            result.add(start);
+          }
+          return result;
+        }
+
+        // Stores the value of the key at index in its field. An empty value is not stored.
+        void putValue(Map record, Map audit, int index, String value) {
+          List AUDIT_SLOTS = ['resource_accessed', 'compulsory_event', 'audit_category', 'component_id', 'correlation_id',
+              'audit_details', 'app_id', 'cluster_id', 'node_id'];
+          List AUDIT_INDEXES = [4, 6, 7, 8, 9, 10, 11, 12, 13];
+          if (value.isEmpty()) {
+            return;
+          }
+          if (AUDIT_INDEXES.contains(index)) {
+            audit.put(AUDIT_SLOTS.get(AUDIT_INDEXES.indexOf(index)), value);
+          } else if (index == 0) {
+            section(record, 'user').put('name', value);
+          } else if (index == 1) {
+            section(record, 'source').put('address', value);
+            section(record, 'source').put('ip', value);
+          } else if (index == 2) {
+            long severity = parseDigits(value);
+            if (severity < 0) {
+              reject(record, 'cisco_cucm.audit_app.severity');
+            } else {
+              audit.put('severity', severity);
+            }
+          } else if (index == 3) {
+            section(record, 'event').put('action', value);
+          } else if (index == 5) {
+            audit.put('event_status', value);
+            // equalsIgnoreCase, not toLowerCase: the latter depends on the locale of the JVM.
+            if (value.equalsIgnoreCase('success')) {
+              section(record, 'event').put('outcome', 'success');
+            } else if (value.equalsIgnoreCase('failure') || value.equalsIgnoreCase('failed')) {
+              section(record, 'event').put('outcome', 'failure');
+            }
+          }
+        }
+
+        String CLOCK_END_RECORD = ' |LogMessage ';
+        String CLOCK_END_HEADER = ' HDR|';
+        List KEYS = ['UserID :', 'ClientAddress :', 'Severity :', 'EventType :', 'ResourceAccessed:', 'EventStatus :',
+            'CompulsoryEvent :', 'AuditCategory :', 'ComponentID :', 'CorrelationID :', 'AuditDetails :', 'App ID:',
+            'Cluster ID:', 'Node ID:'];
+        int CLOCK_LENGTH = 12;
+        String line = ctx.event.original;
+        if (hasClock(line) == false) {
+          return;
+        }
+        boolean record = line.startsWith(CLOCK_END_RECORD, CLOCK_LENGTH);
+        if (record == false && line.startsWith(CLOCK_END_HEADER, CLOCK_LENGTH) == false) {
+          return;
+        }
+        Map audit = new HashMap();
+        String zone = ctx.event?.timezone instanceof String ? ctx.event.timezone : 'UTC';
+        // reject() needs ctx.cisco_cucm before the first value is mapped.
+        if (ctx.cisco_cucm == null) {
+          ctx.cisco_cucm = new HashMap();
+        }
+        String date = null;
+        if (record) {
+          // Leading text before the first key is ignored.
+          String text = line.substring(CLOCK_LENGTH + CLOCK_END_RECORD.length());
+          List starts = findKeys(text, KEYS);
+          if (starts == null) {
+            return;
+          }
+          // A value ends where the next key starts; the last value ends with the line.
+          for (int i = 0; i < KEYS.size(); i++) {
+            int from = starts.get(i) + KEYS.get(i).length();
+            int to = i + 1 < KEYS.size() ? starts.get(i + 1) : text.length();
+            putValue(ctx, audit, i, stripSpaces(text.substring(from, to)));
+          }
+          date = ctx._tmp.stamp_date;
+          if (date == null) {
+            date = estimatedDate(line.substring(0, CLOCK_LENGTH), ctx._tmp.reference, zone);
+            addTag(ctx, 'cucm_timestamp_estimated');
+          }
+        } else {
+          date = parseHeader(line.substring(CLOCK_LENGTH + CLOCK_END_HEADER.length()));
+          if (date == null) {
+            return;
+          }
+          section(ctx.cisco_cucm, 'file_header').put('kind', 'audit_app');
+        }
+        if (audit.isEmpty() == false) {
+          section(ctx.cisco_cucm, 'audit_app').putAll(audit);
+        }
+        ctx._tmp.time = date + 'T' + line.substring(0, CLOCK_LENGTH);
+        ctx._tmp.zone = zone;
+        ctx._tmp.known = true;
+  - append:
+      tag: tag_layout_unknown
+      field: tags
+      value: cucm_audit_layout_unknown
+      allow_duplicates: false
+      if: ctx._tmp?.known != true
+  - set:
+      tag: set_reference_timestamp
+      field: "@timestamp"
+      value: "{{{_tmp.reference}}}"
+      if: ctx._tmp?.known != true
+  - date:
+      tag: parse_time
+      if: ctx._tmp?.known == true
+      field: _tmp.time
+      formats:
+        - yyyy-MM-dd'T'HH:mm:ss.SSS
+      timezone: "{{{_tmp.zone}}}"
+      target_field: "@timestamp"
+  - convert:
+      tag: validate_source.ip
+      field: source.ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - remove:
+            tag: validate_source_ip_remove_source_ip
+            field: source.ip
+            ignore_missing: true
+  - append:
+      tag: append_related_ip_source_ip
+      field: related.ip
+      value: "{{{source.ip}}}"
+      allow_duplicates: false
+      if: ctx.source?.ip != null
+  - append:
+      tag: append_related_user
+      field: related.user
+      value: "{{{user.name}}}"
+      allow_duplicates: false
+      if: ctx.user?.name != null
+  - script:
+      tag: categorize_event
+      description: Sets event.category and event.type from event.action. An action that is not in the table, or a line without one, counts as a configuration change. A header line is not categorized.
+      lang: painless
+      if: ctx.cisco_cucm?.file_header == null
+      source: |
+        Map categories = [
+          'UserLoggedIn': ['authentication', 'start'],
+          'UserLoggedOut': ['authentication', 'end'],
+          'UserLogging': ['authentication', 'info']
+        ];
+        List fallback = ['configuration', 'change'];
+        String action = ctx.event?.action instanceof String ? ctx.event.action : null;
+        List entry = action != null && categories.containsKey(action) ? categories.get(action) : fallback;
+        String[] fields = new String[] {'category', 'type'};
+        for (int i = 0; i < fields.length; i++) {
+          if (ctx.event.get(fields[i]) == null) {
+            ctx.event.put(fields[i], new ArrayList());
+          }
+          if (ctx.event.get(fields[i]).contains(entry.get(i)) == false) {
+            ctx.event.get(fields[i]).add(entry.get(i));
+          }
+        }
+  - set:
+      tag: set_outcome_unknown
+      description: A record whose EventStatus is neither success nor failure (usually empty) gets the outcome unknown, so that every record can be counted by outcome. A header is not a record.
+      field: event.outcome
+      value: unknown
+      if: ctx._tmp?.known == true && ctx.cisco_cucm?.file_header == null && ctx.event?.outcome == null
+  - fingerprint:
+      tag: set_document_id
+      description: >-
+        SHA-256 of log.file.path, log.offset and event.original as _id, so a repeated read of the same line of the same
+        file is one document when the input creates (op_type create). Offset 0 counts. It runs after the record is
+        parsed. Without one of the three values there is no _id; the id never fails a document.
+      fields:
+        - log.file.path
+        - log.offset
+        - event.original
+      target_field: _id
+      method: SHA-256
+      if: ctx.log?.file?.path != null && ctx.log?.offset != null && ctx.event?.original != null
+  - remove:
+      tag: remove_tmp
+      field: _tmp
+      ignore_missing: true
+  - set:
+      tag: set_message_from_event_original
+      description: message keeps the received line, because the dashboards and the saved search show it.
+      field: message
+      copy_from: event.original
+      ignore_empty_value: true
+on_failure:
+  - append:
+      tag: append_pipeline_error_message
+      field: error.message
+      value: >-
+        Processor '{{{ _ingest.on_failure_processor_type }}}'
+        {{{#_ingest.on_failure_processor_tag}}}with tag '{{{ _ingest.on_failure_processor_tag }}}'
+        {{{/_ingest.on_failure_processor_tag}}}in pipeline '{{{ _ingest.pipeline }}}'
+        failed with message '{{{ _ingest.on_failure_message }}}'
+  - set:
+      tag: set_pipeline_error_to_event_kind
+      field: event.kind
+      value: pipeline_error
+  - append:
+      tag: append_preserve_original_event_on_failure
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false
+  # The record stays in this stream when it fails (no routing after a pipeline-level on_failure), and it must
+  # not keep the mark of a header.
+  - remove:
+      tag: remove_file_header_on_failure
+      field: cisco_cucm.file_header
+      ignore_missing: true

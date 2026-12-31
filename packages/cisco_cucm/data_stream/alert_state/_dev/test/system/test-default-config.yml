@@ -1,0 +1,39 @@
+service: cucm-ast-mock
+input: cel
+policy_template: cisco_cucm
+vars:
+  publisher_url: https://{{Hostname}}:{{Port}}
+  cluster_name: example-cluster
+  username: example-user
+  password: example-pass
+  http_timeout: 20s
+  # TEST ONLY, never a recommendation (a real setup never uses verification_mode `none`): the mock makes a new self-signed certificate every
+  # time it starts (see _dev/deploy/docker), so there is no CA to trust and no stable fingerprint to pin. The
+  # default of the package is `full`.
+  ssl: |
+    verification_mode: none
+data_stream:
+  vars:
+    interval: 30s
+# Two polls give the three alerts of _dev/deploy/docker/files/config.yml twice, 6 documents. The poll time differs, so
+# the documents are not collapsed by the time series index. The check passes when the count reaches 6 and stays 6.
+# Two polls on purpose: a program that works for the first poll only (state lost after the first run) would stay at 3
+# and fail here after wait_for_data_timeout. A poll that finds the mock unreachable or the credentials rejected gives one
+# error document, which never reaches 6 either. The interval is 30s, the minimum, so the second poll comes 30s after the first.
+wait_for_data_timeout: 3m
+assert:
+  hit_count: 6
+  fields_present:
+    - cisco_cucm.cluster
+    - cisco_cucm.ast.server
+    - cisco_cucm.alert.name
+    - cisco_cucm.alert.display_name
+    - cisco_cucm.alert.node
+    - cisco_cucm.alert.group
+    - cisco_cucm.alert.triggered
+    - cisco_cucm.alert.within_safe_range
+    - cisco_cucm.alert.enabled
+    - cisco_cucm.alert.last_triggered
+    - cisco_cucm.alert.last_cleared
+    - event.created
+    - event.ingested

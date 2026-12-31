@@ -1,0 +1,233 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T13:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Link out of service.\nLocalNodeId : 1\nRemoteIPAddress : HOST2.EXAMPLE.COM\nRemoteNodeID : 2\nAppID : Example Tool\nNodeID : host1.example.com",
+                    "display_name": "RemoteNodeId",
+                    "enabled": 1,
+                    "group": "System",
+                    "last_cleared": "2023-11-14T22:15:00Z",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "RemoteNodeId",
+                    "node": "host1.example.com",
+                    "triggered": 1,
+                    "within_safe_range": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "host1.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T13:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T13:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "On Wed Dec 02 20:09:09 CET 2026, alert DBReplicationFailure has occured. Counter Replicate_State of Example on node host1.example.com has state value of 3.",
+                    "display_name": "DbReplication",
+                    "enabled": 1,
+                    "group": "System",
+                    "last_cleared": "2023-11-14T22:15:00Z",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "DbReplication",
+                    "node": "host1.example.com",
+                    "triggered": 1,
+                    "within_safe_range": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "host1.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T13:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T13:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "ServerDown occurred.\nNode host2.example.com is unreachable.\nThe alert is generated on Wed Dec 02 20:09:39 CET 2026 on node host2.example.com.",
+                    "display_name": "ServerDownText",
+                    "enabled": 1,
+                    "group": "System",
+                    "last_cleared": "2023-11-14T22:15:00Z",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "ServerDownText",
+                    "node": "host2.example.com",
+                    "triggered": 1,
+                    "within_safe_range": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "host2.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T13:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T13:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "At Thu Dec 03 08:03:52 CET 2026 on node , the following events generated: \nAppID : Example Tool\nNodeID : host2.example.com",
+                    "display_name": "EmptyOnNode",
+                    "enabled": 1,
+                    "group": "System",
+                    "last_cleared": "2023-11-14T22:15:00Z",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "EmptyOnNode",
+                    "node": "host2.example.com",
+                    "triggered": 1,
+                    "within_safe_range": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "host2.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T13:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T13:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "The alert is generated on Wed Dec 02 20:09:39 CET 2026 on cluster StandAloneCluster.",
+                    "display_name": "ClusterWide",
+                    "enabled": 1,
+                    "group": "System",
+                    "last_cleared": "2023-11-14T22:15:00Z",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "ClusterWide",
+                    "triggered": 1,
+                    "within_safe_range": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T13:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T13:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Text.\n\t NodeID : host3.example.com\nmore on node host4.example.com.",
+                    "display_name": "IndentedNodeId",
+                    "enabled": 1,
+                    "group": "System",
+                    "last_cleared": "2023-11-14T22:15:00Z",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "IndentedNodeId",
+                    "node": "host3.example.com",
+                    "triggered": 1,
+                    "within_safe_range": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "host3.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T13:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T13:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Text mentions NodeID : host5.example.com in a sentence.",
+                    "display_name": "InlineNodeId",
+                    "enabled": 1,
+                    "group": "System",
+                    "last_cleared": "2023-11-14T22:15:00Z",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "InlineNodeId",
+                    "node": "host5.example.com",
+                    "triggered": 1,
+                    "within_safe_range": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "host5.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T13:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

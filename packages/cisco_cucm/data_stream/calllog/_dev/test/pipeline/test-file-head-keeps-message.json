@@ -1,0 +1,20 @@
+{
+    "events": [
+        {
+            "message": "2026/11/14 13:00:00.000 |FileHead |UTC:+01:00",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        }
+    ]
+}

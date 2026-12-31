@@ -1,0 +1,3 @@
+type=USER_LOGIN msg=audit(1768426800.123:101): pid=1234 uid=0 auid=1000 ses=5 msg='op=login acct="admin" exe="/usr/sbin/sshd" hostname=? addr=192.0.2.10 terminal=ssh res=success'
+type=USER_LOGIN msg=audit(1768426801.456:102): pid=1235 uid=0 auid=4294967295 ses=4294967295 msg='op=login acct="invented" exe="/usr/sbin/sshd" hostname=? addr=198.51.100.7 terminal=ssh res=failed'
+type=USER_ACCT msg=audit(1768426802.001:103): pid=1236 uid=0 auid=4294967295 ses=4294967295 msg='op=PAM:accounting acct="svc" exe="/usr/bin/sudo" hostname=? addr=? terminal=? res=success'

@@ -1,0 +1,15 @@
+service: cucm-logs
+input: filestream
+policy_template: cisco_cucm
+# The file Audit00000012~...log of sample_logs holds 3 records of less than 8000 bytes together.
+data_stream:
+  vars:
+    paths:
+      - "{{SERVICE_LOGS_DIR}}/logs/*/*/CiscoAuditLogs/*/AuditApp/Audit*.log"
+wait_for_data_timeout: 2m
+assert:
+  hit_count: 3
+  fields_present:
+    - cisco_cucm.cluster
+    - cisco_cucm.node
+    - event.ingested

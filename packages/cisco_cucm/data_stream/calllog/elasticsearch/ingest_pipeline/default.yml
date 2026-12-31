@@ -1,0 +1,628 @@
+---
+description: Root pipeline for call log records. Parses one line of calllogs_*.txt through a table of record layouts.
+processors:
+  - rename:
+      tag: rename_message_to_event_original
+      description: >-
+        The raw record line is kept in event.original. Every later step reads it from there. The tag preserve_original_event
+        is set on a failure; Elastic's global final pipeline removes event.original when the tag is absent.
+      field: message
+      target_field: event.original
+      ignore_missing: true
+      if: ctx.event?.original == null
+  - remove:
+      tag: remove_message_after_rename
+      description: The raw line is already in event.original, so a message that came in too is dropped.
+      field: message
+      ignore_missing: true
+      if: ctx.event?.original != null
+  - set:
+      tag: set_ecs_version
+      field: ecs.version
+      value: "9.3.0"
+  - set:
+      tag: set_event_module
+      field: event.module
+      value: cisco_cucm
+  - set:
+      tag: set_event_kind
+      field: event.kind
+      value: event
+  - script:
+      tag: parse_path
+      description: >-
+        Splits the path of a stored file. Below logs/ it is
+        <data>/logs/<cluster>/<node>/<service>/<YYYY-MM-DD>/[<dir>/]<name>: the first /logs/ whose
+        remainder has the day folder as its fourth segment is the root, so a data root that contains a logs
+        segment is read right. Below live/ it is <data>/live/<cluster>/<node>/<service>/[<dir>/]<name> without a
+        day folder: the last /live/ with at least four segments after it is the root, and only if the
+        name carries a generation tag ~g<YYYYMMDDTHHMMSSZ>, which every live file has. A <dir>
+        segment named live with three more segments below it stays ambiguous: the last /live/ is taken when its
+        remainder fits. The day folder is checked for the shape NNNN-NN-NN only, not as a calendar date. Text after
+        the tag and an earlier valid tag in the same name are accepted: the name only has to hold one valid tag.
+        The last segment is file.name, the segments between the fixed ones and the name are cisco_cucm.log_dir.
+      lang: painless
+      if: ctx.log?.file?.path instanceof String
+      source: |
+        // Painless has no shared code: this script is copied byte for byte into the sdl, calllog, audit_app and audit_os pipelines and the copies must stay identical.
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean isDay(String text) {
+          int DAY_LENGTH = 10;
+          int FIRST_DASH = 4;
+          int SECOND_DASH = 7;
+          if (text.length() != DAY_LENGTH) {
+            return false;
+          }
+          for (int i = 0; i < DAY_LENGTH; i++) {
+            char c = text.charAt(i);
+            if (i == FIRST_DASH || i == SECOND_DASH) {
+              if (c != (char) '-') {
+                return false;
+              }
+            } else if (c < (char) '0' || c > (char) '9') {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        // The segments below the first /logs/ that has the day folder as its fourth segment and a name after it, or null.
+        String[] segmentsBelowLogs(String path, int fixedSegments) {
+          String MARKER = '/logs/';
+          int DAY_INDEX = 3;
+          int at = path.indexOf(MARKER);
+          while (at >= 0) {
+            String[] parts = path.substring(at + MARKER.length()).splitOnToken('/');
+            if (parts.length >= fixedSegments + 1 && isDay(parts[DAY_INDEX])) {
+              return parts;
+            }
+            at = path.indexOf(MARKER, at + 1);
+          }
+          return null;
+        }
+
+        // True if the name holds ~g followed by 8 digits, T, 6 digits and Z (the last ~g that fits counts).
+        boolean hasGenerationTag(String name) {
+          String PREFIX = '~g';
+          String SHAPE = 'DDDDDDDDTDDDDDDZ';
+          int at = name.lastIndexOf(PREFIX);
+          while (at >= 0) {
+            int from = at + PREFIX.length();
+            if (name.length() >= from + SHAPE.length()) {
+              boolean fits = true;
+              for (int i = 0; i < SHAPE.length() && fits; i++) {
+                char c = name.charAt(from + i);
+                fits = SHAPE.charAt(i) == (char) 'D' ? (c >= (char) '0' && c <= (char) '9') : c == SHAPE.charAt(i);
+              }
+              if (fits) {
+                return true;
+              }
+            }
+            at = at == 0 ? -1 : name.lastIndexOf(PREFIX, at - 1);
+          }
+          return false;
+        }
+
+        // The segments below the last /live/ that has at least the fixed segments and a name with a generation tag, or null.
+        String[] segmentsBelowLive(String path, int fixedSegments) {
+          String MARKER = '/live/';
+          int at = path.lastIndexOf(MARKER);
+          while (at >= 0) {
+            String[] parts = path.substring(at + MARKER.length()).splitOnToken('/');
+            if (parts.length >= fixedSegments + 1 && hasGenerationTag(parts[parts.length - 1])) {
+              return parts;
+            }
+            at = at == 0 ? -1 : path.lastIndexOf(MARKER, at - 1);
+          }
+          return null;
+        }
+
+        // Number of segments before <dir>: cluster, node, service and, below logs/, the day folder.
+        int LOGS_FIXED_SEGMENTS = 4;
+        int LIVE_FIXED_SEGMENTS = 3;
+        String path = ctx.log.file.path;
+        int fixedSegments = LOGS_FIXED_SEGMENTS;
+        String[] parts = segmentsBelowLogs(path, fixedSegments);
+        if (parts == null) {
+          fixedSegments = LIVE_FIXED_SEGMENTS;
+          parts = segmentsBelowLive(path, fixedSegments);
+        }
+        if (parts == null) {
+          throw new IllegalArgumentException('log.file.path has neither <cluster>/<node>/<service>/<YYYY-MM-DD>/[<dir>/]<name> below logs/ nor <cluster>/<node>/<service>/[<dir>/]<name>~g<YYYYMMDDTHHMMSSZ><ext> below live/');
+        }
+        if (ctx.cisco_cucm == null) {
+          ctx.cisco_cucm = new HashMap();
+        }
+        ctx.cisco_cucm.cluster = parts[0];
+        ctx.cisco_cucm.node = parts[1];
+        ctx.cisco_cucm.service = parts[2];
+        if (ctx.file == null) {
+          ctx.file = new HashMap();
+        }
+        ctx.file.name = parts[parts.length - 1];
+        if (parts.length > fixedSegments + 1) {
+          StringBuilder dir = new StringBuilder(parts[fixedSegments]);
+          for (int i = fixedSegments + 1; i < parts.length - 1; i++) {
+            dir.append('/').append(parts[i]);
+          }
+          ctx.cisco_cucm.log_dir = dir.toString();
+        }
+  - script:
+      tag: parse_live_name
+      description: >-
+        Removes the generation tag ~g<YYYYMMDDTHHMMSSZ> from file.name, so that
+        a file in live/ and its closed copy in logs/ have the same base name. The tag is the last valid one in the
+        name. log.file.path keeps it. A collision suffix of a file in logs/ stays in file.name.
+      lang: painless
+      if: ctx.file?.name instanceof String
+      source: |
+        // The same check as in parse_path (Painless has no shared code), but it returns where the tag starts.
+        int findGenerationTag(String name) {
+          String PREFIX = '~g';
+          String SHAPE = 'DDDDDDDDTDDDDDDZ';
+          int at = name.lastIndexOf(PREFIX);
+          while (at >= 0) {
+            int from = at + PREFIX.length();
+            if (name.length() >= from + SHAPE.length()) {
+              boolean fits = true;
+              for (int i = 0; i < SHAPE.length() && fits; i++) {
+                char c = name.charAt(from + i);
+                fits = SHAPE.charAt(i) == (char) 'D' ? (c >= (char) '0' && c <= (char) '9') : c == SHAPE.charAt(i);
+              }
+              if (fits) {
+                return at;
+              }
+            }
+            at = at == 0 ? -1 : name.lastIndexOf(PREFIX, at - 1);
+          }
+          return -1;
+        }
+
+        int TAG_LENGTH = 18;
+        String name = ctx.file.name;
+        int at = findGenerationTag(name);
+        if (at >= 0) {
+          ctx.file.name = name.substring(0, at) + name.substring(at + TAG_LENGTH);
+        }
+  - drop:
+      tag: drop_blank_line
+      if: ctx.event?.original instanceof String == false || ctx.event.original.trim().isEmpty()
+  - script:
+      tag: mark_file_head
+      description: >-
+        A line whose second field, trimmed, is FileHead is the head of a file:
+        <date time> |FileHead |UTC:+HH:MM... It gets the mark cisco_cucm.file_header.kind = calllog, which the routing rule
+        sends to cisco_cucm.file_header, and its time (the first field, trimmed) for the date processor below. The pipeline
+        of cisco_cucm.file_header reads the body. Such a line is not parsed as a record.
+      lang: painless
+      source: |
+        String HEAD_CLASS = 'FileHead';
+        String message = ctx.event.original;
+        int first = message.indexOf('|');
+        if (first < 0) {
+          return;
+        }
+        int second = message.indexOf('|', first + 1);
+        String recordClass = message.substring(first + 1, second < 0 ? message.length() : second).trim();
+        if (recordClass != HEAD_CLASS) {
+          return;
+        }
+        if (ctx.cisco_cucm == null) {
+          ctx.cisco_cucm = new HashMap();
+        }
+        ctx.cisco_cucm.file_header = ['kind': 'calllog'];
+        ctx._tmp = ['time': message.substring(0, first).trim()];
+  - script:
+      tag: parse_record
+      if: ctx.cisco_cucm?.file_header?.kind != 'calllog'
+      description: >-
+        Splits the line at '|' and looks up the layout by class and type (CC and MRM) or by class
+        (SIPL and SIPT) in one table that lists the slot names after the key. The first field goes to
+        _tmp.time. A line of an unknown layout keeps class and type, gets the tag
+        cucm_calllog_layout_unknown and no other call log field. A value that cannot be converted is
+        removed and recorded as in the other streams. The value * means empty.
+      lang: painless
+      source: |
+        // Painless has no shared code, so this function is repeated in the other scripts that convert.
+        // A value that cannot be converted is removed by the caller, and the record is tagged.
+        void reject(Map record, String name) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains('cucm_value_not_converted') == false) {
+            record.get('tags').add('cucm_value_not_converted');
+          }
+          Map cisco_cucm = record.get('cisco_cucm');
+          if (cisco_cucm.get('unconverted_fields') == null) {
+            cisco_cucm.put('unconverted_fields', new ArrayList());
+          }
+          cisco_cucm.get('unconverted_fields').add(name);
+        }
+
+        void addTag(Map record, String tag) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains(tag) == false) {
+            record.get('tags').add(tag);
+          }
+        }
+
+        // The value * and the empty string both mean empty.
+        String clean(String value) {
+          return value.isEmpty() || value == '*' ? null : value;
+        }
+
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean isAsciiDigit(char c) {
+          return c >= (char) '0' && c <= (char) '9';
+        }
+
+        boolean onlyDigits(String text, int from, int to) {
+          if (to <= from || to > text.length()) {
+            return false;
+          }
+          for (int i = from; i < to; i++) {
+            if (isAsciiDigit(text.charAt(i)) == false) {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        // Returns -1 for a value that is not ASCII digits only or does not fit a long.
+        long parseDigits(String text) {
+          if (onlyDigits(text, 0, text.length()) == false) {
+            return -1L;
+          }
+          try {
+            return Long.parseLong(text);
+          } catch (NumberFormatException e) {
+            return -1L;
+          }
+        }
+
+        Map section(Map parent, String name) {
+          if (parent.get(name) == null) {
+            parent.put(name, new HashMap());
+          }
+          return parent.get(name);
+        }
+
+        // A session ID of only zeros is the null UUID of RFC 7989; it would link unrelated calls.
+        void putSession(Map log, String slot, String value) {
+          String session = clean(value);
+          if (session != null && session.replace('0', '').isEmpty() == false) {
+            log.put(slot, session);
+          }
+        }
+
+        void putNumber(Map record, Map log, String slot, String value) {
+          long number = parseDigits(value);
+          if (number < 0) {
+            reject(record, 'cisco_cucm.calllog.' + slot);
+            return;
+          }
+          log.put(slot, number);
+        }
+
+        // The slot call_identifier has no field of its own; every other slot has one. The list holds
+        // each non-zero identifier once.
+        void putCallIdentifier(Map record, Map log, List identifiers, String slot, String value) {
+          boolean own = slot != 'call_identifier';
+          long number = parseDigits(value);
+          if (number < 0) {
+            reject(record, own ? 'cisco_cucm.calllog.' + slot : 'cisco_cucm.call_identifier');
+            return;
+          }
+          if (own) {
+            log.put(slot, number);
+          }
+          if (number != 0 && identifiers.contains(number) == false) {
+            identifiers.add(number);
+          }
+        }
+
+        // Fills cisco_cucm.sip.call_id and the two session IDs from <call-id>^<local>^<remote>.
+        void putSipCall(Map record, Map log, String value) {
+          String[] parts = value.splitOnToken('^');
+          if (parts.length != 3) {
+            reject(record, 'cisco_cucm.sip.call_id');
+            return;
+          }
+          String callId = clean(parts[0]);
+          if (callId != null) {
+            section(record.get('cisco_cucm'), 'sip').put('call_id', callId);
+          }
+          putSession(log, 'local_session_id', parts[1]);
+          putSession(log, 'remote_session_id', parts[2]);
+        }
+
+        // Three ASCII digits followed by the end or a space are a status line, anything else a method.
+        void putMethodOrStatus(Map record, String value) {
+          int CODE_LENGTH = 3;
+          Map sip = section(record.get('cisco_cucm'), 'sip');
+          boolean status = onlyDigits(value, 0, CODE_LENGTH) && (value.length() == CODE_LENGTH || value.charAt(CODE_LENGTH) == (char) ' ');
+          if (status == false) {
+            sip.put('method', value);
+            return;
+          }
+          sip.put('status_code', Long.parseLong(value.substring(0, CODE_LENGTH)));
+          String phrase = value.substring(CODE_LENGTH).trim();
+          if (phrase.isEmpty() == false) {
+            sip.put('status_phrase', phrase);
+          }
+        }
+
+        void putTransport(Map record, Map log, String value) {
+          log.put('transport', value);
+          if (value == 'TCP' || value == 'TLS') {
+            section(record, 'network').put('transport', 'tcp');
+          } else if (value == 'UDP') {
+            section(record, 'network').put('transport', 'udp');
+          }
+        }
+
+        void putEndpoint(Map record, String side, Map link, String which) {
+          int MAX_PORT = 65535;
+          String ip = link.get(which + '_ip');
+          if (ip != null) {
+            section(record, side).put('ip', ip);
+          }
+          String portText = link.get(which + '_port');
+          if (portText == null) {
+            return;
+          }
+          long port = parseDigits(portText);
+          if (port < 0 || port > MAX_PORT) {
+            reject(record, side + '.port');
+            return;
+          }
+          section(record, side).put('port', port);
+        }
+
+        // IN: the remote side sends. OUT: the local side sends.
+        void putEndpoints(Map record, Map link) {
+          String direction = link.get('direction');
+          if (direction == null) {
+            return;
+          }
+          if (direction != 'IN' && direction != 'OUT') {
+            reject(record, 'network.direction');
+            return;
+          }
+          boolean incoming = direction == 'IN';
+          section(record, 'network').put('direction', incoming ? 'ingress' : 'egress');
+          putEndpoint(record, 'source', link, incoming ? 'remote' : 'local');
+          putEndpoint(record, 'destination', link, incoming ? 'local' : 'remote');
+        }
+
+        // Stores one value by the name of its slot. link collects what putEndpoints needs.
+        void putSlot(Map record, Map log, List identifiers, Map link, String slot, String value) {
+          List KEYWORDS = ['calling_party_number', 'called_party_number', 'final_called_party_number', 'redirect_from_number',
+              'redirect_to_number', 'orig_device_name', 'dest_device_name', 'device_name', 'redirect_reason', 'resource',
+              'process_reference', 'unnamed_5', 'unnamed_8', 'unnamed_9'];
+          List CALL_IDENTIFIERS = ['orig_call_identifier', 'dest_call_identifier', 'old_call_identifier', 'new_call_identifier', 'call_identifier'];
+          List LINK = ['direction', 'local_ip', 'local_port', 'remote_ip', 'remote_port'];
+          if (KEYWORDS.contains(slot)) {
+            log.put(slot, value);
+          } else if (CALL_IDENTIFIERS.contains(slot)) {
+            putCallIdentifier(record, log, identifiers, slot, value);
+          } else if (slot == 'cause_value' || slot == 'message_index') {
+            putNumber(record, log, slot, value);
+          } else if (slot == 'local_session_id' || slot == 'remote_session_id') {
+            putSession(log, slot, value);
+          } else if (slot == 'transport') {
+            putTransport(record, log, value);
+          } else if (slot == 'sip_call') {
+            putSipCall(record, log, value);
+          } else if (slot == 'sip_method_or_status') {
+            putMethodOrStatus(record, value);
+          } else if (LINK.contains(slot)) {
+            link.put(slot, value);
+          }
+        }
+
+        // The layout table: the key is <class>|<type> for CC and MRM, <class> for SIPL and SIPT. The
+        // slots name the fields after the key, in line order. A slot named trailing must be empty.
+        Map LAYOUTS = [
+          'CC|SETUP': ['orig_call_identifier', 'dest_call_identifier', 'calling_party_number', 'called_party_number',
+              'final_called_party_number', 'local_session_id', 'remote_session_id'],
+          'CC|OFFERED': ['orig_call_identifier', 'dest_call_identifier', 'calling_party_number', 'called_party_number',
+              'final_called_party_number', 'orig_device_name', 'dest_device_name', 'local_session_id', 'remote_session_id'],
+          'CC|REJECT': ['orig_call_identifier', 'dest_call_identifier', 'calling_party_number', 'called_party_number',
+              'final_called_party_number', 'local_session_id', 'remote_session_id', 'cause_value'],
+          'CC|RELEASE': ['orig_call_identifier', 'dest_call_identifier', 'local_session_id', 'remote_session_id', 'cause_value'],
+          'CC|REDIRECTREQ': ['redirect_reason', 'unnamed_5', 'call_identifier', 'redirect_from_number', 'redirect_to_number',
+              'unnamed_9', 'trailing'],
+          'CC|REDIRECTRES': ['redirect_reason', 'unnamed_5', 'old_call_identifier', 'new_call_identifier', 'unnamed_8', 'trailing'],
+          'SIPL': ['call_identifier', 'transport', 'direction', 'local_ip', 'local_port', 'device_name', 'remote_ip', 'remote_port',
+              'process_reference', 'message_index', 'sip_call', 'sip_method_or_status'],
+          'SIPT': ['call_identifier', 'transport', 'direction', 'local_ip', 'local_port', 'device_name', 'remote_ip', 'remote_port',
+              'process_reference', 'message_index', 'sip_call', 'sip_method_or_status'],
+          'MRM|REQ': ['resource', 'unnamed_5', 'call_identifier', 'process_reference'],
+          'MRM|RES': ['resource', 'unnamed_5', 'call_identifier', 'process_reference']
+        ];
+        // Fields before the slots: date and time, class, and for CC and MRM the type.
+        int TYPED_PREFIX = 3;
+        int UNTYPED_PREFIX = 2;
+        String[] fields = ctx.event.original.splitOnToken('|');
+        if (fields.length < UNTYPED_PREFIX) {
+          throw new IllegalArgumentException('call log record without <date time>|<class>');
+        }
+        ctx._tmp = ['time': fields[0]];
+        if (ctx.cisco_cucm == null) {
+          ctx.cisco_cucm = new HashMap();
+        }
+        String recordClass = clean(fields[1]);
+        boolean typed = recordClass == 'CC' || recordClass == 'MRM';
+        int prefix = typed ? TYPED_PREFIX : UNTYPED_PREFIX;
+        String recordType = typed && fields.length >= TYPED_PREFIX ? clean(fields[2]) : null;
+        List slots = null;
+        if (recordClass != null && (typed == false || recordType != null)) {
+          slots = LAYOUTS.get(typed ? recordClass + '|' + recordType : recordClass);
+        }
+        boolean known = slots != null && fields.length == prefix + slots.size();
+        if (known && slots.contains('trailing') && fields[fields.length - 1].isEmpty() == false) {
+          known = false;
+        }
+        Map log = section(ctx.cisco_cucm, 'calllog');
+        if (recordClass != null) {
+          log.put('class', recordClass);
+        }
+        if (recordType != null) {
+          log.put('type', recordType);
+        }
+        if (known == false) {
+          addTag(ctx, 'cucm_calllog_layout_unknown');
+        } else {
+          List identifiers = new ArrayList();
+          Map link = new HashMap();
+          for (int i = 0; i < slots.size(); i++) {
+            String value = clean(fields[prefix + i]);
+            if (value != null) {
+              putSlot(ctx, log, identifiers, link, slots.get(i), value);
+            }
+          }
+          putEndpoints(ctx, link);
+          if (identifiers.isEmpty() == false) {
+            ctx.cisco_cucm.call_identifier = identifiers;
+          }
+          // The session IDs of the line, local first, as in the other streams that carry them.
+          List sessions = new ArrayList();
+          for (String name : ['local_session_id', 'remote_session_id']) {
+            if (log.containsKey(name) && sessions.contains(log.get(name)) == false) {
+              sessions.add(log.get(name));
+            }
+          }
+          if (sessions.isEmpty() == false) {
+            ctx.cisco_cucm.session_id = sessions;
+          }
+        }
+  - set:
+      tag: set_default_timezone
+      description: The time zone of the policy is event.timezone, set by the input. Without it a line time is UTC.
+      field: event.timezone
+      value: "+00:00"
+      if: ctx.event?.timezone instanceof String == false
+  - date:
+      tag: parse_time
+      field: _tmp.time
+      formats:
+        - yyyy/MM/dd HH:mm:ss.SSS
+      timezone: "{{{event.timezone}}}"
+      target_field: "@timestamp"
+  - convert:
+      tag: validate_source.ip
+      field: source.ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - remove:
+            tag: validate_source_ip_remove_source_ip
+            field: source.ip
+            ignore_missing: true
+        - append:
+            tag: validate_source_ip_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: validate_source_ip_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: source.ip
+  - convert:
+      tag: validate_destination.ip
+      field: destination.ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - remove:
+            tag: validate_destination_ip_remove_destination_ip
+            field: destination.ip
+            ignore_missing: true
+        - append:
+            tag: validate_destination_ip_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: validate_destination_ip_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: destination.ip
+  - append:
+      tag: append_related_ip_source_ip
+      field: related.ip
+      value: "{{{source.ip}}}"
+      allow_duplicates: false
+      if: ctx.source?.ip != null
+  - append:
+      tag: append_related_ip_destination_ip
+      field: related.ip
+      value: "{{{destination.ip}}}"
+      allow_duplicates: false
+      if: ctx.destination?.ip != null
+  - append:
+      tag: append_event_category
+      field: event.category
+      value: network
+      allow_duplicates: false
+      if: ctx.cisco_cucm?.file_header == null
+  - append:
+      tag: append_event_type
+      field: event.type
+      value: info
+      allow_duplicates: false
+      if: ctx.cisco_cucm?.file_header == null
+  - fingerprint:
+      tag: set_document_id
+      description: >-
+        SHA-256 of cisco_cucm.cluster, cisco_cucm.node and event.original as _id, so a repeated read of one line is one document.
+        The line holds the time to the millisecond, and a file in live/ and its closed copy in logs/ have the same line,
+        cluster and node, so a line read from both is one document when the input creates (op_type create). It runs
+        last and only for a record that was parsed: a failed record gets an automatic id and cannot take the id of
+        its good copy. A head gets the id too, so its two reads are one document. Without one of the three values
+        there is no _id.
+      fields:
+        - cisco_cucm.cluster
+        - cisco_cucm.node
+        - event.original
+      target_field: _id
+      method: SHA-256
+      ignore_missing: true
+      if: ctx.cisco_cucm?.cluster != null && ctx.cisco_cucm?.node != null && ctx.event?.original != null
+  - remove:
+      tag: remove_tmp
+      field: _tmp
+      ignore_missing: true
+  - set:
+      tag: set_message_of_file_header
+      description: Only the head of a file keeps the line as message, because the pipeline of cisco_cucm.file_header parses it. Call log records get no message.
+      field: message
+      copy_from: event.original
+      ignore_empty_value: true
+      if: ctx.cisco_cucm?.file_header?.kind == 'calllog'
+on_failure:
+  - append:
+      tag: append_pipeline_error_message
+      field: error.message
+      value: >-
+        Processor '{{{ _ingest.on_failure_processor_type }}}'
+        {{{#_ingest.on_failure_processor_tag}}}with tag '{{{ _ingest.on_failure_processor_tag }}}'
+        {{{/_ingest.on_failure_processor_tag}}}in pipeline '{{{ _ingest.pipeline }}}'
+        failed with message '{{{ _ingest.on_failure_message }}}'
+  - set:
+      tag: set_pipeline_error_to_event_kind
+      field: event.kind
+      value: pipeline_error
+  - append:
+      tag: append_preserve_original_event_on_failure
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false
+  # The record stays in this stream when it fails (no routing after a pipeline-level on_failure), and it must
+  # not keep the mark of a head.
+  - remove:
+      tag: remove_file_header_on_failure
+      field: cisco_cucm.file_header
+      ignore_missing: true

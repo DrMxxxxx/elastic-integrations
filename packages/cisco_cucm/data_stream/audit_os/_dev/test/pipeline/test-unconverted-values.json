@@ -1,0 +1,125 @@
+{
+    "events": [
+        {
+            "message": "type=SYSCALL msg=audit(1763114400.123:99999999999999999999): pid=1 comm=\"cat",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=SYSCALL msg=audit(1763114400.123:170): pid=1 comm=\"cat",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=SYSCALL msg=audit(1763114400.123:171): pid=1 msg='op=x acct=\"adm res=success' uid=0",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=SYSCALL msg=audit(1763114400.123:172): pid=1 msg='acct=\"x' uid=0",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=SYSCALL msg=audit(1763114400.123:173): pid=1 msg='op=x res=success uid=1 pid=2",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=SYSCALL msg=audit(1763114400.123:174): a=1 b=\"x\u001dc=2 d='y",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=USER_AUTH msg=audit(1763114400.123:175): msg='op=login acct=\"admin\" addr=host.example.com res=success'",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=USER_AUTH msg=audit(1763114400.123:176): addr=host.example.com res=failed",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=USER_AUTH msg=audit(1763114400.123:177): msg='addr=?' addr=not-an-ip",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=USER_AUTH msg=audit(1763114400.123:178): msg='addr=999.1.1.1 acct=\"u\"' res=1",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=USER_AUTH msg=audit(1763114400.123:179): pid=\"unclosed addr=host.example",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        }
+    ]
+}

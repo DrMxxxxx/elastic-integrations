@@ -1,0 +1,209 @@
+---
+description: Converts the alert state of CUCM (GetAlertSummaryList).
+processors:
+  - set:
+      tag: set_ecs_version
+      field: ecs.version
+      value: "9.3.0"
+  - date:
+      tag: poll_time_to_timestamp
+      description: >-
+        One time for all documents of a poll. The program sends it in event.created, because
+        the Agent publishes its own timestamp, which differs a little per event. A missing or
+        malformed value keeps the Agent time, adds the tag cucm_value_not_converted and the field
+        name to cisco_cucm.unconverted_fields.
+      field: event.created
+      formats:
+        - ISO8601
+      target_field: '@timestamp'
+      on_failure:
+        - append:
+            tag: poll_time_to_timestamp_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: poll_time_to_timestamp_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: event.created
+            allow_duplicates: false
+  - set:
+      tag: set_event_module
+      field: event.module
+      value: cisco_cucm
+  - set:
+      tag: set_event_kind
+      field: event.kind
+      value: metric
+  - rename:
+      tag: rename_alert_name
+      description: The AlertID is the dimension of the time series.
+      field: cisco_cucm.raw.alert.alert_id
+      target_field: cisco_cucm.alert.name
+      if: ctx.cisco_cucm?.raw?.alert != null && ctx.cisco_cucm.raw.alert.alert_id != null && ctx.cisco_cucm.raw.alert.alert_id != ''
+  - set:
+      tag: entry_without_alert_id
+      description: >-
+        A document without its dimension is rejected by the time series index. An entry without an
+        AlertID is shown as an error event and its other values are not kept.
+      field: cisco_cucm.alert.name
+      value: _error
+      if: ctx.error == null && ctx.cisco_cucm?.alert?.name == null
+  - set:
+      tag: entry_without_alert_id_code
+      field: error.code
+      value: ast_error
+      if: ctx.cisco_cucm?.alert?.name == '_error' && ctx.error?.code == null
+  - set:
+      tag: entry_without_alert_id_message
+      field: error.message
+      value: 'GetAlertSummaryList: entry without AlertID'
+      if: ctx.cisco_cucm?.alert?.name == '_error' && ctx.error?.message == null
+  - rename:
+      tag: rename_alert_display_name
+      field: cisco_cucm.raw.alert.display_name
+      target_field: cisco_cucm.alert.display_name
+      if: ctx.error?.code == null && ctx.cisco_cucm?.raw?.alert != null && ctx.cisco_cucm.raw.alert.display_name != null && ctx.cisco_cucm.raw.alert.display_name != ''
+  - set:
+      tag: set_alert_display_name_fallback
+      description: An alert without a display name shows its AlertID, so that every alert has a readable name.
+      field: cisco_cucm.alert.display_name
+      copy_from: cisco_cucm.alert.name
+      if: ctx.error?.code == null && ctx.cisco_cucm?.alert?.name != null && (ctx.cisco_cucm.alert.display_name == null || ctx.cisco_cucm.alert.display_name == '')
+  - rename:
+      tag: rename_alert_group
+      field: cisco_cucm.raw.alert.group
+      target_field: cisco_cucm.alert.group
+      if: ctx.error?.code == null && ctx.cisco_cucm?.raw?.alert != null && ctx.cisco_cucm.raw.alert.group != null && ctx.cisco_cucm.raw.alert.group != ''
+  - script:
+      tag: convert_alert_values
+      description: >-
+        The vocabulary of CUCM is in params. Flags are 0 or 1; within_safe_range may also be -1 (not
+        applicable) and then stays unset. The two times are epoch milliseconds, -1 means never and
+        stays unset. A value that does not convert is not stored, the record gets the tag
+        cucm_value_not_converted, and the field name is added to cisco_cucm.unconverted_fields, because
+        Elasticsearch would reject the whole document for a wrong type. A missing attribute leaves
+        the field unset without a tag.
+      lang: painless
+      if: ctx.error?.code == null && ctx.cisco_cucm?.raw?.alert != null
+      params:
+        flags:
+          '0': 0
+          '1': 1
+        not_applicable: '-1'
+        max_epoch_millis: 253402300799999
+        max_digits: 15
+      source: |
+        void unconverted(Map ctx, String field) {
+          if (ctx.tags == null) {
+            ctx.tags = new ArrayList();
+          }
+          if (!ctx.tags.contains('cucm_value_not_converted')) {
+            ctx.tags.add('cucm_value_not_converted');
+          }
+          if (ctx.cisco_cucm.unconverted_fields == null) {
+            ctx.cisco_cucm.unconverted_fields = new ArrayList();
+          }
+          if (!ctx.cisco_cucm.unconverted_fields.contains(field)) {
+            ctx.cisco_cucm.unconverted_fields.add(field);
+          }
+        }
+
+        void flag(Map ctx, Map raw, Map flags, def notApplicable, String rawKey, String field) {
+          def value = raw.get(rawKey);
+          if (value == null || value == notApplicable) {
+            return;
+          }
+          def mapped = flags.get(value);
+          if (mapped == null) {
+            unconverted(ctx, 'cisco_cucm.alert.' + field);
+            return;
+          }
+          ctx.cisco_cucm.alert[field] = mapped;
+        }
+
+        void epochTime(Map ctx, Map raw, Map params, String rawKey, String field) {
+          def value = raw.get(rawKey);
+          if (value == null || value == params.not_applicable) {
+            return;
+          }
+          boolean digits = value instanceof String && value.length() > 0 && value.length() <= params.max_digits;
+          if (digits) {
+            for (int i = 0; i < value.length(); i++) {
+              char c = value.charAt(i);
+              if (c < (char) '0' || c > (char) '9') {
+                digits = false;
+              }
+            }
+          }
+          if (!digits || Long.parseLong(value) > params.max_epoch_millis) {
+            unconverted(ctx, 'cisco_cucm.alert.' + field);
+            return;
+          }
+          ctx.cisco_cucm.alert[field] = Instant.ofEpochMilli(Long.parseLong(value)).toString();
+        }
+
+        Map raw = ctx.cisco_cucm.raw.alert;
+        flag(ctx, raw, params.flags, null, 'triggered', 'triggered');
+        flag(ctx, raw, params.flags, params.not_applicable, 'within_safe_range', 'within_safe_range');
+        flag(ctx, raw, params.flags, null, 'enabled', 'enabled');
+        epochTime(ctx, raw, params, 'timestamp', 'last_triggered');
+        epochTime(ctx, raw, params, 'cleared_timestamp', 'last_cleared');
+  - trim:
+      tag: trim_alert_detail
+      description: The detail text of a triggered alert (GetAlertDetail). Absent for an alert that is not triggered or whose detail failed.
+      field: cisco_cucm.raw.alert.detail
+      ignore_missing: true
+      if: ctx.error?.code == null && ctx.cisco_cucm?.raw?.alert != null
+  - grok:
+      tag: extract_alert_node
+      description: >-
+        The node that raised the alert is the first "NodeID : <name>" of the detail, as written (the FQDN);
+        a word that only ends in NodeID, like "RemoteNodeID : 2", does not count. Without NodeID, the first
+        "on node <name>" of the text is taken. Spaces and tabs only after the colon, so that an empty
+        NodeID line does not take the next line. A name starts and ends with a letter or digit, so
+        "on node ," and a full stop at the end of a sentence do not count, and it is not followed by a
+        letter, digit or hyphen or by a colon, so that an empty value does not take the next label
+        ("NodeID :  TimeStamp : x"). A detail without a node (cluster-wide alerts) leaves the node
+        unset, which is no error and gets no tag.
+      field: cisco_cucm.raw.alert.detail
+      patterns:
+        - '\bNodeID[ \t]*:[ \t]*%{NODE_TOKEN:cisco_cucm.alert.node}(?![A-Za-z0-9-])(?![ \t]*:)'
+        - 'on node[ \t]+%{NODE_TOKEN:cisco_cucm.alert.node}(?![A-Za-z0-9-])(?![ \t]*:)'
+      pattern_definitions:
+        NODE_TOKEN: '[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?'
+      ignore_missing: true
+      ignore_failure: true
+      if: ctx.error?.code == null && ctx.cisco_cucm?.raw?.alert?.detail != null && ctx.cisco_cucm.raw.alert.detail != ''
+  - set:
+      tag: set_node_from_alert_node
+      field: cisco_cucm.node
+      copy_from: cisco_cucm.alert.node
+      if: ctx.cisco_cucm?.alert?.node != null
+  - rename:
+      tag: rename_alert_description
+      field: cisco_cucm.raw.alert.detail
+      target_field: cisco_cucm.alert.description
+      if: ctx.error?.code == null && ctx.cisco_cucm?.raw?.alert?.detail != null && ctx.cisco_cucm.raw.alert.detail != ''
+  - remove:
+      tag: remove_raw
+      field: cisco_cucm.raw
+      ignore_missing: true
+on_failure:
+  - append:
+      tag: append_pipeline_error_message
+      field: error.message
+      value: >-
+        Processor '{{{ _ingest.on_failure_processor_type }}}'
+        {{{#_ingest.on_failure_processor_tag}}}with tag '{{{ _ingest.on_failure_processor_tag }}}'
+        {{{/_ingest.on_failure_processor_tag}}}in pipeline '{{{ _ingest.pipeline }}}'
+        failed with message '{{{ _ingest.on_failure_message }}}'
+  - set:
+      tag: set_pipeline_error_to_event_kind
+      field: event.kind
+      value: pipeline_error
+  - append:
+      tag: append_preserve_original_event_on_failure
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false

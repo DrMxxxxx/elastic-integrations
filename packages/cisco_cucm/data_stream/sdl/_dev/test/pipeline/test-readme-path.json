@@ -1,0 +1,26 @@
+{
+    "events": [
+        {
+            "message": "00000001.001 |09:30:00.250 |AppInfo  |synthetic head record",
+            "event": {
+                "created": "2026-01-20T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/cluster1/cucm-pub/CiscoCallManager/2026-01-15/SDL001_100_000123~h20260115T093000250+0100.txt"
+                }
+            }
+        },
+        {
+            "message": "00000001.002 |00:10:00.000 |AppInfo  |synthetic record after midnight",
+            "event": {
+                "created": "2026-01-20T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/cluster1/cucm-pub/CiscoCallManager/2026-01-15/SDL001_100_000123~h20260115T093000250+0100.txt"
+                }
+            }
+        }
+    ]
+}

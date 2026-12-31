@@ -1,0 +1,50 @@
+# Mock of the CUCM AST interface for the system tests of the metric streams.
+# The Agent must reach CUCM over https, so the mock serves TLS. The certificate is made when the container
+# starts, in the container's own /tmp: no key is stored in the repository, and every start has a new one.
+# The stream image is Alpine without openssl, so openssl is installed at start. That needs access to the Alpine
+# package mirror; a runner without it cannot run this test.
+#
+# The other three services serve the system tests of the file and syslog streams. They are used by the local run only
+# (tools.sh stack): cucm-logs copies the synthetic files of sample_logs into ${SERVICE_LOGS_DIR}, which the Agent reads at
+# /tmp/service_logs; cucm-syslog-udp and cucm-syslog-tcp send sample_syslog/cucm-syslog.log to the Agent after the
+# test sends them SIGHUP (service_notify_signal). The files hold synthetic data only.
+services:
+  cucm-ast-mock:
+    image: docker.elastic.co/observability/stream:v0.20.0
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -eu
+        apk add --no-cache -q openssl
+        openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=cucm-ast-mock" \
+          -keyout /tmp/mock-key.pem -out /tmp/mock-cert.pem 2>/dev/null
+        exec /stream http-server --addr=:8443 --config=/files/config.yml \
+          --tls-cert=/tmp/mock-cert.pem --tls-key=/tmp/mock-key.pem
+    ports:
+      - 8443
+    volumes:
+      - ./files:/files:ro
+    healthcheck:
+      # The port opens only after the certificate exists and the mock has loaded its rules.
+      test: ["CMD", "nc", "-z", "127.0.0.1", "8443"]
+      interval: 2s
+      timeout: 2s
+      retries: 60
+  cucm-logs:
+    image: alpine:3.22
+    # Copies the tree of the sample log folder into the folder that the Agent reads, then exits with 0.
+    command: ["cp", "-r", "/sample_logs/.", "/var/log/"]
+    restart: "no"
+    volumes:
+      - ./sample_logs:/sample_logs:ro
+      - ${SERVICE_LOGS_DIR}:/var/log
+  cucm-syslog-udp:
+    image: docker.elastic.co/observability/stream:v0.20.0
+    command: ["log", "--start-signal=SIGHUP", "--delay=5s", "--addr", "elastic-agent:5514", "-p=udp", "/sample_syslog/cucm-syslog.log"]
+    volumes:
+      - ./sample_syslog:/sample_syslog:ro
+  cucm-syslog-tcp:
+    image: docker.elastic.co/observability/stream:v0.20.0
+    command: ["log", "--start-signal=SIGHUP", "--delay=5s", "--addr", "elastic-agent:5514", "-p=tcp", "/sample_syslog/cucm-syslog.log"]
+    volumes:
+      - ./sample_syslog:/sample_syslog:ro

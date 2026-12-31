@@ -1,0 +1,15 @@
+- name: log.offset
+  type: long
+  description: Byte offset of the line in the stored file, as set by the Agent. The date of an AuditApp record is chosen with it.
+- name: input.type
+  type: keyword
+  description: Type of the Agent input that collected the document.
+- name: log.file.device_id
+  type: keyword
+  description: ID of the device that holds the file, as set by the Agent.
+- name: log.file.fingerprint
+  type: keyword
+  description: Hash of the first bytes of the file, as set by the Agent.
+- name: log.file.inode
+  type: keyword
+  description: Inode of the file, as set by the Agent.

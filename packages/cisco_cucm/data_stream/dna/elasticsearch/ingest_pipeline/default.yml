@@ -1,0 +1,470 @@
+---
+description: Parses the Digit Analysis request, match line and results from SDL records.
+processors:
+  - script:
+      tag: parse_dna
+      description: >-
+        Reads the record line by line. The main block is top level. A second block after
+        TranslationPatternDetails goes to cisco_cucm.dna.translation_pattern_details. The nested block
+        after AlternateMatches gives one nested element per entry. The two blocks never share values.
+        A structure that does not fit is not stored, the record gets the tag cucm_value_not_converted,
+        and the name is added to cisco_cucm.unconverted_fields. The record stays complete in message.
+        A result record gets cisco_cucm.dna.record result. The request and the match line of the digit analysis
+        have their own script below, so this one skips them.
+      lang: painless
+      if: >-
+        ctx.message.startsWith('DaReq ') == false && ctx.message.contains('Digit analysis: match(') == false
+        && (ctx.message.contains('star_DaReq') && ctx.message.contains('Matching ')) == false
+      source: |
+        // Painless has no shared code, so this function is repeated in the other scripts that convert.
+        // A value that cannot be stored is left out by the caller, and the record is tagged.
+        void reject(Map record, String name) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains('cucm_value_not_converted') == false) {
+            record.get('tags').add('cucm_value_not_converted');
+          }
+          Map cisco_cucm = record.get('cisco_cucm');
+          if (cisco_cucm.get('unconverted_fields') == null) {
+            cisco_cucm.put('unconverted_fields', new ArrayList());
+          }
+          cisco_cucm.get('unconverted_fields').add(name);
+        }
+
+        // Each name is listed at most once per record.
+        void flag(Map record, Set seen, String name) {
+          if (seen.add(name)) {
+            reject(record, name);
+          }
+        }
+
+        // ASCII only: Character.isDigit and Character.digit accept digits of other scripts.
+        boolean isHex(char c) {
+          return (c >= (char) '0' && c <= (char) '9') || (c >= (char) 'a' && c <= (char) 'f') || (c >= (char) 'A' && c <= (char) 'F');
+        }
+
+        // True if the 36 characters at from have the shape of a UUID: hyphens at 8, 13, 18 and 23.
+        boolean isUuid(String text, int from) {
+          int UUID_LENGTH = 36;
+          if (text.length() < from + UUID_LENGTH) {
+            return false;
+          }
+          for (int i = 0; i < UUID_LENGTH; i++) {
+            char c = text.charAt(from + i);
+            boolean hyphen = i == 8 || i == 13 || i == 18 || i == 23;
+            if (hyphen ? c != (char) '-' : isHex(c) == false) {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        // Returns null for an empty value. A value that is exactly a UUID in brackets loses the
+        // brackets. Any other bracketed value stays, because route patterns such as [2-9]XXX use them.
+        String clean(String raw) {
+          int UUID_IN_BRACKETS = 38;
+          String value = raw.trim();
+          if (value.length() == 0 || value == '[]') {
+            return null;
+          }
+          if (value.length() == UUID_IN_BRACKETS && value.startsWith('[') && value.endsWith(']') && isUuid(value, 1)) {
+            return value.substring(1, value.length() - 1);
+          }
+          return value;
+        }
+
+        // The lab writes a text such as "Information not available" after the key instead of a block. A
+        // value without any of the characters of a block or of a key=value pair is such a placeholder.
+        boolean placeholder(String value) {
+          for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (c == (char) '{' || c == (char) '}' || c == (char) '<' || c == (char) '>' || c == (char) '=') {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        // The keys of the main block and of the translation block. All are keyword: the value ranges are not known.
+        Map names = ['PretransformCallingPartyNumber': 'pretransform_calling_party_number', 'CallingPartyNumber': 'calling_party_number', 'DialingPartition': 'dialing_partition', 'DialingPattern': 'dialing_pattern', 'FullyQualifiedCalledPartyNumber': 'fully_qualified_called_party_number', 'DialingPatternRegularExpression': 'dialing_pattern_regular_expression', 'DialingWhere': 'dialing_where', 'PatternType': 'pattern_type', 'PotentialMatches': 'potential_matches', 'DialingSdlProcessId': 'dialing_sdl_process_id', 'PretransformDigitString': 'pretransform_digit_string', 'CollectedDigits': 'collected_digits', 'UnconsumedDigits': 'unconsumed_digits', 'VoiceMailbox': 'voice_mailbox', 'VoiceMailCallingSearchSpace': 'voice_mail_calling_search_space', 'VoiceMailPilotNumber': 'voice_mail_pilot_number', 'RouteBlockFlag': 'route_block_flag', 'AlertingName': 'alerting_name', 'UnicodeDisplayName': 'unicode_display_name', 'DisplayNameLocale': 'display_name_locale', 'OverlapSendingFlagEnabled': 'overlap_sending_flag_enabled', 'CallingPartyNumberPi': 'calling_party_number_pi', 'ConnectedPartyNumberPi': 'connected_party_number_pi', 'CallingPartyNamePi': 'calling_party_name_pi', 'ConnectedPartyNamePi': 'connected_party_name_pi', 'CallManagerDeviceType': 'call_manager_device_type', 'PatternPrecedenceLevel': 'pattern_precedence_level', 'CallableEndPointName': 'callable_end_point_name', 'PatternNodeId': 'pattern_node_id', 'AARNeighborhood': 'aar_neighborhood', 'AARDestinationMask': 'aar_destination_mask', 'AARKeepCallHistory': 'aar_keep_call_history', 'AARVoiceMailEnabled': 'aar_voice_mail_enabled', 'NetworkLocation': 'network_location', 'Calling Party Number Type': 'calling_party_number_type', 'Calling Party Numbering Plan': 'calling_party_numbering_plan', 'Called Party Number Type': 'called_party_number_type', 'Called Party Numbering Plan': 'called_party_numbering_plan', 'ProvideOutsideDialtone': 'provide_outside_dialtone', 'IsEmergencyNumber': 'is_emergency_number', 'ResourcePriorityNamespace': 'resource_priority_namespace'];
+        Map entryNames = ['Pattern': 'pattern', 'PatternType': 'pattern_type', 'NetworkLocation': 'network_location', 'CallManagerDeviceType': 'call_manager_device_type', 'PatternPrecedenceLevel': 'pattern_precedence_level', 'PatternRouteClass': 'pattern_route_class'];
+        String MAIN_MATCHES = 'cisco_cucm.dna.alternate_matches';
+        String TRANSLATION = 'cisco_cucm.dna.translation_pattern_details';
+        String TRANSLATION_MATCHES = 'cisco_cucm.dna.translation_pattern_details.alternate_matches';
+        int BLOCK_MAIN = 0;
+        int BLOCK_TRANSLATION = 1;
+        int BLOCK_ENDED = 2;
+        // Position in the nested block of AlternateMatches: outside, in the block, in a partition, in an entry.
+        int OUTSIDE = 0;
+        int IN_BLOCK = 1;
+        int IN_PARTITION = 2;
+        int IN_ENTRY = 3;
+
+        Set seen = new HashSet();
+        Map dna = new HashMap();
+        Map translation = new HashMap();
+        List dnaMatches = new ArrayList();
+        List translationMatches = new ArrayList();
+        Map block = dna;
+        List matches = dnaMatches;
+        String matchesName = MAIN_MATCHES;
+        int stage = BLOCK_MAIN;
+        int level = OUTSIDE;
+        boolean pending = false;
+        String partition = null;
+        Map entry = null;
+        int partitionEntries = 0;
+        for (String raw : ctx.message.replace(Character.toString((char) 13), '').splitOnToken(Character.toString((char) 10))) {
+          // Lines in the nested blocks are indented, so the bar can follow spaces.
+          String stripped = raw.trim();
+          String line = stripped.startsWith('|') ? stripped.substring(1) : raw;
+          String token = line.trim();
+          boolean opening = pending;
+          pending = false;
+          if (opening && token == '{') {
+            level = IN_BLOCK;
+            continue;
+          }
+          if (level != OUTSIDE) {
+            if (token.length() == 0) {
+              continue;
+            }
+            int sign = token.indexOf('=');
+            boolean fits = false;
+            if (level == IN_BLOCK) {
+              if (token.startsWith('Partition=')) {
+                partition = clean(token.substring(sign + 1));
+                fits = true;
+              } else if (token == '{') {
+                level = IN_PARTITION;
+                partitionEntries = 0;
+                fits = true;
+              } else if (token == '}') {
+                if (partition != null) {
+                  matches.add(['partition': partition]);
+                }
+                partition = null;
+                level = OUTSIDE;
+                fits = true;
+              }
+            } else if (level == IN_PARTITION) {
+              if (token == '<') {
+                entry = new HashMap();
+                level = IN_ENTRY;
+                fits = true;
+              } else if (token == '}') {
+                if (partition != null && partitionEntries == 0) {
+                  matches.add(['partition': partition]);
+                }
+                partition = null;
+                level = IN_BLOCK;
+                fits = true;
+              }
+            } else if (token == '>') {
+              if (entry.size() > 0) {
+                if (partition != null) {
+                  entry.put('partition', partition);
+                }
+                matches.add(entry);
+                partitionEntries++;
+              }
+              entry = null;
+              level = IN_PARTITION;
+              fits = true;
+            } else if (sign > 0) {
+              // An unknown key is skipped, as in the main block.
+              fits = true;
+              String name = entryNames.get(token.substring(0, sign));
+              String value = name == null ? null : clean(token.substring(sign + 1));
+              if (value != null && entry.containsKey(name) == false) {
+                entry.put(name, value);
+              }
+            }
+            if (fits == false) {
+              flag(ctx, seen, matchesName);
+            }
+            continue;
+          }
+          int equal = line.indexOf('=');
+          if (equal < 1) {
+            continue;
+          }
+          String key = line.substring(0, equal);
+          String value = clean(line.substring(equal + 1));
+          boolean scalar = names.containsKey(key);
+          if (stage == BLOCK_ENDED) {
+            // A third block is not read.
+            if (scalar || key == 'AlternateMatches' || key == 'TranslationPatternDetails') {
+              flag(ctx, seen, TRANSLATION);
+              break;
+            }
+            continue;
+          }
+          if (key == 'AlternateMatches') {
+            if (value != null && placeholder(value)) {
+              continue;
+            }
+            if (value != null) {
+              flag(ctx, seen, matchesName);
+            }
+            pending = true;
+          } else if (key == 'TranslationPatternDetails') {
+            if (value != null && placeholder(value) == false) {
+              flag(ctx, seen, TRANSLATION);
+            }
+            if (stage == BLOCK_MAIN) {
+              block = translation;
+              matches = translationMatches;
+              matchesName = TRANSLATION_MATCHES;
+            }
+            stage = stage == BLOCK_MAIN ? BLOCK_TRANSLATION : BLOCK_ENDED;
+          } else if (scalar && value != null && block.containsKey(names.get(key)) == false) {
+            block.put(names.get(key), value);
+          }
+        }
+        if (level == IN_ENTRY) {
+          flag(ctx, seen, matchesName);
+        }
+        if (dnaMatches.size() > 0) {
+          dna.put('alternate_matches', dnaMatches);
+        }
+        if (translationMatches.size() > 0) {
+          translation.put('alternate_matches', translationMatches);
+        }
+        if (translation.size() > 0) {
+          dna.put('translation_pattern_details', translation);
+        }
+        dna.put('record', 'result');
+        ctx.cisco_cucm.dna = dna;
+  - script:
+      tag: parse_dna_request_and_match
+      description: >-
+        The request of a digit analysis is the SdlSig record DaReq with the Call Identifier (CI=), the match line is
+        the AppInfo record "Digit analysis: match(...)". Both share cisco_cucm.sdl.signal_number with the result record,
+        which is how they are linked. cisco_cucm.dna.record is request or match.
+        Request: cisco_cucm.call_identifier is the CI (digits only; 0 and anything else that is not digits leave it unset,
+        like the SIP and CDR streams), cisco_cucm.dna.request.calling and cisco_cucm.dna.request.dialed are the nd= values of
+        Cgpn and DialedNum. The value ends at pi=, or, for a SIP URI party, at the first User= after nd=.
+        Match: the line has the double-quoted keys pi, fqcn, cn, plv, pss, TodFilteredPss, dd and dac, in this
+        order. cisco_cucm.dna.match.fully_qualified_calling, calling and dialed are fqcn, cn and dd. pss and
+        TodFilteredPss are lists of partition names, split at ":" (names may contain spaces), and go to
+        cisco_cucm.dna.partition_search_space and cisco_cucm.dna.tod_filtered_partition_search_space. A list is a set for
+        filtering (a query returns it sorted and without duplicates); the string of the line, unchanged, is in
+        cisco_cucm.dna.partition_search_space_ordered and cisco_cucm.dna.tod_filtered_partition_search_space_ordered.
+        A CI that does not fit a long, or a match line that is not closed or whose quotes do not close, is not stored, the record gets the
+        tag cucm_value_not_converted, and the name is added to cisco_cucm.unconverted_fields.
+        An empty value is left unset.
+      lang: painless
+      if: >-
+        ctx.message.startsWith('DaReq ') || ctx.message.contains('Digit analysis: match(')
+      source: |
+        // Painless has no shared code, so this function is repeated in the other scripts that convert.
+        // A value that cannot be stored is left out by the caller, and the record is tagged.
+        void reject(Map record, String name) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains('cucm_value_not_converted') == false) {
+            record.get('tags').add('cucm_value_not_converted');
+          }
+          Map cisco_cucm = record.get('cisco_cucm');
+          if (cisco_cucm.get('unconverted_fields') == null) {
+            cisco_cucm.put('unconverted_fields', new ArrayList());
+          }
+          cisco_cucm.get('unconverted_fields').add(name);
+        }
+
+        // The value after key up to the next space, or null if the key is missing or the value is empty.
+        String after(String text, String key) {
+          int from = text.indexOf(key);
+          if (from < 0) {
+            return null;
+          }
+          from += key.length();
+          int to = text.indexOf(' ', from);
+          String value = to < 0 ? text.substring(from) : text.substring(from, to);
+          return value.length() == 0 ? null : value;
+        }
+
+        // The number of a party such as tn=0npi=0ti=1nd=0030123456pi=1si0: the text between nd= and the last pi=.
+        // A SIP URI party (nd=+4930123456User=+4930123456Host=...pi=0si1) ends at the first User= after nd=.
+        String number(String party) {
+          if (party == null) {
+            return null;
+          }
+          int start = party.indexOf('nd=');
+          int end = start < 0 ? -1 : party.indexOf('User=', start + 3);
+          if (end < 0) {
+            end = party.lastIndexOf('pi=');
+          }
+          if (start < 0 || end <= start + 3) {
+            return null;
+          }
+          return party.substring(start + 3, end);
+        }
+
+        // The quoted values of key="value" pairs between match( and the last ), by key. Null if there is no closing
+        // parenthesis after match(, a quote is open, or a value is not followed by a comma, a space or the parenthesis.
+        Map pairs(String text) {
+          Map found = new HashMap();
+          int open = text.indexOf('match(') + 6;
+          int close = text.lastIndexOf(')');
+          if (close < open) {
+            return null;
+          }
+          int at = open;
+          while (at < close) {
+            char c = text.charAt(at);
+            if (c == (char) ' ' || c == (char) ',') {
+              at++;
+              continue;
+            }
+            int equal = text.indexOf('="', at);
+            int end = equal < 0 ? -1 : text.indexOf('"', equal + 2);
+            if (end < 0 || end >= close) {
+              return null;
+            }
+            char next = text.charAt(end + 1);
+            if (next != (char) ',' && next != (char) ' ' && next != (char) ')') {
+              return null;
+            }
+            found.put(text.substring(at, equal).trim(), text.substring(equal + 2, end));
+            at = end + 1;
+          }
+          return found;
+        }
+
+        // Sets target to the value of key unless it is missing or empty.
+        void copyValue(Map target, String name, Map values, String key) {
+          String value = values.get(key);
+          if (value != null && value.length() > 0) {
+            target.put(name, value);
+          }
+        }
+
+        // Partition names in the order of the line. _source keeps this order, but a search or ES|QL returns a
+        // keyword array sorted and without duplicates, so the order is also kept in the _ordered string fields.
+        List partitions(String list) {
+          List names = new ArrayList();
+          if (list != null) {
+            for (String name : list.splitOnToken(':')) {
+              if (name.length() > 0) {
+                names.add(name);
+              }
+            }
+          }
+          return names;
+        }
+
+        String text = ctx.message;
+        Map dna = new HashMap();
+        if (text.startsWith('DaReq ')) {
+          dna.put('record', 'request');
+          Map request = new HashMap();
+          String calling = number(after(text, ' Cgpn='));
+          String dialed = number(after(text, ' DialedNum='));
+          if (calling != null) {
+            request.put('calling', calling);
+          }
+          if (dialed != null) {
+            request.put('dialed', dialed);
+          }
+          if (request.size() > 0) {
+            dna.put('request', request);
+          }
+          String identifier = after(text, ' CI=');
+          boolean digits = identifier != null;
+          for (int i = 0; digits && i < identifier.length(); i++) {
+            // ASCII only: Character.isDigit accepts digits of other scripts.
+            digits = identifier.charAt(i) >= (char) '0' && identifier.charAt(i) <= (char) '9';
+          }
+          if (digits) {
+            try {
+              long value = Long.parseLong(identifier);
+              if (value != 0) {
+                ctx.cisco_cucm.call_identifier = value;
+              }
+            } catch (NumberFormatException e) {
+              reject(ctx, 'cisco_cucm.call_identifier');
+            }
+          }
+        } else {
+          dna.put('record', 'match');
+          Map values = pairs(text);
+          if (values == null) {
+            reject(ctx, 'cisco_cucm.dna.match');
+          } else {
+            Map match = new HashMap();
+            copyValue(match, 'calling', values, 'cn');
+            copyValue(match, 'fully_qualified_calling', values, 'fqcn');
+            copyValue(match, 'dialed', values, 'dd');
+            if (match.size() > 0) {
+              dna.put('match', match);
+            }
+            List searchSpace = partitions(values.get('pss'));
+            if (searchSpace.size() > 0) {
+              dna.put('partition_search_space', searchSpace);
+              dna.put('partition_search_space_ordered', values.get('pss'));
+            }
+            List filtered = partitions(values.get('TodFilteredPss'));
+            if (filtered.size() > 0) {
+              dna.put('tod_filtered_partition_search_space', filtered);
+              dna.put('tod_filtered_partition_search_space_ordered', values.get('TodFilteredPss'));
+            }
+          }
+        }
+        ctx.cisco_cucm.dna = dna;
+  - script:
+      tag: parse_dna_match_mode
+      description: >-
+        The line of star_DaReq that says how CUCM matched the number: "Matching Legacy Numeric" (the number is
+        analysed as a number) or "Matching SIP URL, Numeric User" (as a SIP URI). It has the signal number of the
+        DaReq, which is how they are linked. cisco_cucm.dna.record is mode. cisco_cucm.dna.match_mode is numeric, sip_url or other
+        (any other wording). No text of the line is stored, because it also carries the number (user=, digits=).
+      lang: painless
+      if: >-
+        ctx.message.contains('star_DaReq') && ctx.message.contains('Matching ')
+      source: |
+        String MODE_NUMERIC = 'Legacy Numeric';
+        String MODE_SIP_URL = 'SIP URL, Numeric User';
+        String mode = ctx.message.substring(ctx.message.indexOf('Matching ') + 9).trim();
+        Map dna = new HashMap();
+        dna.put('record', 'mode');
+        if (mode.startsWith(MODE_NUMERIC)) {
+          dna.put('match_mode', 'numeric');
+        } else if (mode.startsWith(MODE_SIP_URL)) {
+          dna.put('match_mode', 'sip_url');
+        } else {
+          // Any other wording is not stored: the line also carries a number (user=, digits=).
+          dna.put('match_mode', 'other');
+        }
+        ctx.cisco_cucm.dna = dna;
+  - append:
+      tag: append_event_category
+      field: event.category
+      value: network
+      allow_duplicates: false
+  - append:
+      tag: append_event_type
+      field: event.type
+      value: info
+      allow_duplicates: false
+on_failure:
+  - append:
+      tag: append_pipeline_error_message
+      field: error.message
+      value: >-
+        Processor '{{{ _ingest.on_failure_processor_type }}}'
+        {{{#_ingest.on_failure_processor_tag}}}with tag '{{{ _ingest.on_failure_processor_tag }}}'
+        {{{/_ingest.on_failure_processor_tag}}}in pipeline '{{{ _ingest.pipeline }}}'
+        failed with message '{{{ _ingest.on_failure_message }}}'
+  - set:
+      tag: set_pipeline_error_to_event_kind
+      field: event.kind
+      value: pipeline_error
+  - append:
+      tag: append_preserve_original_event_on_failure
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false

@@ -1,0 +1,78 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "SEP0000000000A1",
+                        "node": "node-a",
+                        "class": "1",
+                        "model": "Example Phone 100",
+                        "model_id": "100",
+                        "status": "1",
+                        "status_reason": "0",
+                        "status_time": "1794000000",
+                        "ip": "192.0.2.11",
+                        "firmware": "LOAD-A",
+                        "user": "user-a"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "SEP0000000000A2",
+                        "node": "node-a",
+                        "class": "1",
+                        "model": "Example Phone 100",
+                        "model_id": "100",
+                        "status": "2",
+                        "status_reason": "13",
+                        "status_time": "1794000300",
+                        "ip": "2001:db8::2",
+                        "firmware": "LOAD-B",
+                        "user": "user-b"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "TRUNK_A",
+                        "node": "node-b",
+                        "class": "8",
+                        "model": "Example SIP Trunk",
+                        "model_id": "200",
+                        "status": "3",
+                        "status_time": "1794000300"
+                    }
+                }
+            }
+        }
+    ]
+}

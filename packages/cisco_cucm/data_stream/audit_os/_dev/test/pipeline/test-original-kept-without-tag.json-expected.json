@@ -1,0 +1,118 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2025-11-14T10:00:00.123Z",
+            "cisco_cucm": {
+                "audit_os": {
+                    "fields": {
+                        "comm": "httpd",
+                        "dev": "sda1",
+                        "ino": "5",
+                        "name": "x y",
+                        "pid": "900",
+                        "scontext": "system_u:system_r:httpd_t:s0",
+                        "tclass": "file"
+                    },
+                    "serial": 140
+                },
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "action": "AVC",
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=AVC msg=audit(1763114400.123:140): avc:  denied  { read } for  pid=900 comm=\"httpd\" name=\"x y\" dev=sda1 ino=5 scontext=system_u:system_r:httpd_t:s0 tclass=file",
+                "outcome": "unknown",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=AVC msg=audit(1763114400.123:140): avc:  denied  { read } for  pid=900 comm=\"httpd\" name=\"x y\" dev=sda1 ino=5 scontext=system_u:system_r:httpd_t:s0 tclass=file",
+            "tags": [
+                "forwarded",
+                "Preserve_Original_Event",
+                "preserve_original_event_x"
+            ]
+        },
+        {
+            "@timestamp": "2025-11-14T10:00:00.123Z",
+            "cisco_cucm": {
+                "audit_os": {
+                    "fields": {
+                        "msg": {
+                            "acct": "61646D696E",
+                            "addr": "192.0.2.9",
+                            "exe": "/usr/sbin/sshd",
+                            "op": "PAM:authentication",
+                            "res": "failed",
+                            "terminal": "ssh"
+                        },
+                        "pid": "3"
+                    },
+                    "serial": 141
+                },
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "action": "USER_AUTH",
+                "category": [
+                    "authentication"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=USER_AUTH msg=audit(1763114400.123:141): pid=3 msg='op=PAM:authentication acct=61646D696E exe=\"/usr/sbin/sshd\" addr=192.0.2.9 terminal=ssh res=failed'",
+                "outcome": "failure",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=USER_AUTH msg=audit(1763114400.123:141): pid=3 msg='op=PAM:authentication acct=61646D696E exe=\"/usr/sbin/sshd\" addr=192.0.2.9 terminal=ssh res=failed'",
+            "related": {
+                "ip": [
+                    "192.0.2.9"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.9"
+            },
+            "tags": [
+                "forwarded",
+                "Preserve_Original_Event",
+                "preserve_original_event_x"
+            ]
+        }
+    ]
+}

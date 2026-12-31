@@ -1,0 +1,34 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T12:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "FailedDetail",
+                    "enabled": 1,
+                    "group": "System",
+                    "last_cleared": "2023-11-14T22:15:00Z",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "FailedDetail",
+                    "triggered": 1,
+                    "within_safe_range": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T12:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "cucm_alert_detail_failed"
+            ]
+        }
+    ]
+}

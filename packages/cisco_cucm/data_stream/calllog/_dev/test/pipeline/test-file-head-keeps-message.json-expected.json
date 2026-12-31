@@ -1,0 +1,86 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-14T13:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "data_stream": {
+                "dataset": "cisco_cucm.file_header",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 13:00:00.000 |FileHead |UTC:+01:00",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2026/11/14 13:00:00.000 |FileHead |UTC:+01:00",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T13:00:00.001Z",
+            "cisco_cucm": {
+                "call_identifier": [
+                    1001,
+                    1002
+                ],
+                "calllog": {
+                    "cause_value": 16,
+                    "class": "CC",
+                    "dest_call_identifier": 1002,
+                    "orig_call_identifier": 1001,
+                    "type": "RELEASE"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

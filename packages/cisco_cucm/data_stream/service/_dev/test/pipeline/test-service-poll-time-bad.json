@@ -1,0 +1,81 @@
+{
+    "events": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-a",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "EventCreatedMissing",
+                        "status": "1",
+                        "elapsed": "1"
+                    }
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "event": {
+                "created": "yesterday"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-a",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "EventCreatedMalformed",
+                        "status": "1",
+                        "elapsed": "1"
+                    }
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "event": {
+                "created": ""
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-a",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "EventCreatedEmpty",
+                        "status": "1",
+                        "elapsed": "1"
+                    }
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "event": {
+                "created": "yesterday"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-a",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "BothBad",
+                        "status": "1",
+                        "elapsed": "soon"
+                    }
+                }
+            }
+        }
+    ]
+}

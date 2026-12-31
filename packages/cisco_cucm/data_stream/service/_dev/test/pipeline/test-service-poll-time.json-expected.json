@@ -1,0 +1,58 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-time",
+                "service": {
+                    "name": "Example Service A",
+                    "running": 1,
+                    "status": "Started",
+                    "uptime": 1
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:30:00.250Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-time",
+                "service": {
+                    "name": "Example Service B",
+                    "running": 1,
+                    "status": "Started",
+                    "uptime": 2
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T11:30:00.250+01:00",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

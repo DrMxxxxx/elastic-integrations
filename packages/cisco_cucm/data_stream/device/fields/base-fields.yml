@@ -1,0 +1,20 @@
+- external: ecs
+  name: data_stream.type
+  type: constant_keyword
+- external: ecs
+  name: data_stream.dataset
+  type: constant_keyword
+- external: ecs
+  name: data_stream.namespace
+  type: constant_keyword
+- external: ecs
+  name: event.module
+  type: constant_keyword
+  value: cisco_cucm
+- external: ecs
+  name: event.dataset
+  type: constant_keyword
+  value: cisco_cucm.device
+- external: ecs
+  name: '@timestamp'
+  description: Time of the poll on the Agent. The CUCM reply carries no sample time.

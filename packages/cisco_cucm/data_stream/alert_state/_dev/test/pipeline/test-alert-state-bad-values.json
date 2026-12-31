@@ -1,0 +1,265 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "FlagTwo",
+                        "triggered": "2",
+                        "within_safe_range": "2",
+                        "enabled": "2"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "FlagSoon",
+                        "triggered": "soon",
+                        "enabled": "soon"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "FlagMinusFive",
+                        "triggered": "-5",
+                        "within_safe_range": "-5",
+                        "enabled": "-5"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "FlagEmpty",
+                        "triggered": "",
+                        "within_safe_range": "",
+                        "enabled": ""
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "FlagMinusOneOnlyForSafeRange",
+                        "triggered": "-1",
+                        "enabled": "-1"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "FlagSpellings",
+                        "triggered": "01",
+                        "within_safe_range": " 1",
+                        "enabled": "1.0"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "TimeSoon",
+                        "timestamp": "soon",
+                        "cleared_timestamp": "soon"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "TimeMinusFive",
+                        "timestamp": "-5",
+                        "cleared_timestamp": "-5"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "TimeEmpty",
+                        "timestamp": "",
+                        "cleared_timestamp": ""
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "TimeSeventeenDigits",
+                        "timestamp": "17000000000000000",
+                        "cleared_timestamp": "17000000000000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "TimeSixteenDigits",
+                        "timestamp": "1700000000000000",
+                        "cleared_timestamp": "1700000000000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "TimeJustAboveYear9999",
+                        "timestamp": "253402300800000",
+                        "cleared_timestamp": "253402300800000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "TimeDecimalAndSpace",
+                        "timestamp": "1700000000000.5",
+                        "cleared_timestamp": "1700000000000 "
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "AllBadButOneGood",
+                        "display_name": "Mixed",
+                        "group": "System",
+                        "triggered": "soon",
+                        "within_safe_range": "1",
+                        "enabled": "2",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "later"
+                    }
+                }
+            }
+        }
+    ]
+}

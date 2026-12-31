@@ -1,0 +1,21 @@
+{
+    "events": [
+        {
+            "message": "00008000.003 |09:29:00.000 |AppInfo  |case no_path",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            }
+        },
+        {
+            "message": "00008000.004 |09:29:00.000 |AppInfo  |case first_logs_folder_counts",
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoTomcat/2026-11-10/logs/catalina.out"
+                }
+            }
+        }
+    ]
+}

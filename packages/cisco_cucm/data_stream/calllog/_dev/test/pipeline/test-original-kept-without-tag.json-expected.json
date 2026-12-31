@@ -1,0 +1,84 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-14T10:00:00.001Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "CC",
+                    "type": "SETUP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.001|CC|SETUP|*|*|*|*|*|*|*",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "forwarded",
+                "Preserve_Original_Event",
+                "preserve_original_event_x"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T10:00:00.002Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "CC",
+                    "type": "SETUP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 10:00:00.002|CC|SETUP|||||||",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "tags": [
+                "forwarded",
+                "Preserve_Original_Event",
+                "preserve_original_event_x"
+            ]
+        }
+    ]
+}

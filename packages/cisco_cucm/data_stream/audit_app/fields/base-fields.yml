@@ -1,0 +1,20 @@
+- external: ecs
+  name: data_stream.type
+  type: constant_keyword
+- external: ecs
+  name: data_stream.dataset
+  type: constant_keyword
+- external: ecs
+  name: data_stream.namespace
+  type: constant_keyword
+- external: ecs
+  name: event.module
+  type: constant_keyword
+  value: cisco_cucm
+- external: ecs
+  name: event.dataset
+  type: constant_keyword
+  value: cisco_cucm.audit_app
+- external: ecs
+  name: '@timestamp'
+  description: Time of the record, taken from the time at the start of the line in the time zone of the policy (event.timezone). A header line has its own date, so its time is exact; it is routed to logs-cisco_cucm.file_header. A record has no date, so it is taken from the stamp ~a<YYYYMMDD>T<HHMMSSmmm> in the file name, advanced by the day map for the offset of the record. Without a usable stamp the date is estimated from the reference time (event.created, else the ingest time) and the record has the tag cucm_timestamp_estimated. A line of another layout has the reference time and the tag cucm_audit_layout_unknown.

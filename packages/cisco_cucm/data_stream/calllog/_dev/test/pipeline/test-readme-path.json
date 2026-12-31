@@ -1,0 +1,26 @@
+{
+    "events": [
+        {
+            "message": "2026/01/15 10:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "event": {
+                "created": "2026-01-20T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/cluster1/cucm-pub/CiscoCallManager/2026-01-15/calllogs_00000005.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/01/15 10:15:00.002|CC|RELEASE|1001|1002|*|*|16",
+            "event": {
+                "created": "2026-01-20T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/live/cluster1/cucm-pub/CiscoCallManager/calllogs_00000006~g20260115T101500Z.txt"
+                }
+            }
+        }
+    ]
+}

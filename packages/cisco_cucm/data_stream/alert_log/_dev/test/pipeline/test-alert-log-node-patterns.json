@@ -1,0 +1,193 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "TomcatOneLine",
+                        "timestamp": "1700000000000",
+                        "severity": "2",
+                        "description": "Alert text. UserID : readonly AppID : Cisco Tomcat ClusterID :  NodeID : host1.example.com  TimeStamp : Sun Dec 20 10:00:00 CET 2026",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "LicenseOneLine",
+                        "timestamp": "1700000001000",
+                        "severity": "2",
+                        "description": "Alert text. AppID : Cisco Smart License Manager ClusterID :  NodeID : host1.example.com  TimeStamp : Fri Dec 18 10:00:00 CET 2026",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "EmptyNodeId",
+                        "timestamp": "1700000002000",
+                        "severity": "2",
+                        "description": "Alert text. AppID : Example Tool ClusterID :  NodeID :  TimeStamp : Fri Dec 18 10:00:00 CET 2026",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "RemoteNodeId",
+                        "timestamp": "1700000003000",
+                        "severity": "2",
+                        "description": "Link out of service. LocalNodeId : 1 RemoteIPAddress : HOST2.EXAMPLE.COM RemoteNodeID : 2 AppID : Example Tool NodeID : host1.example.com  TimeStamp : x",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "DbReplication",
+                        "timestamp": "1700000004000",
+                        "severity": "2",
+                        "description": "On Wed Dec 02 20:09:09 CET 2026, alert DBReplicationFailure has occured. Counter Replicate_State of Example on node host1.example.com has state value of 3.",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "ServerDownText",
+                        "timestamp": "1700000005000",
+                        "severity": "2",
+                        "description": "ServerDown occurred. Node host2.example.com is unreachable. The alert is generated on Wed Dec 02 20:09:39 CET 2026 on node host2.example.com.",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "EmptyOnNode",
+                        "timestamp": "1700000006000",
+                        "severity": "2",
+                        "description": "At Thu Dec 03 08:03:52 CET 2026 on node , the following events generated: AppID : Example Tool NodeID : host2.example.com  TimeStamp : x",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "ClusterWide",
+                        "timestamp": "1700000007000",
+                        "severity": "2",
+                        "description": "The alert is generated on Wed Dec 02 20:09:39 CET 2026 on cluster StandAloneCluster.",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "InlineNodeId",
+                        "timestamp": "1700000008000",
+                        "severity": "2",
+                        "description": "Text mentions NodeID : host5.example.com in a sentence.",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        }
+    ]
+}

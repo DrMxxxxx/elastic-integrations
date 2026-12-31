@@ -1,0 +1,418 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "FlagTwo",
+                    "name": "FlagTwo"
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert.triggered",
+                    "cisco_cucm.alert.within_safe_range",
+                    "cisco_cucm.alert.enabled"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "FlagSoon",
+                    "name": "FlagSoon"
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert.triggered",
+                    "cisco_cucm.alert.enabled"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "FlagMinusFive",
+                    "name": "FlagMinusFive"
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert.triggered",
+                    "cisco_cucm.alert.within_safe_range",
+                    "cisco_cucm.alert.enabled"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "FlagEmpty",
+                    "name": "FlagEmpty"
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert.triggered",
+                    "cisco_cucm.alert.within_safe_range",
+                    "cisco_cucm.alert.enabled"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "FlagMinusOneOnlyForSafeRange",
+                    "name": "FlagMinusOneOnlyForSafeRange"
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert.triggered",
+                    "cisco_cucm.alert.enabled"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "FlagSpellings",
+                    "name": "FlagSpellings"
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert.triggered",
+                    "cisco_cucm.alert.within_safe_range",
+                    "cisco_cucm.alert.enabled"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "TimeSoon",
+                    "name": "TimeSoon"
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert.last_triggered",
+                    "cisco_cucm.alert.last_cleared"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "TimeMinusFive",
+                    "name": "TimeMinusFive"
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert.last_triggered",
+                    "cisco_cucm.alert.last_cleared"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "TimeEmpty",
+                    "name": "TimeEmpty"
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert.last_triggered",
+                    "cisco_cucm.alert.last_cleared"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "TimeSeventeenDigits",
+                    "name": "TimeSeventeenDigits"
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert.last_triggered",
+                    "cisco_cucm.alert.last_cleared"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "TimeSixteenDigits",
+                    "name": "TimeSixteenDigits"
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert.last_triggered",
+                    "cisco_cucm.alert.last_cleared"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "TimeJustAboveYear9999",
+                    "name": "TimeJustAboveYear9999"
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert.last_triggered",
+                    "cisco_cucm.alert.last_cleared"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "TimeDecimalAndSpace",
+                    "name": "TimeDecimalAndSpace"
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert.last_triggered",
+                    "cisco_cucm.alert.last_cleared"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "Mixed",
+                    "group": "System",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "AllBadButOneGood",
+                    "within_safe_range": 1
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert.triggered",
+                    "cisco_cucm.alert.enabled",
+                    "cisco_cucm.alert.last_cleared"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        }
+    ]
+}

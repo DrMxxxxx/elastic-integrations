@@ -1,0 +1,1789 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "concealed_seconds": 3,
+                        "duration": 60,
+                        "jitter_average": 1.5,
+                        "lost_packets": 2,
+                        "octets": 480000,
+                        "packets": 3000,
+                        "round_trip_time": 12.0,
+                        "severely_concealed_seconds": 1
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Dur=60,Pkt=3000,Oct=480000,LostPkt=2,AvgJit=1.5,RTT=12,VqMetrics=\"CS=3;SCS=1\"\nX-Case: rx-with-all-keys-and-vqmetrics\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "tx": {
+                        "duration": 61,
+                        "jitter_average": 0.25,
+                        "lost_packets": 0,
+                        "octets": 480160,
+                        "packets": 3001,
+                        "round_trip_time": 7.5
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-TxStat: Dur=61,Pkt=3001,Oct=480160,LostPkt=0,AvgJit=0.25,RTT=7.5\nX-Case: tx-with-all-keys\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "duration": 1,
+                        "packets": 111
+                    },
+                    "tx": {
+                        "duration": 2,
+                        "packets": 222
+                    },
+                    "video": {
+                        "rx": {
+                            "duration": 3,
+                            "packets": 333
+                        },
+                        "tx": {
+                            "duration": 4,
+                            "packets": 444
+                        }
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Dur=1,Pkt=111\nRTP-TxStat: Dur=2,Pkt=222\nRTP-VideoRxStat: Dur=3,Pkt=333\nRTP-VideoTxStat: Dur=4,Pkt=444\nX-Case: four-headers-go-to-four-different-groups\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "packets": 5
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.rx.jitter_average"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Pkt=5,AvgJit=NaN\nX-Case: jitter-nan-is-not-converted\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "tx": {
+                        "packets": 5
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.tx.round_trip_time"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-TxStat: Pkt=5,RTT=-5\nX-Case: negative-round-trip-time-is-not-converted\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "packets": 5
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.rx.jitter_average"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Pkt=5,AvgJit=1.2.3\nX-Case: jitter-with-two-dots-is-not-converted\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "duration": 1
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.rx.packets"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Dur=1,Pkt=9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\nX-Case: packets-of-400-digits-are-not-converted\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "duration": 1
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.rx.jitter_average"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Dur=1,AvgJit=9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\nX-Case: jitter-of-400-digits-is-infinite-and-not-converted\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "packets": 7
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.rx.duration"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Dur=,Pkt=7\nX-Case: empty-duration-is-not-converted\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "duration": 1
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.rx.octets"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Dur=1,Oct=-5\nX-Case: negative-octets-are-not-converted\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "duration": 1
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.rx.lost_packets"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Dur=1,LostPkt=1e3\nX-Case: lost-packets-with-an-exponent-are-not-converted\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "tx": {
+                        "duration": 1
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.tx.round_trip_time"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-TxStat: Dur=1,RTT=Infinity\nX-Case: round-trip-time-infinity-text-is-not-converted\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "tx": {
+                        "duration": 1
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.tx.round_trip_time"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-TxStat: Dur=1,RTT=.\nX-Case: a-lone-dot-is-not-a-number\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "tx": {
+                        "jitter_average": 0.5,
+                        "round_trip_time": 5.0
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-TxStat: AvgJit=.5,RTT=5.\nX-Case: leading-and-trailing-dot-are-numbers\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "duration": 1
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.rx.packets"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Dur=1,Pkt=١٢٣\nX-Case: packets-with-arabic-indic-digits-are-not-converted\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "duration": 1
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.rx.packets"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Dur=1,Pkt=+5\nX-Case: packets-with-a-plus-sign-are-not-converted\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "packets": 7
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Pkt=007\nX-Case: leading-zeros-are-read-as-a-number\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "packets": 5
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Foo=1,Pkt=5,Pkt=abc\nX-Case: unknown-key-is-ignored-and-the-first-of-a-repeated-key-wins\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.rx.packets"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Pkt=abc\nX-Case: only-bad-values-give-no-group\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Foo=1\nX-Case: only-unknown-keys-give-no-group-and-no-tag\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "duration": 4,
+                    "jitter": 2,
+                    "latency": 3,
+                    "octets_received": 1440,
+                    "octets_sent": 1600,
+                    "packets_lost": 1,
+                    "packets_received": 9,
+                    "packets_sent": 10,
+                    "rx": {
+                        "packets": 5
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nP-RTP-Stat: PS=10,OS=1600,PR=9,OR=1440,PL=1,JI=2,LA=3,DU=4\nRTP-RxStat: Pkt=5\nX-Case: together-with-p-rtp-stat\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "tx": {
+                        "duration": 1,
+                        "packets": 2
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-TxStat: Dur = 1, Pkt = 2\nX-Case: spaces-around-keys-and-values\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "tx": {
+                        "duration": 1,
+                        "packets": 2
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-TxStat: Dur=1;Pkt=2\nX-Case: semicolon-also-separates-the-top-level-pairs\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "concealed_seconds": 0,
+                        "severely_concealed_seconds": 0
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: VqMetrics=\"CS=0;SCS=0;MOSLQ=4.2\"\nX-Case: vqmetrics-with-an-unknown-inner-key\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "packets": 5
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Pkt=5,VqMetrics=\"CS=3;SCS=1\nX-Case: vqmetrics-quote-not-closed-gives-no-inner-values\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "packets": 1
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.rx.concealed_seconds",
+                    "cisco_cucm.rtp.rx.severely_concealed_seconds"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Pkt=1,VqMetrics=\"CS=x;SCS=-1\"\nX-Case: vqmetrics-with-bad-inner-values\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "video": {
+                        "rx": {
+                            "packets": 5
+                        }
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.video.rx.round_trip_time"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-VideoRxStat: Pkt=5,RTT=-1\nX-Case: video-rx-bad-value-is-not-converted\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "video": {
+                        "tx": {
+                            "packets": 6
+                        }
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.video.tx.jitter_average"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-VideoTxStat: Pkt=6,AvgJit=NaN\nX-Case: video-tx-bad-value-is-not-converted\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "packets": 1
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nrtp-rxstat: Pkt=1\nX-Case: header-name-in-lower-case\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "packets": 5
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Pkt=5,\nX-Case: trailing-comma\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "packets": 1
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Pkt=1\nRTP-RxStat: Pkt=2\nX-Case: only-the-first-header-of-a-name-counts\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "packets": 9223372036854775807
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                }
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Pkt=9223372036854775807\nX-Case: packets-9223372036854775807-are-kept\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "rtp": {
+                    "rx": {
+                        "duration": 1
+                    }
+                },
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "sip": {
+                    "from_host": "192.0.2.1",
+                    "from_tag": "1",
+                    "from_user": "1000",
+                    "method": "INVITE",
+                    "request_uri": "sip:+15555550100@192.0.2.10:5060",
+                    "to_host": "192.0.2.2",
+                    "to_user": "2000"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.rtp.rx.packets"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "protocol"
+                ]
+            },
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nFrom: <sip:1000@192.0.2.1>;tag=1\nTo: <sip:2000@192.0.2.2>\nRTP-RxStat: Dur=1,Pkt=9223372036854775808\nX-Case: packets-9223372036854775808-are-not-converted\n\n",
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.20"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.20",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        }
+    ]
+}

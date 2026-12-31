@@ -1,0 +1,62 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "cucm-time",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "memory": {
+                        "used": {
+                            "pct": 0.88
+                        }
+                    },
+                    "object": "Memory"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:30:00.250Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "cucm-time",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "memory": {
+                        "used": {
+                            "pct": 0.88
+                        }
+                    },
+                    "object": "Memory"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T11:30:00.250+01:00",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

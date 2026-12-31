@@ -1,0 +1,367 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 777,
+                    "node_id": 5,
+                    "process_id": 100,
+                    "sequence": "40000017.000",
+                    "signal_number": 40000017,
+                    "type": "SdlSig"
+                },
+                "service": "CiscoCallManager"
+            },
+            "data_stream": {
+                "dataset": "cisco_cucm.dna",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "40000017.000 |10:15:02.120 |SdlSig   |DaReq                                  |wait                           |Da(1,100,47,1)                   |Cdcc(1,100,39,20001)             |1,200,21,77.1001^192.0.2.10^SEP0000AAAA0001 |[R:N-H:0,N:0,L:0,V:0,Z:0,D:0]  CI=40000001 Fqdn=ti=1nd=+4930123456pi=0si1 Cgpn=tn=0npi=0ti=1nd=0030123456pi=1si0 DialedNum=tn=0npi=1ti=1nd=+4930999888pi=0si1 requestID="
+            },
+            "file": {
+                "name": "SDL005_100_000777.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "message": "DaReq                                  |wait                           |Da(1,100,47,1)                   |Cdcc(1,100,39,20001)             |1,200,21,77.1001^192.0.2.10^SEP0000AAAA0001 |[R:N-H:0,N:0,L:0,V:0,Z:0,D:0]  CI=40000001 Fqdn=ti=1nd=+4930123456pi=0si1 Cgpn=tn=0npi=0ti=1nd=0030123456pi=1si0 DialedNum=tn=0npi=1ti=1nd=+4930999888pi=0si1 requestID=",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 777,
+                    "node_id": 5,
+                    "process_id": 100,
+                    "sequence": "40000017.010",
+                    "signal_number": 40000017,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "data_stream": {
+                "dataset": "cisco_cucm.dna",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "40000017.010 |10:15:02.120 |AppInfo  |Digit analysis: match(pi=\"2\", fqcn=\"+4930123456\", cn=\"0030123456\",plv=\"5\", pss=\"Internal-PT:Directory URI:PSTN-National-PT:Blocking-PT\", TodFilteredPss=\"Internal-PT:Directory URI:PSTN-National-PT:Blocking-PT\", dd=\"+4930999888\",dac=\"1\")"
+            },
+            "file": {
+                "name": "SDL005_100_000777.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "message": "Digit analysis: match(pi=\"2\", fqcn=\"+4930123456\", cn=\"0030123456\",plv=\"5\", pss=\"Internal-PT:Directory URI:PSTN-National-PT:Blocking-PT\", TodFilteredPss=\"Internal-PT:Directory URI:PSTN-National-PT:Blocking-PT\", dd=\"+4930999888\",dac=\"1\")",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 777,
+                    "node_id": 5,
+                    "process_id": 100,
+                    "sequence": "40000017.012",
+                    "signal_number": 40000017,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "data_stream": {
+                "dataset": "cisco_cucm.dna",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "40000017.012 |10:15:02.120 |AppInfo  |Digit analysis: analysis results\n|PretransformCallingPartyNumber=0030123456\n|CallingPartyNumber=+4930123456\n|DialingPartition=PSTN-National-PT\n|DialingPattern=\\+49.!\n|FullyQualifiedCalledPartyNumber=+4930999888\n|PotentialMatches=NoPotentialMatchesExist\n|PretransformDigitString=+4930999888\n|CollectedDigits=+4930999888\n|RouteBlockFlag=RouteThisPattern\n"
+            },
+            "file": {
+                "name": "SDL005_100_000777.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "message": "Digit analysis: analysis results\n|PretransformCallingPartyNumber=0030123456\n|CallingPartyNumber=+4930123456\n|DialingPartition=PSTN-National-PT\n|DialingPattern=\\+49.!\n|FullyQualifiedCalledPartyNumber=+4930999888\n|PotentialMatches=NoPotentialMatchesExist\n|PretransformDigitString=+4930999888\n|CollectedDigits=+4930999888\n|RouteBlockFlag=RouteThisPattern\n",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 777,
+                    "node_id": 5,
+                    "process_id": 100,
+                    "sequence": "99999999999999999999.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.sdl.signal_number"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "99999999999999999999.001 |10:15:02.120 |AppInfo  |case signal_number_too_large"
+            },
+            "file": {
+                "name": "SDL005_100_000777.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "message": "case signal_number_too_large",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 777,
+                    "node_id": 5,
+                    "process_id": 100,
+                    "sequence": "abc.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.sdl.signal_number"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "abc.001 |10:15:02.120 |AppInfo  |case signal_number_not_digits"
+            },
+            "file": {
+                "name": "SDL005_100_000777.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "message": "case signal_number_not_digits",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 777,
+                    "node_id": 5,
+                    "process_id": 100,
+                    "sequence": "00001234.001",
+                    "signal_number": 1234,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00001234.001 |10:15:02.120 |AppInfo  |case signal_number_leading_zeros"
+            },
+            "file": {
+                "name": "SDL005_100_000777.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "message": "case signal_number_leading_zeros",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 777,
+                    "node_id": 5,
+                    "process_id": 100,
+                    "sequence": "40000030.000",
+                    "signal_number": 40000030,
+                    "type": "SdlSig"
+                },
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "40000030.000 |10:15:02.120 |SdlSig   |DaReq                                  |wait |Da(1,100,47,1) |[R:N-H:0]  Fqdn=ti=1nd=+4930123456pi=0si1 requestID="
+            },
+            "file": {
+                "name": "SDL005_100_000777.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "message": "DaReq                                  |wait |Da(1,100,47,1) |[R:N-H:0]  Fqdn=ti=1nd=+4930123456pi=0si1 requestID=",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 777,
+                    "node_id": 5,
+                    "process_id": 100,
+                    "sequence": "40000031.000",
+                    "signal_number": 40000031,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "40000031.000 |10:15:02.120 |AppInfo  |case a line that only mentions DaReq in its text"
+            },
+            "file": {
+                "name": "SDL005_100_000777.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "message": "case a line that only mentions DaReq in its text",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 777,
+                    "node_id": 5,
+                    "process_id": 100,
+                    "sequence": "40000032.000",
+                    "signal_number": 40000032,
+                    "type": "SdlSig-O"
+                },
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "40000032.000 |10:15:02.120 |SdlSig-O |DaReq                                  |wait |Da(1,100,47,1) |[R:N-H:0]  CI=40000001 requestID="
+            },
+            "file": {
+                "name": "SDL005_100_000777.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "message": "DaReq                                  |wait |Da(1,100,47,1) |[R:N-H:0]  CI=40000001 requestID=",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        }
+    ]
+}

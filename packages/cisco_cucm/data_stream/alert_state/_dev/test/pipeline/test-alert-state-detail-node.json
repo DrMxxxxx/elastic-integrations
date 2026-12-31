@@ -1,0 +1,172 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T13:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "RemoteNodeId",
+                        "display_name": "RemoteNodeId",
+                        "group": "System",
+                        "triggered": "1",
+                        "within_safe_range": "0",
+                        "enabled": "1",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "1700000100000",
+                        "detail": "Link out of service.\nLocalNodeId : 1\nRemoteIPAddress : HOST2.EXAMPLE.COM\nRemoteNodeID : 2\nAppID : Example Tool\nNodeID : host1.example.com\n"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T13:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "DbReplication",
+                        "display_name": "DbReplication",
+                        "group": "System",
+                        "triggered": "1",
+                        "within_safe_range": "0",
+                        "enabled": "1",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "1700000100000",
+                        "detail": "On Wed Dec 02 20:09:09 CET 2026, alert DBReplicationFailure has occured. Counter Replicate_State of Example on node host1.example.com has state value of 3."
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T13:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "ServerDownText",
+                        "display_name": "ServerDownText",
+                        "group": "System",
+                        "triggered": "1",
+                        "within_safe_range": "0",
+                        "enabled": "1",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "1700000100000",
+                        "detail": "ServerDown occurred.\nNode host2.example.com is unreachable.\nThe alert is generated on Wed Dec 02 20:09:39 CET 2026 on node host2.example.com."
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T13:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "EmptyOnNode",
+                        "display_name": "EmptyOnNode",
+                        "group": "System",
+                        "triggered": "1",
+                        "within_safe_range": "0",
+                        "enabled": "1",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "1700000100000",
+                        "detail": "At Thu Dec 03 08:03:52 CET 2026 on node , the following events generated: \nAppID : Example Tool\nNodeID : host2.example.com\n"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T13:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "ClusterWide",
+                        "display_name": "ClusterWide",
+                        "group": "System",
+                        "triggered": "1",
+                        "within_safe_range": "0",
+                        "enabled": "1",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "1700000100000",
+                        "detail": "The alert is generated on Wed Dec 02 20:09:39 CET 2026 on cluster StandAloneCluster."
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T13:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "IndentedNodeId",
+                        "display_name": "IndentedNodeId",
+                        "group": "System",
+                        "triggered": "1",
+                        "within_safe_range": "0",
+                        "enabled": "1",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "1700000100000",
+                        "detail": "Text.\n\t NodeID : host3.example.com\nmore on node host4.example.com."
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T13:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "InlineNodeId",
+                        "display_name": "InlineNodeId",
+                        "group": "System",
+                        "triggered": "1",
+                        "within_safe_range": "0",
+                        "enabled": "1",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "1700000100000",
+                        "detail": "Text mentions NodeID : host5.example.com in a sentence."
+                    }
+                }
+            }
+        }
+    ]
+}

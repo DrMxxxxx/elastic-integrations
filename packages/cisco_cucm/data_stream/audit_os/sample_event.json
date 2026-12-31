@@ -1,0 +1,113 @@
+{
+    "@timestamp": "2026-01-14T21:40:00.123Z",
+    "agent": {
+        "ephemeral_id": "223e873c-07dd-4ac3-9d2d-b6e8e5d8aac2",
+        "id": "487a89fb-14e5-42d4-8d63-19c9c1842bf9",
+        "name": "elastic-agent-90038",
+        "type": "filebeat",
+        "version": "9.6.0"
+    },
+    "cisco_cucm": {
+        "audit_os": {
+            "fields": {
+                "auid": "1000",
+                "msg": {
+                    "acct": "admin",
+                    "addr": "192.0.2.10",
+                    "exe": "/usr/sbin/sshd",
+                    "hostname": "?",
+                    "op": "login",
+                    "res": "success",
+                    "terminal": "ssh"
+                },
+                "pid": "1234",
+                "ses": "5",
+                "uid": "0"
+            },
+            "serial": 101
+        },
+        "cluster": "cluster1",
+        "log_dir": "vos",
+        "node": "cucm-pub",
+        "service": "CiscoAuditLogs"
+    },
+    "data_stream": {
+        "dataset": "cisco_cucm.audit_os",
+        "namespace": "27712",
+        "type": "logs"
+    },
+    "ecs": {
+        "version": "9.3.0"
+    },
+    "elastic_agent": {
+        "id": "487a89fb-14e5-42d4-8d63-19c9c1842bf9",
+        "snapshot": false,
+        "version": "9.6.0"
+    },
+    "event": {
+        "action": "USER_LOGIN",
+        "agent_id_status": "verified",
+        "category": [
+            "authentication"
+        ],
+        "dataset": "cisco_cucm.audit_os",
+        "ingested": "2026-12-23T10:38:31Z",
+        "kind": "event",
+        "module": "cisco_cucm",
+        "outcome": "success",
+        "type": [
+            "start"
+        ]
+    },
+    "file": {
+        "name": "vos-audit.log.3"
+    },
+    "host": {
+        "architecture": "x86_64",
+        "containerized": false,
+        "hostname": "elastic-agent-90038",
+        "ip": [
+            "192.0.2.101",
+            "192.0.2.102"
+        ],
+        "mac": [
+            "00-00-5E-00-53-01",
+            "00-00-5E-00-53-02"
+        ],
+        "name": "elastic-agent-90038",
+        "os": {
+            "family": "",
+            "kernel": "6.18.58.1-microsoft-standard-WSL2",
+            "name": "Wolfi",
+            "platform": "wolfi",
+            "type": "linux",
+            "version": "20230201"
+        }
+    },
+    "input": {
+        "type": "filestream"
+    },
+    "log": {
+        "file": {
+            "device_id": "51",
+            "inode": "31806672368389385",
+            "path": "/tmp/service_logs/logs/cluster1/cucm-pub/CiscoAuditLogs/2026-01-16/vos/vos-audit.log.3"
+        },
+        "offset": 0
+    },
+    "message": "type=USER_LOGIN msg=audit(1768426800.123:101): pid=1234 uid=0 auid=1000 ses=5 msg='op=login acct=\"admin\" exe=\"/usr/sbin/sshd\" hostname=? addr=192.0.2.10 terminal=ssh res=success'",
+    "related": {
+        "ip": [
+            "192.0.2.10"
+        ],
+        "user": [
+            "admin"
+        ]
+    },
+    "source": {
+        "ip": "192.0.2.10"
+    },
+    "user": {
+        "name": "admin"
+    }
+}

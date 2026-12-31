@@ -1,0 +1,134 @@
+{
+    "events": [
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nFrom: <sip:+15555550101@192.0.2.20>;tag=1\nTo: <sip:+15555550100@192.0.2.10>;tag=2\nCall-ID: abc@192.0.2.20\nCSeq: 101 INVITE\nContent-Type: application/sdp\nContent-Length: 104\nX-Case: request-with-sdp\n\nv=0\no=- 1 1 IN IP4 192.0.2.10\ns=-\nc=IN IP4 192.0.2.10\nt=0 0\nm=audio 4000 RTP/AVP 0\na=rtpmap:0 PCMU/8000\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nSIP/2.0 200 OK\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nFrom: <sip:+15555550101@192.0.2.20>;tag=1\nTo: <sip:+15555550100@192.0.2.10>;tag=2\nCall-ID: abc@192.0.2.20\nCSeq: 101 INVITE\nContent-Length: 0\nX-Case: response-without-a-body\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nFrom: <sip:+15555550101@192.0.2.20>;tag=1\nTo: <sip:+15555550100@192.0.2.10>;tag=2\nCall-ID: abc@192.0.2.20\nCSeq: 101 INVITE\nContent-Type: multipart/mixed;boundary=bnd1\nX-Case: multipart-request\n\n--bnd1\nContent-Type: application/x-example\n\nblob\n--bnd1\nContent-Type: application/sdp\n\nv=0\no=- 1 1 IN IP4 192.0.2.10\ns=-\nc=IN IP4 192.0.2.10\nt=0 0\nm=audio 4000 RTP/AVP 0\na=rtpmap:0 PCMU/8000\n--bnd1--\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\r\n[1,NET]\r\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\r\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\r\nFrom: <sip:+15555550101@192.0.2.20>;tag=1\r\nTo: <sip:+15555550100@192.0.2.10>;tag=2\r\nCall-ID: abc@192.0.2.20\r\nCSeq: 101 INVITE\r\nContent-Type: application/sdp\r\nX-Case: request-with-sdp-and-crlf-line-ends\r\n\r\nv=0\r\no=- 1 1 IN IP4 192.0.2.10\r\ns=-\r\nc=IN IP4 192.0.2.10\r\nt=0 0\r\nm=audio 4000 RTP/AVP 0\r\na=rtpmap:0 PCMU/8000\r\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\r\n[1,NET]\r\nSIP/2.0 200 OK\r\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\r\nFrom: <sip:+15555550101@192.0.2.20>;tag=1\r\nTo: <sip:+15555550100@192.0.2.10>;tag=2\r\nCall-ID: abc@192.0.2.20\r\nCSeq: 101 INVITE\r\nContent-Length: 0\r\nX-Case: response-without-a-body-and-crlf-line-ends\r\n\r\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\r\n[1,NET]\r\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\r\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\r\nFrom: <sip:+15555550101@192.0.2.20>;tag=1\r\nTo: <sip:+15555550100@192.0.2.10>;tag=2\r\nCall-ID: abc@192.0.2.20\r\nCSeq: 101 INVITE\r\nContent-Type: multipart/mixed;boundary=bnd1\r\nX-Case: multipart-request-with-crlf-line-ends\r\n\r\n--bnd1\r\nContent-Type: application/x-example\r\n\r\nblob\r\n--bnd1\r\nContent-Type: application/sdp\r\n\r\nv=0\r\no=- 1 1 IN IP4 192.0.2.10\r\ns=-\r\nc=IN IP4 192.0.2.10\r\nt=0 0\r\nm=audio 4000 RTP/AVP 0\r\na=rtpmap:0 PCMU/8000\r\n--bnd1--\r\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "//SIP/SIPUdp/wait_SdlSPISignal: Outgoing SIP UDP message to 192.0.2.30:[5060]:\n[1,NET]\nSIP/2.0 180 Ringing\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nFrom: <sip:+15555550101@192.0.2.20>;tag=1\nTo: <sip:+15555550100@192.0.2.10>;tag=2\nCall-ID: abc@192.0.2.20\nCSeq: 101 INVITE\nX-Case: outgoing-record\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nFrom: <sip:+15555550101@192.0.2.20>;tag=1\nTo: <sip:+15555550100@192.0.2.10>;tag=2\nCall-ID: abc@192.0.2.20\nCSeq: 101 INVITE\nSubject: Привет 山田 😀\nContent-Type: application/sdp\nX-Case: non-ascii-header-and-body-and-trailing-blank-lines\n\nv=0\no=- 1 1 IN IP4 192.0.2.10\ns=Ünïcode Ελληνικά\nc=IN IP4 192.0.2.10\nt=0 0\nm=audio 4000 RTP/AVP 0\na=rtpmap:0 PCMU/8000\n\n\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\r\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\r\nFrom: <sip:+15555550101@192.0.2.20>;tag=1\r\nTo: <sip:+15555550100@192.0.2.10>;tag=2\r\nCall-ID: abc@192.0.2.20\r\nCSeq: 101 INVITE\r\nX-Case: sip-part-with-crlf-after-a-wrapper-with-lf\r\n\r\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nOPTIONS sip:192.0.2.10 SIP/2.0",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        }
+    ]
+}

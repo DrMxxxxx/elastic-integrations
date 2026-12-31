@@ -1,0 +1,268 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "uc": {
+                    "description": "d",
+                    "facility": "A-B",
+                    "mnemonic": "Mn",
+                    "severity": 3
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>Nov 18 2026 10:15:30.123 UTC :  %A-B-3-Mn: d",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %A-B-3-Mn: d",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "uc": {
+                    "description": "d",
+                    "facility": "A-B-C-D",
+                    "mnemonic": "Mn",
+                    "severity": 0
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>Nov 18 2026 10:15:30.123 UTC :  %A-B-C-D-0-Mn: d",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %A-B-C-D-0-Mn: d",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "uc": {
+                    "description": "d",
+                    "facility": "UC_AUDITLOG",
+                    "mnemonic": "Mn",
+                    "severity": 7
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_AUDITLOG-7-Mn: d",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %UC_AUDITLOG-7-Mn: d",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "uc": {
+                    "description": "d",
+                    "facility": "A",
+                    "mnemonic": "Mn",
+                    "severity": 0
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>Nov 18 2026 10:15:30.123 UTC :  %A-0-Mn: d",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %A-0-Mn: d",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "uc": {
+                    "description": "d",
+                    "facility": "a",
+                    "mnemonic": "mn",
+                    "severity": 1
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>Nov 18 2026 10:15:30.123 UTC :  %a-1-mn: d",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %a-1-mn: d",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "uc": {
+                    "description": "d",
+                    "facility": "A_1",
+                    "mnemonic": "M",
+                    "severity": 5
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>Nov 18 2026 10:15:30.123 UTC :  %A_1-5-M: d",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>Nov 18 2026 10:15:30.123 UTC :  %A_1-5-M: d",
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

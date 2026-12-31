@@ -1,0 +1,113 @@
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: cluster
+      type: keyword
+      dimension: true
+      description: Cluster name, set in the policy.
+    - name: node
+      type: keyword
+      dimension: true
+      description: Node that the counters belong to (its PerfMon host name, from the node list).
+    - name: perfmon
+      type: group
+      fields:
+        - name: server
+          type: keyword
+          description: The server that holds the PerfMon session, publisher or fallback.
+    - name: system
+      type: group
+      fields:
+        - name: object
+          type: keyword
+          dimension: true
+          description: PerfMon object. The value _error marks an error event.
+        - name: instance
+          type: keyword
+          dimension: true
+          description: Instance of the object. Not set for an object without instances.
+        - name: cpu
+          type: group
+          fields:
+            - name: pct
+              type: scaled_float
+              scaling_factor: 1000
+              unit: percent
+              metric_type: gauge
+              description: Processor time, as a ratio from 0 to 1.
+        - name: memory
+          type: group
+          fields:
+            - name: used
+              type: group
+              fields:
+                - name: pct
+                  type: scaled_float
+                  scaling_factor: 1000
+                  unit: percent
+                  metric_type: gauge
+                  description: Share of the memory in use, as a ratio from 0 to 1.
+            - name: vm_used
+              type: group
+              fields:
+                - name: pct
+                  type: scaled_float
+                  scaling_factor: 1000
+                  unit: percent
+                  metric_type: gauge
+                  description: Share of the virtual memory in use, as a ratio from 0 to 1.
+        - name: partition
+          type: group
+          fields:
+            - name: used
+              type: group
+              fields:
+                - name: pct
+                  type: scaled_float
+                  scaling_factor: 1000
+                  unit: percent
+                  metric_type: gauge
+                  description: Share of the partition in use, as a ratio from 0 to 1.
+        - name: call
+          type: group
+          fields:
+            - name: active
+              type: long
+              metric_type: gauge
+              description: Calls that are active now.
+            - name: attempted
+              type: long
+              metric_type: counter
+              description: Calls attempted since the CallManager service started.
+            - name: completed
+              type: long
+              metric_type: counter
+              description: Calls completed since the CallManager service started.
+        - name: device
+          type: group
+          fields:
+            - name: registered_phones
+              type: long
+              metric_type: gauge
+              description: Hardware phones registered with the CallManager service.
+            - name: registered_other
+              type: long
+              metric_type: gauge
+              description: Station devices other than hardware phones registered with the CallManager service (Cisco counter RegisteredOtherStationDevices), for example Jabber and Webex clients, CTI ports and route points, and voicemail ports. A device can also be counted in registered_phones, so do not add the two.
+        - name: trunk
+          type: group
+          fields:
+            - name: calls_active
+              type: long
+              metric_type: gauge
+              description: Active calls of the SIP trunk (the instance).
+        - name: db
+          type: group
+          fields:
+            - name: replicate_state
+              type: long
+              metric_type: gauge
+              description: Replication state of the database as the node reports it.
+    - name: unconverted_fields
+      type: keyword
+      description: Fields whose value could not be converted to the mapped type, or counters that are not in the list. The value was removed, and the record has the tag cucm_value_not_converted.

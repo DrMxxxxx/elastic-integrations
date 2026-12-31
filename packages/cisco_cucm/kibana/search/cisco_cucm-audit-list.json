@@ -1,0 +1,63 @@
+{
+    "attributes": {
+        "description": "Audit events of the operating system and the applications, newest first, with the full record in the opened row.",
+        "tabs": [
+            {
+                "attributes": {
+                    "columns": [
+                        "@timestamp",
+                        "cisco_cucm.node",
+                        "user.name",
+                        "event.action",
+                        "event.outcome",
+                        "message"
+                    ],
+                    "grid": {
+                        "columns": {
+                            "@timestamp": {
+                                "width": 190
+                            },
+                            "cisco_cucm.node": {
+                                "width": 130
+                            },
+                            "event.action": {
+                                "width": 180
+                            },
+                            "event.outcome": {
+                                "width": 100
+                            },
+                            "user.name": {
+                                "width": 140
+                            }
+                        }
+                    },
+                    "hideChart": true,
+                    "isTextBasedQuery": false,
+                    "kibanaSavedObjectMeta": {
+                        "searchSourceJSON": "{\"query\": {\"query\": \"\", \"language\": \"kuery\"}, \"filter\": [], \"indexRefName\": \"kibanaSavedObjectMeta.searchSourceJSON.index\"}"
+                    },
+                    "sort": [
+                        [
+                            "@timestamp",
+                            "desc"
+                        ]
+                    ]
+                },
+                "id": "51065dd2-9511-55b2-8c15-663f2cf1027d",
+                "label": "Untitled"
+            }
+        ],
+        "title": "[Logs Cisco CUCM] Audit"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "id": "cisco_cucm-audit-list",
+    "references": [
+        {
+            "id": "cisco_cucm-logs-audit",
+            "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+            "type": "index-pattern"
+        }
+    ],
+    "type": "search",
+    "typeMigrationVersion": "10.13.0"
+}

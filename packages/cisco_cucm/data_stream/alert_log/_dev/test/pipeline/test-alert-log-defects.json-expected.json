@@ -1,0 +1,144 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "TimeSeventeenDigits",
+                    "name": "TimeSeventeenDigits",
+                    "severity": 1
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert_log.timestamp"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "TimeOneAboveYear9999",
+                    "name": "TimeOneAboveYear9999",
+                    "severity": 1
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert_log.timestamp"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "PollTimeEmpty",
+                    "name": "PollTimeEmpty",
+                    "severity": 1
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert_log.timestamp"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "PollTimeMalformed",
+                    "name": "PollTimeMalformed",
+                    "severity": 1
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "unconverted_fields": [
+                    "cisco_cucm.alert_log.timestamp"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "yesterday",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "type": [
+                    "info"
+                ]
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        }
+    ]
+}

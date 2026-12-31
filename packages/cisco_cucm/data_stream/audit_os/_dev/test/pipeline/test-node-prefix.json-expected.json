@@ -1,0 +1,176 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2025-11-14T10:00:00.123Z",
+            "cisco_cucm": {
+                "audit_os": {
+                    "fields": {
+                        "auid": "1000",
+                        "msg": {
+                            "acct": "admin",
+                            "addr": "192.0.2.10",
+                            "exe": "/usr/sbin/sshd",
+                            "hostname": "?",
+                            "op": "login",
+                            "res": "success",
+                            "terminal": "ssh"
+                        },
+                        "pid": "1234",
+                        "ses": "5",
+                        "uid": "0"
+                    },
+                    "node": "cucm1",
+                    "serial": 101
+                },
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "action": "USER_LOGIN",
+                "category": [
+                    "authentication"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "node=cucm1 type=USER_LOGIN msg=audit(1763114400.123:101): pid=1234 uid=0 auid=1000 ses=5 msg='op=login acct=\"admin\" exe=\"/usr/sbin/sshd\" hostname=? addr=192.0.2.10 terminal=ssh res=success'",
+                "outcome": "success",
+                "type": [
+                    "start"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "node=cucm1 type=USER_LOGIN msg=audit(1763114400.123:101): pid=1234 uid=0 auid=1000 ses=5 msg='op=login acct=\"admin\" exe=\"/usr/sbin/sshd\" hostname=? addr=192.0.2.10 terminal=ssh res=success'",
+            "related": {
+                "ip": [
+                    "192.0.2.10"
+                ],
+                "user": [
+                    "admin"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.10"
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "user": {
+                "name": "admin"
+            }
+        },
+        {
+            "@timestamp": "2025-11-14T10:00:02.001Z",
+            "cisco_cucm": {
+                "audit_os": {
+                    "fields": {
+                        "arch": "c000003e",
+                        "auid": "1000",
+                        "comm": "cat",
+                        "exe": "/usr/bin/cat",
+                        "exit": "3",
+                        "items": "1",
+                        "key": "(null)",
+                        "pid": "2",
+                        "ppid": "1",
+                        "success": "yes",
+                        "syscall": "2",
+                        "uid": "0"
+                    },
+                    "node": "cucm9.example.com",
+                    "serial": 120
+                },
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "action": "SYSCALL",
+                "category": [
+                    "process"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "node=cucm9.example.com type=SYSCALL msg=audit(1763114402.001:120): arch=c000003e syscall=2 success=yes exit=3 items=1 ppid=1 pid=2 auid=1000 uid=0 comm=\"cat\" exe=\"/usr/bin/cat\" key=(null)",
+                "outcome": "success",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "node=cucm9.example.com type=SYSCALL msg=audit(1763114402.001:120): arch=c000003e syscall=2 success=yes exit=3 items=1 ppid=1 pid=2 auid=1000 uid=0 comm=\"cat\" exe=\"/usr/bin/cat\" key=(null)",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2025-11-14T10:00:00.123Z",
+            "cisco_cucm": {
+                "audit_os": {
+                    "fields": {
+                        "node": "notaprefix",
+                        "pid": "1"
+                    },
+                    "serial": 121
+                },
+                "cluster": "lab",
+                "log_dir": "vos",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "action": "EOE",
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-14T10:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "type=EOE msg=audit(1763114400.123:121): node=notaprefix pid=1",
+                "outcome": "unknown",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "vos-audit.log.1"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            },
+            "message": "type=EOE msg=audit(1763114400.123:121): node=notaprefix pid=1",
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

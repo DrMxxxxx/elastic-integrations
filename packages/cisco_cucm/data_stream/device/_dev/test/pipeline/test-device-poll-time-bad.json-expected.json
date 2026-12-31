@@ -1,0 +1,93 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "device": {
+                    "key": "example-cluster|CREATED_MISSING",
+                    "name": "CREATED_MISSING",
+                    "status": "Registered"
+                },
+                "node": "node-a",
+                "unconverted_fields": [
+                    "event.created"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "device": {
+                    "key": "example-cluster|CREATED_MALFORMED",
+                    "name": "CREATED_MALFORMED",
+                    "status": "Registered"
+                },
+                "node": "node-a",
+                "unconverted_fields": [
+                    "event.created"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "yesterday",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "device": {
+                    "key": "example-cluster|CREATED_EMPTY",
+                    "name": "CREATED_EMPTY",
+                    "status": "Registered"
+                },
+                "node": "node-a",
+                "unconverted_fields": [
+                    "event.created"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        }
+    ]
+}

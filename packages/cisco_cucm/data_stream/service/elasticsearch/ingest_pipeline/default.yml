@@ -1,0 +1,181 @@
+---
+description: Converts the status of one CUCM service of one node.
+processors:
+  - set:
+      tag: set_ecs_version
+      field: ecs.version
+      value: "9.3.0"
+  - date:
+      tag: poll_time_to_timestamp
+      description: >-
+        One time for all documents of a poll. The program sends it in event.created, because
+        the Agent publishes its own timestamp, which differs a little per event. A missing or
+        malformed value keeps the Agent time, adds the tag cucm_value_not_converted and the field
+        name to cisco_cucm.unconverted_fields.
+      field: event.created
+      formats:
+        - ISO8601
+      target_field: '@timestamp'
+      on_failure:
+        - append:
+            tag: poll_time_to_timestamp_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: poll_time_to_timestamp_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: event.created
+            allow_duplicates: false
+  - set:
+      tag: set_event_module
+      field: event.module
+      value: cisco_cucm
+  - set:
+      tag: set_event_kind
+      field: event.kind
+      value: metric
+  - rename:
+      tag: rename_service_name
+      description: The name is the dimension of the time series.
+      field: cisco_cucm.raw.service.name
+      target_field: cisco_cucm.service.name
+      if: ctx.cisco_cucm?.raw?.service != null && ctx.cisco_cucm.raw.service.name != null && ctx.cisco_cucm.raw.service.name != ''
+  - set:
+      tag: entry_without_service_name
+      description: >-
+        A document without its dimension is rejected by the time series index. An entry without a
+        ServiceName is shown as an error event and its other values are not kept.
+      field: cisco_cucm.service.name
+      value: _error
+      if: ctx.error?.code == null && ctx.cisco_cucm?.service?.name == null
+  - set:
+      tag: entry_without_service_name_code
+      field: error.code
+      value: ast_error
+      if: ctx.cisco_cucm?.service?.name == '_error' && ctx.error?.code == null
+  - set:
+      tag: entry_without_service_name_message
+      field: error.message
+      value: 'GetPreCannedInfo: entry without ServiceName'
+      if: ctx.cisco_cucm?.service?.name == '_error' && ctx.error?.message == null
+  - script:
+      tag: convert_service_values
+      description: >-
+        The status code of CUCM is mapped as RTMT does in Critical Services (class JServerServicePanel
+        of the RTMT plugin, AST.jar): 0 Stopped (RTMT down), 1 Started (up), 2 Not activated, 3 Stopping,
+        4 Starting, 5 Stopped by admin; any other integer code_<n> (RTMT Unknown Status). running is 1 or 0
+        for the codes 1 and 0 and stays unset for the others. uptime is the ElapsedTime and is set only
+        for code 1. The summary time is epoch seconds; 0 leaves it unset without a tag, and a value after
+        the year 9999 is not a date that the index accepts. A value that does not convert is not stored,
+        the record gets the tag cucm_value_not_converted, and the field name is added to
+        cisco_cucm.unconverted_fields, because Elasticsearch would reject the whole document for a wrong
+        type. A missing attribute leaves the field unset without a tag.
+      lang: painless
+      if: ctx.error?.code == null && ctx.cisco_cucm?.raw?.service != null
+      params:
+        stopped_code: 0
+        started_code: 1
+        status_texts:
+          '0': Stopped
+          '1': Started
+          '2': Not activated
+          '3': Stopping
+          '4': Starting
+          '5': Stopped by admin
+        other_prefix: code_
+        max_digits_status: 9
+        max_digits_elapsed: 15
+        max_digits_epoch: 12
+        max_epoch: 253402300799
+      source: |
+        void unconverted(Map ctx, String field) {
+          if (ctx.tags == null) {
+            ctx.tags = new ArrayList();
+          }
+          if (!ctx.tags.contains('cucm_value_not_converted')) {
+            ctx.tags.add('cucm_value_not_converted');
+          }
+          if (ctx.cisco_cucm.unconverted_fields == null) {
+            ctx.cisco_cucm.unconverted_fields = new ArrayList();
+          }
+          if (!ctx.cisco_cucm.unconverted_fields.contains(field)) {
+            ctx.cisco_cucm.unconverted_fields.add(field);
+          }
+        }
+
+        boolean isInteger(def value, int maxDigits, boolean allowMinus) {
+          if (!(value instanceof String) || value.length() == 0) {
+            return false;
+          }
+          int start = allowMinus && value.charAt(0) == (char) '-' ? 1 : 0;
+          if (value.length() == start || value.length() - start > maxDigits) {
+            return false;
+          }
+          for (int i = start; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (c < (char) '0' || c > (char) '9') {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        Map raw = ctx.cisco_cucm.raw.service;
+        if (ctx.cisco_cucm.service == null) {
+          ctx.cisco_cucm.service = new HashMap();
+        }
+        def status = raw.get('status');
+        if (status != null) {
+          if (!isInteger(status, params.max_digits_status, true)) {
+            unconverted(ctx, 'cisco_cucm.service.status');
+          } else {
+            long code = Long.parseLong(status);
+            String text = params.status_texts.get(Long.toString(code));
+            ctx.cisco_cucm.service.status = text != null ? text : params.other_prefix + code;
+            if (code == params.stopped_code) {
+              ctx.cisco_cucm.service.running = 0;
+            } else if (code == params.started_code) {
+              ctx.cisco_cucm.service.running = 1;
+              def elapsed = raw.get('elapsed');
+              if (elapsed != null) {
+                if (isInteger(elapsed, params.max_digits_elapsed, false)) {
+                  ctx.cisco_cucm.service.uptime = Long.parseLong(elapsed);
+                } else {
+                  unconverted(ctx, 'cisco_cucm.service.uptime');
+                }
+              }
+            }
+          }
+        }
+        def stamp = raw.get('timestamp');
+        if (stamp != null) {
+          long epoch = isInteger(stamp, params.max_digits_epoch, false) ? Long.parseLong(stamp) : -1L;
+          if (epoch < 0 || epoch > params.max_epoch) {
+            unconverted(ctx, 'cisco_cucm.service.collected_at');
+          } else if (epoch > 0) {
+            ctx.cisco_cucm.service.collected_at = Instant.ofEpochSecond(epoch).toString();
+          }
+        }
+  - remove:
+      tag: remove_raw
+      field: cisco_cucm.raw
+      ignore_missing: true
+on_failure:
+  - append:
+      tag: append_pipeline_error_message
+      field: error.message
+      value: >-
+        Processor '{{{ _ingest.on_failure_processor_type }}}'
+        {{{#_ingest.on_failure_processor_tag}}}with tag '{{{ _ingest.on_failure_processor_tag }}}'
+        {{{/_ingest.on_failure_processor_tag}}}in pipeline '{{{ _ingest.pipeline }}}'
+        failed with message '{{{ _ingest.on_failure_message }}}'
+  - set:
+      tag: set_pipeline_error_to_event_kind
+      field: event.kind
+      value: pipeline_error
+  - append:
+      tag: append_preserve_original_event_on_failure
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false

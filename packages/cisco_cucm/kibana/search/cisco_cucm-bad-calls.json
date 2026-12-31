@@ -1,0 +1,75 @@
+{
+    "attributes": {
+        "description": "Poor and Acceptable calls, the worst first, with a link to Call Detail and the devices of the call as links to the Device page.",
+        "tabs": [
+            {
+                "attributes": {
+                    "columns": [
+                        "@timestamp",
+                        "cisco_cucm.call.orig_device",
+                        "cisco_cucm.call.dest_device",
+                        "cisco_cucm.call.calling",
+                        "cisco_cucm.call.final_called",
+                        "cisco_cucm.call.grade",
+                        "cisco_cucm.call.codec",
+                        "cucm_call_link"
+                    ],
+                    "grid": {
+                        "columns": {
+                            "@timestamp": {
+                                "width": 150
+                            },
+                            "cisco_cucm.call.calling": {
+                                "width": 90
+                            },
+                            "cisco_cucm.call.dest_device": {
+                                "width": 150
+                            },
+                            "cisco_cucm.call.final_called": {
+                                "width": 90
+                            },
+                            "cisco_cucm.call.grade": {
+                                "width": 90
+                            },
+                            "cisco_cucm.call.orig_device": {
+                                "width": 150
+                            },
+                            "cucm_call_link": {
+                                "width": 90
+                            }
+                        }
+                    },
+                    "hideChart": true,
+                    "isTextBasedQuery": false,
+                    "kibanaSavedObjectMeta": {
+                        "searchSourceJSON": "{\"query\": {\"query\": \"cisco_cucm.call.grade:(\\\"Acceptable\\\" or \\\"Poor\\\")\", \"language\": \"kuery\"}, \"filter\": [], \"indexRefName\": \"kibanaSavedObjectMeta.searchSourceJSON.index\"}"
+                    },
+                    "sort": [
+                        [
+                            "cisco_cucm.call.grade_rank",
+                            "desc"
+                        ],
+                        [
+                            "@timestamp",
+                            "desc"
+                        ]
+                    ]
+                },
+                "id": "604db782-f869-5be5-87cf-d468a571e150",
+                "label": "Untitled"
+            }
+        ],
+        "title": "[Logs Cisco CUCM] Bad calls"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "id": "cisco_cucm-bad-calls",
+    "references": [
+        {
+            "id": "cisco_cucm-logs-call",
+            "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+            "type": "index-pattern"
+        }
+    ],
+    "type": "search",
+    "typeMigrationVersion": "10.13.0"
+}

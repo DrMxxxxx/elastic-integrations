@@ -1,0 +1,18 @@
+{
+    "attributes": {
+        "allowHidden": false,
+        "fieldAttrs": "{}",
+        "fieldFormatMap": "{\"cisco_cucm.call_identifier\":{\"id\":\"number\",\"params\":{\"pattern\":\"0\"}}}",
+        "fields": "[]",
+        "name": "CUCM digit analysis",
+        "runtimeFieldMap": "{}",
+        "sourceFilters": "[]",
+        "timeFieldName": "@timestamp",
+        "title": "logs-cisco_cucm.dna-*"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "id": "cisco_cucm-logs-dna",
+    "references": [],
+    "type": "index-pattern",
+    "typeMigrationVersion": "8.0.0"
+}

@@ -1,0 +1,4 @@
+# The tags of the input event are the ones of the CEL program (the common config would replace them).
+fields:
+  tags:
+    - cucm_invalid_utf8

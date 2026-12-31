@@ -1,0 +1,235 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-a",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "Example Service A",
+                        "status": "1",
+                        "elapsed": "3600",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-a",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "Example Service B",
+                        "status": "0",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-a",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "Example Service C",
+                        "status": "2",
+                        "elapsed": "5",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-a",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "Example Service D",
+                        "status": "5",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-a",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "Example Service E",
+                        "status": "7",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-a",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "Example Service Starting",
+                        "status": "4",
+                        "elapsed": "5",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-a",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "Example Service Stopping",
+                        "status": "3",
+                        "elapsed": "5",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-a",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "Example Service F",
+                        "status": "0",
+                        "elapsed": "99",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-b",
+                "ast": {
+                    "server": "fallback"
+                },
+                "raw": {
+                    "service": {
+                        "name": "Example Service A",
+                        "status": "1",
+                        "elapsed": "0",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-b",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "Name Only"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-b",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "Status And Time Missing Elapsed",
+                        "status": "1"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-b",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "Elapsed Without Status",
+                        "elapsed": "10",
+                        "timestamp": "1794000000"
+                    }
+                }
+            }
+        }
+    ]
+}

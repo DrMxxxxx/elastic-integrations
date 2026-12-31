@@ -1,0 +1,358 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 16,
+                    "cause_text": "Normal call clearing",
+                    "codec": "G729",
+                    "dest_codec": "G729",
+                    "dest_media_ip": "198.51.100.254",
+                    "global_call_id": 8001,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "orig_codec": "G711mu-law 64k",
+                    "orig_media_ip": "192.0.2.15",
+                    "security": "Non-secured",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    8001
+                ],
+                "cdr": {
+                    "callSecuredStatus": 0,
+                    "cdrRecordType": 1,
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 0,
+                    "destMediaCap_payloadCapability": 11,
+                    "destMediaTransportAddress_IP": -26987578,
+                    "globalCallID_callId": 8001,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 16,
+                    "origLegCallIdentifier": 8001,
+                    "origMediaCap_payloadCapability": 4,
+                    "origMediaTransportAddress_IP": 251789504
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00009000.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,8001,8001,1793966400,,,,,,,16,,251789504,,4,,,,,,,,,,,,,,,,,,0,,-26987578,,11,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "related": {
+                "ip": [
+                    "192.0.2.15",
+                    "198.51.100.254"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 9999,
+                    "cause_text": "Cause 9999",
+                    "global_call_id": 8002,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "security": "Authenticated",
+                    "status": "Failed"
+                },
+                "call_identifier": [
+                    8002
+                ],
+                "cdr": {
+                    "callSecuredStatus": 1,
+                    "cdrRecordType": 1,
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 9999,
+                    "destMediaCap_payloadCapability": 0,
+                    "globalCallID_callId": 8002,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 0,
+                    "origLegCallIdentifier": 8002,
+                    "origMediaCap_payloadCapability": 9999
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00009000.002",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,8002,8002,1793966400,,,,,,,0,,0,,9999,,,,,,,,,,,,,,,,,,9999,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 17,
+                    "cause_text": "User busy",
+                    "global_call_id": 8003,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "security": "Encrypted",
+                    "status": "Busy"
+                },
+                "call_identifier": [
+                    8003
+                ],
+                "cdr": {
+                    "callSecuredStatus": 2,
+                    "cdrRecordType": 1,
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 0,
+                    "globalCallID_callId": 8003,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 17,
+                    "origLegCallIdentifier": 8003
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00009000.003",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,8003,8003,1793966400,,,,,,,17,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 21,
+                    "cause_text": "Call rejected",
+                    "global_call_id": 8004,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Rejected"
+                },
+                "call_identifier": [
+                    8004
+                ],
+                "cdr": {
+                    "cdrRecordType": 1,
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 21,
+                    "globalCallID_callId": 8004,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 16,
+                    "origLegCallIdentifier": 8004
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00009000.004",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,8004,8004,1793966400,,,,,,,16,,,,,,,,,,,,,,,,,,,,,,21,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 1174405137,
+                    "cause_text": "SIP 486 Busy Here",
+                    "global_call_id": 8005,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "security": "Encrypted",
+                    "status": "Busy"
+                },
+                "call_identifier": [
+                    8005
+                ],
+                "cdr": {
+                    "callSecuredStatus": 2,
+                    "cdrRecordType": 1,
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 1174405137,
+                    "globalCallID_callId": 8005,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 0,
+                    "origLegCallIdentifier": 8005
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00009000.005",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,8005,8005,1793966400,,,,,,,0,,,,,,,,,,,,,,,,,,,,,,1174405137,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "global_call_id": 8006,
+                    "global_call_manager_id": 2,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "security": "code_9",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    8006
+                ],
+                "cdr": {
+                    "callSecuredStatus": 9,
+                    "cdrRecordType": 1,
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destCause_value": 0,
+                    "globalCallID_callId": 8006,
+                    "globalCallID_callManagerId": 2,
+                    "origCause_value": 0,
+                    "origLegCallIdentifier": 8006
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00009000.006",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,2,8006,8006,1793966400,,,,,,,0,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 8001,
+                    "global_call_manager_id": 2
+                },
+                "call_identifier": [
+                    8001
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 8001,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "SEP000000000001",
+                    "directoryNum": "5555100",
+                    "duration": 60,
+                    "globalCallID_callId": 8001,
+                    "globalCallID_callManagerId": 2,
+                    "jitter": 2,
+                    "latency": 3,
+                    "nodeId": 1,
+                    "numberOctetsReceived": 1440,
+                    "numberOctetsSent": 1600,
+                    "numberPacketsLost": 1,
+                    "numberPacketsReceived": 9,
+                    "numberPacketsSent": 10,
+                    "pkid": "00000000-0000-0000-0000-000000000009"
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00009000.007",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,2,8001,1,\"5555100\",8001,1793966460,10,1600,9,1440,1,2,3,\"00000000-0000-0000-0000-000000000009\",,,\"SEP000000000001\",,60,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

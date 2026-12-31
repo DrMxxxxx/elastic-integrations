@@ -1,0 +1,84 @@
+{
+    "attributes": {
+        "description": "Call log events of a call as they were written, oldest first.",
+        "tabs": [
+            {
+                "attributes": {
+                    "columns": [
+                        "@timestamp",
+                        "cisco_cucm.calllog.class",
+                        "cisco_cucm.calllog.type",
+                        "cisco_cucm.calllog.calling_party_number",
+                        "cisco_cucm.calllog.called_party_number",
+                        "cisco_cucm.calllog.final_called_party_number",
+                        "cisco_cucm.calllog.orig_device_name",
+                        "cisco_cucm.calllog.dest_device_name",
+                        "cisco_cucm.calllog.cause_value",
+                        "cisco_cucm.call_identifier"
+                    ],
+                    "grid": {
+                        "columns": {
+                            "@timestamp": {
+                                "width": 170
+                            },
+                            "cisco_cucm.call_identifier": {
+                                "width": 160
+                            },
+                            "cisco_cucm.calllog.called_party_number": {
+                                "width": 105
+                            },
+                            "cisco_cucm.calllog.calling_party_number": {
+                                "width": 105
+                            },
+                            "cisco_cucm.calllog.cause_value": {
+                                "width": 80
+                            },
+                            "cisco_cucm.calllog.class": {
+                                "width": 70
+                            },
+                            "cisco_cucm.calllog.dest_device_name": {
+                                "width": 120
+                            },
+                            "cisco_cucm.calllog.final_called_party_number": {
+                                "width": 105
+                            },
+                            "cisco_cucm.calllog.orig_device_name": {
+                                "width": 120
+                            },
+                            "cisco_cucm.calllog.type": {
+                                "width": 65
+                            }
+                        }
+                    },
+                    "headerRowHeight": 1,
+                    "hideChart": true,
+                    "isTextBasedQuery": false,
+                    "kibanaSavedObjectMeta": {
+                        "searchSourceJSON": "{\"query\": {\"query\": \"cisco_cucm.calllog.class:* and not cisco_cucm.calllog.class:(SIPL or SIPT)\", \"language\": \"kuery\"}, \"filter\": [], \"indexRefName\": \"kibanaSavedObjectMeta.searchSourceJSON.index\"}"
+                    },
+                    "rowHeight": 1,
+                    "sort": [
+                        [
+                            "@timestamp",
+                            "asc"
+                        ]
+                    ]
+                },
+                "id": "98bae018-4c25-54dc-a017-b6a1cb6447b5",
+                "label": "Untitled"
+            }
+        ],
+        "title": "[Logs Cisco CUCM] Call events"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "id": "cisco_cucm-call-events",
+    "references": [
+        {
+            "id": "cisco_cucm-logs-calllog",
+            "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+            "type": "index-pattern"
+        }
+    ],
+    "type": "search",
+    "typeMigrationVersion": "10.13.0"
+}

@@ -1,0 +1,84 @@
+{
+    "attributes": {
+        "description": "One row per phone with its type, model, registration status, node, IP address, firmware and user, and a link to the Device page.",
+        "tabs": [
+            {
+                "attributes": {
+                    "columns": [
+                        "cisco_cucm.device.name",
+                        "cucm_device_link",
+                        "cisco_cucm.device.class",
+                        "cisco_cucm.device.model",
+                        "cisco_cucm.device.status",
+                        "cisco_cucm.device.ip",
+                        "cisco_cucm.node",
+                        "cisco_cucm.device.status_time",
+                        "cisco_cucm.device.firmware",
+                        "cisco_cucm.device.user"
+                    ],
+                    "grid": {
+                        "columns": {
+                            "@timestamp": {
+                                "width": 150
+                            },
+                            "cisco_cucm.device.class": {
+                                "width": 125
+                            },
+                            "cisco_cucm.device.firmware": {
+                                "width": 250
+                            },
+                            "cisco_cucm.device.ip": {
+                                "width": 115
+                            },
+                            "cisco_cucm.device.model": {
+                                "width": 235
+                            },
+                            "cisco_cucm.device.name": {
+                                "width": 125
+                            },
+                            "cisco_cucm.device.status": {
+                                "width": 105
+                            },
+                            "cisco_cucm.device.status_time": {
+                                "width": 150
+                            },
+                            "cisco_cucm.node": {
+                                "width": 180
+                            },
+                            "cucm_device_link": {
+                                "width": 80
+                            }
+                        }
+                    },
+                    "headerRowHeight": 1,
+                    "hideChart": true,
+                    "isTextBasedQuery": false,
+                    "kibanaSavedObjectMeta": {
+                        "searchSourceJSON": "{\"query\": {\"query\": \"\", \"language\": \"kuery\"}, \"filter\": [], \"indexRefName\": \"kibanaSavedObjectMeta.searchSourceJSON.index\"}"
+                    },
+                    "rowHeight": 1,
+                    "sort": [
+                        [
+                            "cisco_cucm.device.name",
+                            "asc"
+                        ]
+                    ]
+                },
+                "id": "c3b4b647-a8f2-5651-9ab2-e6c8c6eebe5c",
+                "label": "Untitled"
+            }
+        ],
+        "title": "[Metrics Cisco CUCM] Device list"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "id": "cisco_cucm-devices-list",
+    "references": [
+        {
+            "id": "cisco_cucm-metrics-latest-device",
+            "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+            "type": "index-pattern"
+        }
+    ],
+    "type": "search",
+    "typeMigrationVersion": "10.13.0"
+}

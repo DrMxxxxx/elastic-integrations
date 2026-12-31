@@ -1,0 +1,26 @@
+{
+    "events": [
+        {
+            "message": "type=AVC msg=audit(1763114400.123:140): avc:  denied  { read } for  pid=900 comm=\"httpd\" name=\"x y\" dev=sda1 ino=5 scontext=system_u:system_r:httpd_t:s0 tclass=file",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=USER_AUTH msg=audit(1763114400.123:141): pid=3 msg='op=PAM:authentication acct=61646D696E exe=\"/usr/sbin/sshd\" addr=192.0.2.9 terminal=ssh res=failed'",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        }
+    ]
+}

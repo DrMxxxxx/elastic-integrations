@@ -1,0 +1,1268 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "cdr": {
+                    "authCodeDescription": "\"Müller Żółć\"",
+                    "callingPartyNumber": "1001",
+                    "callingPartyUnicodeLoginUserID": "Müller Żółć",
+                    "cdrRecordType": 1,
+                    "comment": "Müller Żółć",
+                    "finalCalledPartyUnicodeLoginUserID": "Müller Żółć, Müller Żółć",
+                    "origDeviceName": "SEPMüller Żółć"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,,,,,,\"1001\",\"Müller Żółć\",,,,,,,,,,,,,,,,,,,,,,\"Müller Żółć, Müller Żółć\",,,,,,,,,,,,,,,,,,,,,,,,,\"SEPMüller Żółć\",,,,,,,,,,,\"Müller Żółć\",\"\"\"Müller Żółć\"\"\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "cdr": {
+                    "authCodeDescription": "\"محمد علي\"",
+                    "callingPartyNumber": "1001",
+                    "callingPartyUnicodeLoginUserID": "محمد علي",
+                    "cdrRecordType": 1,
+                    "comment": "محمد علي",
+                    "finalCalledPartyUnicodeLoginUserID": "محمد علي, محمد علي",
+                    "origDeviceName": "SEPمحمد علي"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,,,,,,\"1001\",\"محمد علي\",,,,,,,,,,,,,,,,,,,,,,\"محمد علي, محمد علي\",,,,,,,,,,,,,,,,,,,,,,,,,\"SEPمحمد علي\",,,,,,,,,,,\"محمد علي\",\"\"\"محمد علي\"\"\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "cdr": {
+                    "authCodeDescription": "\"山田 太郎\"",
+                    "callingPartyNumber": "1001",
+                    "callingPartyUnicodeLoginUserID": "山田 太郎",
+                    "cdrRecordType": 1,
+                    "comment": "山田 太郎",
+                    "finalCalledPartyUnicodeLoginUserID": "山田 太郎, 山田 太郎",
+                    "origDeviceName": "SEP山田 太郎"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,,,,,,\"1001\",\"山田 太郎\",,,,,,,,,,,,,,,,,,,,,,\"山田 太郎, 山田 太郎\",,,,,,,,,,,,,,,,,,,,,,,,,\"SEP山田 太郎\",,,,,,,,,,,\"山田 太郎\",\"\"\"山田 太郎\"\"\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "cdr": {
+                    "authCodeDescription": "\"😀 Smile 👍🏽\"",
+                    "callingPartyNumber": "1001",
+                    "callingPartyUnicodeLoginUserID": "😀 Smile 👍🏽",
+                    "cdrRecordType": 1,
+                    "comment": "😀 Smile 👍🏽",
+                    "finalCalledPartyUnicodeLoginUserID": "😀 Smile 👍🏽, 😀 Smile 👍🏽",
+                    "origDeviceName": "SEP😀 Smile 👍🏽"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,,,,,,\"1001\",\"😀 Smile 👍🏽\",,,,,,,,,,,,,,,,,,,,,,\"😀 Smile 👍🏽, 😀 Smile 👍🏽\",,,,,,,,,,,,,,,,,,,,,,,,,\"SEP😀 Smile 👍🏽\",,,,,,,,,,,\"😀 Smile 👍🏽\",\"\"\"😀 Smile 👍🏽\"\"\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "cdr": {
+                    "authCodeDescription": "\"Иван Петров\"",
+                    "callingPartyNumber": "1001",
+                    "callingPartyUnicodeLoginUserID": "Иван Петров",
+                    "cdrRecordType": 1,
+                    "comment": "Иван Петров",
+                    "finalCalledPartyUnicodeLoginUserID": "Иван Петров, Иван Петров",
+                    "origDeviceName": "SEPИван Петров"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,,,,,,\"1001\",\"Иван Петров\",,,,,,,,,,,,,,,,,,,,,,\"Иван Петров, Иван Петров\",,,,,,,,,,,,,,,,,,,,,,,,,\"SEPИван Петров\",,,,,,,,,,,\"Иван Петров\",\"\"\"Иван Петров\"\"\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "cdr": {
+                    "authCodeDescription": "\"राम शर्मा\"",
+                    "callingPartyNumber": "1001",
+                    "callingPartyUnicodeLoginUserID": "राम शर्मा",
+                    "cdrRecordType": 1,
+                    "comment": "राम शर्मा",
+                    "finalCalledPartyUnicodeLoginUserID": "राम शर्मा, राम शर्मा",
+                    "origDeviceName": "SEPराम शर्मा"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,,,,,,\"1001\",\"राम शर्मा\",,,,,,,,,,,,,,,,,,,,,,\"राम शर्मा, राम शर्मा\",,,,,,,,,,,,,,,,,,,,,,,,,\"SEPराम शर्मा\",,,,,,,,,,,\"राम शर्मा\",\"\"\"राम शर्मा\"\"\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "cdr": {
+                    "authCodeDescription": "\"𠮷野家\"",
+                    "callingPartyNumber": "1001",
+                    "callingPartyUnicodeLoginUserID": "𠮷野家",
+                    "cdrRecordType": 1,
+                    "comment": "𠮷野家",
+                    "finalCalledPartyUnicodeLoginUserID": "𠮷野家, 𠮷野家",
+                    "origDeviceName": "SEP𠮷野家"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,,,,,,\"1001\",\"𠮷野家\",,,,,,,,,,,,,,,,,,,,,,\"𠮷野家, 𠮷野家\",,,,,,,,,,,,,,,,,,,,,,,,,\"SEP𠮷野家\",,,,,,,,,,,\"𠮷野家\",\"\"\"𠮷野家\"\"\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "cdr": {
+                    "callingPartyUnicodeLoginUserID": "Müller, \"Hans\"",
+                    "cdrRecordType": 1,
+                    "comment": "a,b,,c",
+                    "finalCalledPartyUnicodeLoginUserID": "\"\""
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,,,,,,,\"Müller, \"\"Hans\"\"\",,,,,,,,,,,,,,,,,,,,,,\"\"\"\"\"\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\"a,b,,c\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "cdr": {
+                    "callingPartyUnicodeLoginUserID": "Smile 😀",
+                    "cdrRecordType": 1,
+                    "comment": "👍🏽, \"👍🏽\"",
+                    "finalCalledPartyUnicodeLoginUserID": "😀"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,,,,,,,\"Smile 😀\",,,,,,,,,,,,,,,,,,,,,,\"😀\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\"👍🏽, \"\"👍🏽\"\"\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "cdr": {
+                    "callingPartyUnicodeLoginUserID": "Name with CMR inside",
+                    "cdrRecordType": 1,
+                    "comment": "record CMR record x"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,,,,,,,\"Name with CMR inside\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\"record CMR record x\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "cdr": {
+                    "callingPartyUnicodeLoginUserID": "Name with CMR Müller and ,CDR, text",
+                    "cdrRecordType": 1
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,,,,,,,\"Name with CMR Müller and ,CDR, text\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "cdr": {
+                    "callingPartyUnicodeLoginUserID": "M�ller\u0018\u0016\u0003\u0017x",
+                    "cdrRecordType": 1,
+                    "comment": "�"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,,,,,,,\"M�ller\u0018\u0016\u0003\u0017x\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\"�\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "cmr": {
+                    "cdrRecordType": 2,
+                    "deviceName": "SEPÄÖÜ",
+                    "directoryNum": "5555100",
+                    "directoryNumPartition": "PT_山田"
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,,,,\"5555100\",,,,,,,,,,,\"PT_山田\",,\"SEPÄÖÜ\",,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "cmr": {
+                    "cdrRecordType": 2,
+                    "deviceName": "Name with CDR inside",
+                    "directoryNumPartition": "record CDR record x, CDR"
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,,,,,,,,,,,,,,,\"record CDR record x, CDR\",,\"Name with CDR inside\",,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "cmr": {
+                    "cdrRecordType": 2,
+                    "deviceName": "Müller, \"Hans\" 😀"
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record (cmr)2,,,,,,,,,,,,,,,,,\"Müller, \"\"Hans\"\" 😀\",,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    123,
+                    456
+                ],
+                "cdr": {
+                    "cdrRecordType": 1,
+                    "destLegIdentifier": 456,
+                    "origLegCallIdentifier": 123
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,123,,,,,,,,,,,,,,,,,,,,,,456,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    77
+                ],
+                "cdr": {
+                    "cdrRecordType": 1,
+                    "destLegIdentifier": 77,
+                    "origLegCallIdentifier": 77
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,77,,,,,,,,,,,,,,,,,,,,,,77,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    5
+                ],
+                "cdr": {
+                    "cdrRecordType": 1,
+                    "destLegIdentifier": 5,
+                    "origLegCallIdentifier": 0
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,0,,,,,,,,,,,,,,,,,,,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    5
+                ],
+                "cdr": {
+                    "cdrRecordType": 1,
+                    "destLegIdentifier": 0,
+                    "origLegCallIdentifier": 5
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,5,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "cdr": {
+                    "cdrRecordType": 1,
+                    "destLegIdentifier": 0,
+                    "origLegCallIdentifier": 0
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,0,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    9
+                ],
+                "cdr": {
+                    "cdrRecordType": 1,
+                    "destLegIdentifier": 9
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,,,,,,,,,,,,,,,,,,,,,,,9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    9
+                ],
+                "cdr": {
+                    "cdrRecordType": 1,
+                    "destLegIdentifier": 9
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cdr.origLegCallIdentifier"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,abc,,,,,,,,,,,,,,,,,,,,,,9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    8
+                ],
+                "cdr": {
+                    "cdrRecordType": 1,
+                    "origLegCallIdentifier": 8
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cdr.destLegIdentifier"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,8,,,,,,,,,,,,,,,,,,,,,,9223372036854775808,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "cdr": {
+                    "cdrRecordType": 1
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cdr.origLegCallIdentifier",
+                    "cisco_cucm.cdr.destLegIdentifier"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,x,,,,,,,,,,,,,,,,,,,,,,y,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    9223372036854775807
+                ],
+                "cdr": {
+                    "cdrRecordType": 1,
+                    "origLegCallIdentifier": 9223372036854775807
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,9223372036854775807,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "status": "Not answered"
+                },
+                "call_identifier": [
+                    7,
+                    -5
+                ],
+                "cdr": {
+                    "cdrRecordType": 1,
+                    "destLegIdentifier": -5,
+                    "origLegCallIdentifier": 7
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,007,,,,,,,,,,,,,,,,,,,,,,-5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call_identifier": [
+                    123
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 123,
+                    "cdrRecordType": 2
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,,,,,123,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 0,
+                    "cdrRecordType": 2
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,,,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "cmr": {
+                    "cdrRecordType": 2
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cmr.callIdentifier"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,,,,,abc,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "cmr": {
+                    "cdrRecordType": 2,
+                    "directoryNum": "1"
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cmr.callIdentifier"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,,,,\"1\",9223372036854775808,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "cmr": {
+                    "cdrRecordType": 2,
+                    "directoryNum": "1"
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,,,,\"1\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call_identifier": [
+                    456
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 456,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:00:30Z"
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record (cmr)2,,,,,456,1793966430,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cdr"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,5,,,,,\"15555550101,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cdr"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,,,,,,abc\"def,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\"Müller\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cdr"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,,,,,,,,,\"Müller, \"Hans\"\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager",
+                "unconverted_fields": [
+                    "cisco_cucm.cmr"
+                ]
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,,,,,5,,,,,,,,,,,,\"SEP,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        }
+    ]
+}

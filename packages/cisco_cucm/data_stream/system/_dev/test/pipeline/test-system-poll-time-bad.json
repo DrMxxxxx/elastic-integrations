@@ -1,0 +1,97 @@
+{
+    "events": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "cucm-pub",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "system": {
+                        "object": "Memory",
+                        "counters": [
+                            {
+                                "name": "% Mem Used",
+                                "value": "88"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "event": {
+                "created": "yesterday"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "cucm-pub",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "system": {
+                        "object": "Memory",
+                        "counters": [
+                            {
+                                "name": "% Mem Used",
+                                "value": "88"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "event": {
+                "created": ""
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "cucm-pub",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "system": {
+                        "object": "Memory",
+                        "counters": [
+                            {
+                                "name": "% Mem Used",
+                                "value": "88"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "event": {
+                "created": "yesterday"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "cucm-pub",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "system": {
+                        "object": "Memory",
+                        "counters": [
+                            {
+                                "name": "% Mem Used",
+                                "value": "soon"
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    ]
+}

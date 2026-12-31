@@ -1,0 +1,135 @@
+{
+    "events": [
+        {
+            "message": "2026/11/14 10:00:00.001|CC|SETUP|*|*|*|*|*|*|*",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 10:00:00.002|CC|SETUP|||||||",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 10:00:00.003|CC|RELEASE|1001|0|00000000000000000000000000000000|0|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 10:00:00.004|CC|RELEASE|0|0|00000000000000000000000000000001|10000000000000000000000000000000|0",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 10:00:00.005|CC|SETUP|2000|1000|00550101| 5550101 |NULL|ABCDEF|ann",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 10:00:00.006|CC|SETUP|1001|1001|+15550100|+15550101|+15550101|0123456789abcdef0123456789abcdef|fedcba9876543210fedcba9876543210",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 10:00:00.007|CC|REDIRECTRES|Recording|1|1001|1001|2|",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 10:00:00.008|CC|REDIRECTRES|*|*|0|0|*|",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 10:00:00.009|CC|RELEASE|9223372036854775807|9223372036854775808|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 10:00:00.010|CC|SETUP|12a|99999999999999999999|+15550100|5550101|5550101|0123456789abcdef0123456789abcdef|*",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 10:00:00.011|CC|REJECT|-1|١٢|+15550100|5550101|5550101|0123456789abcdef0123456789abcdef|*|abc",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 10:00:00.012|CC|REDIRECTREQ|Recording|1|abc|+15550100|+15550102|2|",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 10:00:00.013|MRM|REQ|ANN|NULL|0|*",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 10:00:00.014|CC|SETUP|1001|1002|+1555ÜBUNG|日本語|😀|0123456789abcdef0123456789abcdef|*",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 10:00:00.015|SIPL|0|TCP|IN|192.0.2.141|5060|CSFÜBUNG-日本|192.0.2.13|52388|*|x|abc@192.0.2.13^*^*|INVITE",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 10:00:00.016|CC|SETUP|1001|1002|+15550100|5550101|5550101|0123456789abcdef0123456789abcdef|*"
+        },
+        {
+            "message": "2026/12/31 23:59:59.999|CC|SETUP|*|*|*|*|*|*|*",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            }
+        }
+    ]
+}

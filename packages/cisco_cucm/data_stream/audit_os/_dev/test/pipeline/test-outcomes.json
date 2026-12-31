@@ -1,0 +1,169 @@
+{
+    "events": [
+        {
+            "message": "type=USER_LOGIN msg=audit(1763114400.123:101): pid=1234 uid=0 auid=1000 ses=5 msg='op=login acct=\"admin\" exe=\"/usr/sbin/sshd\" hostname=? addr=192.0.2.10 terminal=ssh res=success'",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=USER_LOGIN msg=audit(1763114401.456:102): pid=1235 uid=0 auid=4294967295 ses=4294967295 msg='op=login acct=\"invented\" exe=\"/usr/sbin/sshd\" hostname=? addr=198.51.100.7 terminal=ssh res=failed'",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=SYSCALL msg=audit(1763114402.001:103): arch=c000003e syscall=2 success=yes exit=3 items=1 ppid=1 pid=2 auid=1000 uid=0 comm=\"cat\" exe=\"/usr/bin/cat\" key=(null)",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=SYSCALL msg=audit(1763114402.001:104): arch=c000003e syscall=2 success=no exit=3 items=1 ppid=1 pid=2 auid=1000 uid=0 comm=\"cat\" exe=\"/usr/bin/cat\" key=(null)",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=CONFIG_CHANGE msg=audit(1763114403.001:105): auid=1000 ses=5 op=add_rule key=\"audit-rule\" list=4 res=1",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=CONFIG_CHANGE msg=audit(1763114403.001:106): auid=1000 ses=5 op=add_rule key=\"audit-rule\" list=4 res=0",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=SYSCALL msg=audit(1763114402.001:107): arch=c000003e syscall=2 success=maybe exit=3 items=1 ppid=1 pid=2 auid=1000 uid=0 comm=\"cat\" exe=\"/usr/bin/cat\" key=(null)",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=SYSCALL msg=audit(1763114402.001:108): arch=c000003e syscall=2 success=Yes exit=3 items=1 ppid=1 pid=2 auid=1000 uid=0 comm=\"cat\" exe=\"/usr/bin/cat\" key=(null)",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=CONFIG_CHANGE msg=audit(1763114403.001:109): auid=1000 ses=5 op=add_rule key=\"audit-rule\" list=4 res=2",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=USER_AUTH msg=audit(1763114400.123:110): pid=3 res=failed msg='op=auth acct=\"x\"'",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=USER_AUTH msg=audit(1763114400.123:111): pid=3 res=failed msg='op=auth res=success'",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=USER_AUTH msg=audit(1763114400.123:112): success=no msg='op=auth res=success'",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=USER_AUTH msg=audit(1763114400.123:113): success=yes res=0 msg='op=auth'",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=USER_AUTH msg=audit(1763114400.123:114): pid=3 msg='op=auth res=Success'",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=USER_AUTH msg=audit(1763114400.123:115): pid=3 msg='op=auth res=\"failed\"'",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        }
+    ]
+}

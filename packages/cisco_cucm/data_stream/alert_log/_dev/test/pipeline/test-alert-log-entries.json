@@ -1,0 +1,148 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "CriticalServiceDown",
+                        "timestamp": "1700000420782",
+                        "severity": "2",
+                        "node": "cucm-pub",
+                        "description": " Service operational status is DOWN. Service Name:Example Service Node:cucm-pub ",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "LowAvailableVirtualMemory",
+                        "timestamp": "1700000000000",
+                        "severity": "0",
+                        "node": "cucm-sub1",
+                        "description": "\n\t  Two  inner  spaces kept \r\n",
+                        "sent_to": "admin@example.com",
+                        "group_id": "CallManager"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "WhitespaceOnly",
+                        "timestamp": "1700000000001",
+                        "severity": "3",
+                        "node": "cucm-pub",
+                        "description": "   \t ",
+                        "sent_to": "",
+                        "group_id": "System"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "EmptyDescription",
+                        "timestamp": "1700000000002",
+                        "severity": "-1",
+                        "node": "cucm-pub",
+                        "description": "",
+                        "sent_to": "",
+                        "group_id": ""
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "LargestSeverity",
+                        "timestamp": "1700000000003",
+                        "severity": "9223372036854775807",
+                        "node": "cucm-pub"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "Unicode",
+                        "timestamp": "1700000000004",
+                        "severity": "1",
+                        "node": "cucm-sub1",
+                        "description": " Dienst Störung 山田 😀 "
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "fallback"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "OnlyNameAndTime",
+                        "timestamp": "253402300799999"
+                    }
+                }
+            }
+        }
+    ]
+}

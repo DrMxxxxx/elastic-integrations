@@ -1,0 +1,328 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-18T12:00:00.000Z",
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>25: : ccm: x7: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>25: : ccm: x7: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+            "tags": [
+                "preserve_original_event",
+                "cucm_syslog_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T12:00:00.000Z",
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>25: : ccm: 7x: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>25: : ccm: 7x: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+            "tags": [
+                "preserve_original_event",
+                "cucm_syslog_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T12:00:00.000Z",
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>25: ccm: 7: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>25: ccm: 7: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+            "tags": [
+                "preserve_original_event",
+                "cucm_syslog_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T12:00:00.000Z",
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>25: : ccm: 7: cucm1.example.com: garbage %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>25: : ccm: 7: cucm1.example.com: garbage %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+            "tags": [
+                "preserve_original_event",
+                "cucm_syslog_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T12:00:00.000Z",
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>25: : ccm: 7: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC : no cisco tag here",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>25: : ccm: 7: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC : no cisco tag here",
+            "tags": [
+                "preserve_original_event",
+                "cucm_syslog_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T12:00:00.000Z",
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>25: : ccm: 7: my host: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>25: : ccm: 7: my host: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+            "tags": [
+                "preserve_original_event",
+                "cucm_syslog_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T12:00:00.000Z",
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>25: : my tag: 7: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>25: : my tag: 7: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+            "tags": [
+                "preserve_original_event",
+                "cucm_syslog_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T12:00:00.000Z",
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>25: : ccm: 7: : Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>25: : ccm: 7: : Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+            "tags": [
+                "preserve_original_event",
+                "cucm_syslog_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T12:00:00.000Z",
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>25: : ccm: : cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>25: : ccm: : cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+            "tags": [
+                "preserve_original_event",
+                "cucm_syslog_layout_unknown"
+            ]
+        }
+    ]
+}

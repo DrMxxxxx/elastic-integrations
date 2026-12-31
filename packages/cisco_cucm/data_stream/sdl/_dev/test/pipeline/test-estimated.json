@@ -1,0 +1,276 @@
+{
+    "events": [
+        {
+            "message": "00001234.001 |13:00:01.123 |AppInfo  |case est_no_stamp",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.002 |13:00:01.123 |AppInfo  |case est_no_path",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "00001234.003 |13:00:01.123 |AppInfo  |case est_incomplete_stamp",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h20190314T0850.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.004 |13:00:01.123 |AppInfo  |case est_incomplete_stamp_at_end",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt.gz~h20190314T085030400+00"
+                }
+            }
+        },
+        {
+            "message": "00001234.005 |13:00:01.123 |AppInfo  |case est_marker_only",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.006 |13:00:01.123 |AppInfo  |case est_invalid_month_13",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h20191314T085030400+0000.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.007 |13:00:01.123 |AppInfo  |case est_invalid_feb_30",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h20190230T085030400+0000.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.008 |13:00:01.123 |AppInfo  |case est_invalid_feb_29_non_leap",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h20190229T085030400+0000.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.009 |13:00:01.123 |AppInfo  |case est_invalid_hour_25",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h20190314T255030400+0000.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.010 |13:00:01.123 |AppInfo  |case est_invalid_offset_1401",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h20190314T085030400+1401.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.011 |13:00:01.123 |AppInfo  |case est_invalid_offset_minutes_60",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h20190314T085030400+0160.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.012 |13:00:01.123 |AppInfo  |case est_invalid_sign",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h20190314T085030400*0000.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.013 |13:00:01.123 |AppInfo  |case est_invalid_separator",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h20190314x085030400+0000.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.014 |13:00:01.123 |AppInfo  |case est_invalid_letter_in_date",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h2019031aT085030400+0000.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.015 |13:00:01.123 |AppInfo  |case est_incoming_timezone_not_read",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "timezone": "Europe/Berlin"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.016 |13:00:01.123 |AppInfo  |case est_tag_kept",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt.gz"
+                }
+            },
+            "tags": [
+                "forwarded"
+            ]
+        },
+        {
+            "message": "00001234.017 |13:00:01.123 |AppInfo  |case est_no_path_tag_kept",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "tags": [
+                "forwarded"
+            ]
+        },
+        {
+            "message": "00001234.018 |00:00:00.000 |AppInfo  |case est_window_minus_12h_exact",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.019 |00:00:00.000 |AppInfo  |case est_window_minus_12h_plus_1ms",
+            "event": {
+                "created": "2026-11-07T12:00:00.001Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.020 |12:00:00.000 |AppInfo  |case est_window_plus_12h_exact",
+            "event": {
+                "created": "2026-11-07T00:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.021 |12:00:00.001 |AppInfo  |case est_window_plus_12h_plus_1ms",
+            "event": {
+                "created": "2026-11-07T00:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.022 |00:00:10.000 |AppInfo  |case est_midnight_forward",
+            "event": {
+                "created": "2026-11-07T23:00:30.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.023 |23:00:00.000 |AppInfo  |case est_midnight_backward",
+            "event": {
+                "created": "2026-11-07T00:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.024 |08:59:25.000 |AppInfo  |case est_replay_without_stamp_uses_created",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.025 |00:10:00.000 |AppInfo  |case est_year_end",
+            "event": {
+                "created": "2026-12-31T23:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt.gz"
+                }
+            }
+        }
+    ]
+}

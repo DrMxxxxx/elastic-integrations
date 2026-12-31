@@ -1,0 +1,18 @@
+{
+    "attributes": {
+        "allowHidden": false,
+        "fieldAttrs": "{\"@timestamp\":{\"customLabel\":\"Time\"},\"cisco_cucm.node\":{\"customLabel\":\"Node\"},\"network.direction\":{\"customLabel\":\"Direction\"},\"source.ip\":{\"customLabel\":\"Source IP\"},\"destination.ip\":{\"customLabel\":\"Destination IP\"},\"cisco_cucm.sip.method\":{\"customLabel\":\"Method\"},\"cisco_cucm.sip.status_code\":{\"customLabel\":\"SIP code\"},\"cisco_cucm.sip.cseq_number\":{\"customLabel\":\"CSeq\"},\"cisco_cucm.sip.from_tag\":{\"customLabel\":\"From tag\"},\"cisco_cucm.sip.call_id\":{\"customLabel\":\"SIP Call-ID\"}}",
+        "fieldFormatMap": "{\"cisco_cucm.call_identifier\":{\"id\":\"number\",\"params\":{\"pattern\":\"0\"}},\"@timestamp\":{\"id\":\"date\",\"params\":{\"pattern\":\"YYYY-MM-DD HH:mm:ss.SSS\"}}}",
+        "fields": "[]",
+        "name": "CUCM SIP",
+        "runtimeFieldMap": "{}",
+        "sourceFilters": "[]",
+        "timeFieldName": "@timestamp",
+        "title": "logs-cisco_cucm.sip-*"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "id": "cisco_cucm-logs-sip",
+    "references": [],
+    "type": "index-pattern",
+    "typeMigrationVersion": "8.0.0"
+}

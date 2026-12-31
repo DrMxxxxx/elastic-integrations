@@ -1,0 +1,136 @@
+{
+    "events": [
+        {
+            "message": "09:59:59.000 |LogMessage UserID : admin  ClientAddress : 192.0.2.10  Severity : 6  EventType : UserLoggedOut  ResourceAccessed: CUCMAdmin  EventStatus : Success  CompulsoryEvent : No  AuditCategory : AdministrativeEvent  ComponentID : Cisco CUCM Administration  CorrelationID : c-1  AuditDetails : User admin logged out  App ID: Cisco Tomcat  Cluster ID: lab-cluster  Node ID: cucm1",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            }
+        },
+        {
+            "message": "10:00:00.000 |LogMessage UserID : admin  ClientAddress : 192.0.2.10  Severity : 6  EventType : UserLoggedOut  ResourceAccessed: CUCMAdmin  EventStatus : Success  CompulsoryEvent : No  AuditCategory : AdministrativeEvent  ComponentID : Cisco CUCM Administration  CorrelationID : c-1  AuditDetails : User admin logged out  App ID: Cisco Tomcat  Cluster ID: lab-cluster  Node ID: cucm1",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            }
+        },
+        {
+            "message": "11:00:00.000 |LogMessage UserID : admin  ClientAddress : 192.0.2.10  Severity : 6  EventType : UserLoggedOut  ResourceAccessed: CUCMAdmin  EventStatus : Success  CompulsoryEvent : No  AuditCategory : AdministrativeEvent  ComponentID : Cisco CUCM Administration  CorrelationID : c-1  AuditDetails : User admin logged out  App ID: Cisco Tomcat  Cluster ID: lab-cluster  Node ID: cucm1",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            }
+        },
+        {
+            "message": "11:00:00.001 |LogMessage UserID : admin  ClientAddress : 192.0.2.10  Severity : 6  EventType : UserLoggedOut  ResourceAccessed: CUCMAdmin  EventStatus : Success  CompulsoryEvent : No  AuditCategory : AdministrativeEvent  ComponentID : Cisco CUCM Administration  CorrelationID : c-1  AuditDetails : User admin logged out  App ID: Cisco Tomcat  Cluster ID: lab-cluster  Node ID: cucm1",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            }
+        },
+        {
+            "message": "23:50:00.000 |LogMessage UserID : admin  ClientAddress : 192.0.2.10  Severity : 6  EventType : UserLoggedOut  ResourceAccessed: CUCMAdmin  EventStatus : Success  CompulsoryEvent : No  AuditCategory : AdministrativeEvent  ComponentID : Cisco CUCM Administration  CorrelationID : c-1  AuditDetails : User admin logged out  App ID: Cisco Tomcat  Cluster ID: lab-cluster  Node ID: cucm1",
+            "event": {
+                "created": "2026-11-14T00:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            }
+        },
+        {
+            "message": "00:05:00.000 |LogMessage UserID : admin  ClientAddress : 192.0.2.10  Severity : 6  EventType : UserLoggedOut  ResourceAccessed: CUCMAdmin  EventStatus : Success  CompulsoryEvent : No  AuditCategory : AdministrativeEvent  ComponentID : Cisco CUCM Administration  CorrelationID : c-1  AuditDetails : User admin logged out  App ID: Cisco Tomcat  Cluster ID: lab-cluster  Node ID: cucm1",
+            "event": {
+                "created": "2026-11-15T00:10:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            }
+        },
+        {
+            "message": "23:50:00.000 |LogMessage UserID : admin  ClientAddress : 192.0.2.10  Severity : 6  EventType : UserLoggedOut  ResourceAccessed: CUCMAdmin  EventStatus : Success  CompulsoryEvent : No  AuditCategory : AdministrativeEvent  ComponentID : Cisco CUCM Administration  CorrelationID : c-1  AuditDetails : User admin logged out  App ID: Cisco Tomcat  Cluster ID: lab-cluster  Node ID: cucm1",
+            "event": {
+                "created": "2026-11-15T00:10:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            }
+        },
+        {
+            "message": "23:58:00.000 |LogMessage UserID : admin  ClientAddress : 192.0.2.10  Severity : 6  EventType : UserLoggedOut  ResourceAccessed: CUCMAdmin  EventStatus : Success  CompulsoryEvent : No  AuditCategory : AdministrativeEvent  ComponentID : Cisco CUCM Administration  CorrelationID : c-1  AuditDetails : User admin logged out  App ID: Cisco Tomcat  Cluster ID: lab-cluster  Node ID: cucm1",
+            "event": {
+                "created": "2027-01-01T00:20:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            }
+        },
+        {
+            "message": "23:50:00.000 |LogMessage UserID : admin  ClientAddress : 192.0.2.10  Severity : 6  EventType : UserLoggedOut  ResourceAccessed: CUCMAdmin  EventStatus : Success  CompulsoryEvent : No  AuditCategory : AdministrativeEvent  ComponentID : Cisco CUCM Administration  CorrelationID : c-1  AuditDetails : User admin logged out  App ID: Cisco Tomcat  Cluster ID: lab-cluster  Node ID: cucm1",
+            "event": {
+                "created": "2028-03-01T00:10:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            }
+        },
+        {
+            "message": "00:10:00.000 |LogMessage UserID : admin  ClientAddress : 192.0.2.10  Severity : 6  EventType : UserLoggedOut  ResourceAccessed: CUCMAdmin  EventStatus : Success  CompulsoryEvent : No  AuditCategory : AdministrativeEvent  ComponentID : Cisco CUCM Administration  CorrelationID : c-1  AuditDetails : User admin logged out  App ID: Cisco Tomcat  Cluster ID: lab-cluster  Node ID: cucm1",
+            "event": {
+                "created": "2026-11-14T23:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            }
+        },
+        {
+            "message": "00:40:00.000 |LogMessage UserID : admin  ClientAddress : 192.0.2.10  Severity : 6  EventType : UserLoggedOut  ResourceAccessed: CUCMAdmin  EventStatus : Success  CompulsoryEvent : No  AuditCategory : AdministrativeEvent  ComponentID : Cisco CUCM Administration  CorrelationID : c-1  AuditDetails : User admin logged out  App ID: Cisco Tomcat  Cluster ID: lab-cluster  Node ID: cucm1",
+            "event": {
+                "created": "2026-11-14T23:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            }
+        },
+        {
+            "message": "00:30:00.001 |LogMessage UserID : admin  ClientAddress : 192.0.2.10  Severity : 6  EventType : UserLoggedOut  ResourceAccessed: CUCMAdmin  EventStatus : Success  CompulsoryEvent : No  AuditCategory : AdministrativeEvent  ComponentID : Cisco CUCM Administration  CorrelationID : c-1  AuditDetails : User admin logged out  App ID: Cisco Tomcat  Cluster ID: lab-cluster  Node ID: cucm1",
+            "event": {
+                "created": "2026-11-14T23:30:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            }
+        }
+    ]
+}

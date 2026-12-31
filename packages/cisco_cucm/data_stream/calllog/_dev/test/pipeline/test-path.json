@@ -1,0 +1,44 @@
+{
+    "events": [
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001~1a2b3c4d.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.002|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1.example.com/CiscoCallManager/2026-11-14/calllogs_00000002.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.003|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm2/CiscoCallManager/2026-11-14/sub/dir/calllogs_00000003.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.004|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/var/data/logs/east/cucm3/CiscoCallManager/2026-11-14/calllogs_00000004.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.005|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000005.txt"
+                }
+            }
+        }
+    ]
+}

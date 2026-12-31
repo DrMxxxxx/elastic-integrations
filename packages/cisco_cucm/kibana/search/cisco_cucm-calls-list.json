@@ -1,0 +1,87 @@
+{
+    "attributes": {
+        "description": "One row per call with its devices, status, cause code and text and call quality grade, and a link to the Call Detail page.",
+        "tabs": [
+            {
+                "attributes": {
+                    "columns": [
+                        "@timestamp",
+                        "cucm_call_link",
+                        "cisco_cucm.call.calling",
+                        "cisco_cucm.call.original_called",
+                        "cisco_cucm.call.final_called",
+                        "cisco_cucm.call.orig_device",
+                        "cisco_cucm.call.dest_device",
+                        "cisco_cucm.call.duration",
+                        "cisco_cucm.call.status",
+                        "cisco_cucm.call.cause",
+                        "cisco_cucm.call.grade",
+                        "cisco_cucm.call.cause_text"
+                    ],
+                    "grid": {
+                        "columns": {
+                            "@timestamp": {
+                                "width": 150
+                            },
+                            "cisco_cucm.call.calling": {
+                                "width": 90
+                            },
+                            "cisco_cucm.call.cause": {
+                                "width": 70
+                            },
+                            "cisco_cucm.call.dest_device": {
+                                "width": 120
+                            },
+                            "cisco_cucm.call.duration": {
+                                "width": 80
+                            },
+                            "cisco_cucm.call.final_called": {
+                                "width": 90
+                            },
+                            "cisco_cucm.call.grade": {
+                                "width": 90
+                            },
+                            "cisco_cucm.call.orig_device": {
+                                "width": 120
+                            },
+                            "cisco_cucm.call.original_called": {
+                                "width": 90
+                            },
+                            "cisco_cucm.call.status": {
+                                "width": 90
+                            },
+                            "cucm_call_link": {
+                                "width": 90
+                            }
+                        }
+                    },
+                    "hideChart": true,
+                    "isTextBasedQuery": false,
+                    "kibanaSavedObjectMeta": {
+                        "searchSourceJSON": "{\"query\": {\"query\": \"\", \"language\": \"kuery\"}, \"filter\": [], \"indexRefName\": \"kibanaSavedObjectMeta.searchSourceJSON.index\"}"
+                    },
+                    "sort": [
+                        [
+                            "@timestamp",
+                            "desc"
+                        ]
+                    ]
+                },
+                "id": "4dc82b16-0976-5b06-be09-8edcf036db68",
+                "label": "Untitled"
+            }
+        ],
+        "title": "[Logs Cisco CUCM] Call list"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "id": "cisco_cucm-calls-list",
+    "references": [
+        {
+            "id": "cisco_cucm-logs-call",
+            "name": "kibanaSavedObjectMeta.searchSourceJSON.index",
+            "type": "index-pattern"
+        }
+    ],
+    "type": "search",
+    "typeMigrationVersion": "10.13.0"
+}

@@ -1,0 +1,147 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T12:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "CoreDumpFileFound",
+                        "display_name": "CoreDumpFileFound",
+                        "group": "System",
+                        "triggered": "1",
+                        "within_safe_range": "0",
+                        "enabled": "1",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "1700000100000",
+                        "detail": "  At Thu Dec 03 08:03:52 CET 2026 on node , the following CoreDumpFileFound events generated: \nTotalCoresFound : 1\nAppID : Cisco Log Partition Monitoring Tool\nClusterID : \nNodeID : cucm2.example.com\n TimeStamp : Thu Dec 03 08:02:59 CET 2026  \n"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T12:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "Example Service:EXAMPLECATALOG:ExampleAlarm",
+                        "display_name": "Example Service:EXAMPLECATALOG:ExampleAlarm",
+                        "group": "System",
+                        "triggered": "1",
+                        "within_safe_range": "0",
+                        "enabled": "1",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "1700000100000",
+                        "detail": "Cluster-wide alert text.\nAppID : Example Tool\nClusterID : example-cluster\n"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T12:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "EmptyDetailAlert",
+                        "display_name": "EmptyDetailAlert",
+                        "group": "System",
+                        "triggered": "1",
+                        "within_safe_range": "0",
+                        "enabled": "1",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "1700000100000",
+                        "detail": ""
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T12:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "CriticalServiceDown",
+                        "display_name": "CriticalServiceDown",
+                        "group": "System",
+                        "triggered": "1",
+                        "within_safe_range": "0",
+                        "enabled": "1",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "1700000100000",
+                        "detail": "Service down.\nNodeID : cucm-sub1.example.com\nNodeID : cucm-sub2.example.com\n"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T12:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "LowAvailableVirtualMemory",
+                        "display_name": "LowAvailableVirtualMemory",
+                        "group": "System",
+                        "triggered": "1",
+                        "within_safe_range": "0",
+                        "enabled": "1",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "1700000100000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T12:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "EmptyNodeLine",
+                        "display_name": "EmptyNodeLine",
+                        "group": "System",
+                        "triggered": "1",
+                        "within_safe_range": "0",
+                        "enabled": "1",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "1700000100000",
+                        "detail": "Text.\nNodeID : \n TimeStamp : Thu Dec 03 08:02:59 CET 2026\n"
+                    }
+                }
+            }
+        }
+    ]
+}

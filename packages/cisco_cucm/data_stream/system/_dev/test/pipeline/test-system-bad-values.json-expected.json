@@ -1,0 +1,241 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-1",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "object": "Cisco CallManager"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.system.call.active"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-2",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "object": "Cisco CallManager"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.system.call.active",
+                    "cisco_cucm.system.call.attempted",
+                    "cisco_cucm.system.call.completed",
+                    "cisco_cucm.system.device.registered_phones"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-3",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "object": "Cisco CallManager"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.system.call.active",
+                    "cisco_cucm.system.call.attempted",
+                    "cisco_cucm.system.call.completed"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-4",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "memory": {
+                        "vm_used": {
+                            "pct": 0.12
+                        }
+                    },
+                    "object": "Memory"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.system.memory.used.pct"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-5",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "memory": {
+                        "used": {
+                            "pct": 0.5
+                        }
+                    },
+                    "object": "Memory"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.system.Memory.% Swap Used"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-6",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "instance": "example",
+                    "object": "Process"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.system.Process.% CPU Time"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-7",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "instance": "_Total",
+                    "object": "Processor"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.system.cpu.pct"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "bad-8",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "object": "Memory"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

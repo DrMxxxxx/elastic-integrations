@@ -1,0 +1,42 @@
+title: Device inventory
+type: metrics
+dataset: cisco_cucm.device
+ilm_policy: metrics-cisco_cucm.device-default_policy
+elasticsearch:
+  index_mode: time_series
+streams:
+  - input: cel
+    title: Device inventory
+    description: Read every device of the cluster, with its registration status, from the publisher.
+    template_path: cel.yml.hbs
+    vars:
+      - name: interval
+        type: text
+        title: Interval
+        description: Time between two polls, at least 1m and at most 30m (a value outside this range is rejected with a configuration error). The default is 5m. Every poll stores one document per device, so a short interval multiplies the data, and the reply of a large cluster is tens of MB.
+        multi: false
+        required: true
+        show_user: true
+        default: 5m
+      - name: tags
+        type: text
+        title: Tags
+        description: Tags that the Agent adds to every event of this stream. The tag forwarded makes the Agent leave out the host.name of its own host.
+        multi: true
+        required: false
+        show_user: false
+      - name: processors
+        type: yaml
+        title: Processors
+        description: Agent processors for this stream, a YAML list. They run on the Agent after the processors of the integration and before the ingest pipeline.
+        multi: false
+        required: false
+        show_user: false
+      - name: enable_request_tracer
+        type: bool
+        title: Enable request tracing
+        description: Write every request and reply of this stream to files on the Agent host. For debugging only, because the files can grow large and hold the data of CUCM.
+        multi: false
+        required: false
+        show_user: false
+        default: false

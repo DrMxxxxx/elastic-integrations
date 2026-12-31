@@ -1,0 +1,369 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-10T03:30:00Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 359,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00005000.001",
+                    "signal_number": 5000,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoSDLTrace"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00005000.001 |09:00:00.000 |AppInfo  |case B1_positive_offset_plus_0530",
+                "timezone": "+05:30"
+            },
+            "file": {
+                "name": "SDL001_100_000359.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDL001_100_000359.txt~h20261110T085030400+0530.gz"
+                }
+            },
+            "message": "case B1_positive_offset_plus_0530",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-10T01:00:00Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 360,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00005000.002",
+                    "signal_number": 5000,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoSDLTrace"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00005000.002 |20:00:00.000 |AppInfo  |case B2_negative_offset_minus_0500_head_date_before_folder_date",
+                "timezone": "-05:00"
+            },
+            "file": {
+                "name": "SDL001_100_000360.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDL001_100_000360.txt~h20261109T195030400-0500.gz"
+                }
+            },
+            "message": "case B2_negative_offset_minus_0500_head_date_before_folder_date",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:59:25Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 359,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00005000.003",
+                    "signal_number": 5000,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoSDLTrace"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00005000.003 |08:59:25.000 |AppInfo  |case B3_replayed_file_keeps_its_own_date",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "SDL001_100_000359.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDL001_100_000359.txt~h20190314T085030400+0000.gz"
+                }
+            },
+            "message": "case B3_replayed_file_keeps_its_own_date",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:59:25Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 359,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00005000.004",
+                    "signal_number": 5000,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoSDLTrace"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00005000.004 |08:59:25.000 |AppInfo  |case B4_collision_suffix_after_the_stamp",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "SDL001_100_000359.txt~3fa91c0d.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDL001_100_000359.txt~h20190314T085030400+0000~3fa91c0d.gz"
+                }
+            },
+            "message": "case B4_collision_suffix_after_the_stamp",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:59:25Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "sequence": "00005000.005",
+                    "signal_number": 5000,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoSDLTrace"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00005000.005 |08:59:25.000 |AppInfo  |case B5_name_of_190_bytes_with_stamp",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "SDLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt~h20190314T085030400+0000.gz"
+                }
+            },
+            "message": "case B5_name_of_190_bytes_with_stamp",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-10T09:00:00Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "sequence": "00005000.006",
+                    "signal_number": 5000,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoSDLTrace"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00005000.006 |09:00:00.000 |AppInfo  |case B6_no_stamp_name_of_166_bytes"
+            },
+            "file": {
+                "name": "SDLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt.gz"
+                }
+            },
+            "message": "case B6_no_stamp_name_of_166_bytes",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-10T09:00:00Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "sequence": "00005000.007",
+                    "signal_number": 5000,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoTomcat"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00005000.007 |09:00:00.000 |AppInfo  |case B7_no_stamp_catalina_out"
+            },
+            "file": {
+                "name": "catalina.out"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoTomcat/2026-11-10/catalina.out"
+                }
+            },
+            "message": "case B7_no_stamp_catalina_out",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-10T09:00:00Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "sequence": "00005000.008",
+                    "signal_number": 5000,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoTomcat"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00005000.008 |09:00:00.000 |AppInfo  |case B8_no_stamp_suffix_before_last_extension"
+            },
+            "file": {
+                "name": "catalina~7be0d412.out"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoTomcat/2026-11-10/catalina~7be0d412.out"
+                }
+            },
+            "message": "case B8_no_stamp_suffix_before_last_extension",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-10T09:00:00Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 361,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00005000.009",
+                    "signal_number": 5000,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoSDLTrace"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00005000.009 |09:00:00.000 |AppInfo  |case B9_no_stamp_sdl_file_without_valid_head"
+            },
+            "file": {
+                "name": "SDL001_100_000361.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDL001_100_000361.txt.gz"
+                }
+            },
+            "message": "case B9_no_stamp_sdl_file_without_valid_head",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:59:25Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "sequence": "00005000.010",
+                    "signal_number": 5000,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoSDLTrace"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00005000.010 |08:59:25.000 |AppInfo  |case B10_name_without_extension_stamp_at_the_end",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "SDLfile"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoSDLTrace/2026-11-10/SDLfile~h20190314T085030400+0000"
+                }
+            },
+            "message": "case B10_name_without_extension_stamp_at_the_end",
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

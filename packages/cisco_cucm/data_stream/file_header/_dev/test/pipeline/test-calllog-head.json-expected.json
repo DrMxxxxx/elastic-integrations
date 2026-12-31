@@ -1,0 +1,730 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+01:00"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+01:00,Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+01:00"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+01:00",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+00:00"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+00:00",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "-05:30"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:-05:30,Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+01:00"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC: +01:00 ,Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+01:00"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+01:00,FileNumber: 7,TraceVer: 3.0,AppVersion: memlog=12,AppStartTime: 2019/03/14 08:00:00",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+02:00"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "x 2019/03/14 08:50:30.400 |FileHead |UTC:+02:00",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+01:00"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+1:0,Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "-05:30"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:-5:30,Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+10:00"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+10:0,Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+00:00"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+0:0,Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "-00:00"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:-0:0,Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+01:00"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+1:00,Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+01:00"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+01:0,Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+01:05"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+1:05,Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+05:05"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+5:5,Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+09:45"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+9:45",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+25:61"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+25:61,Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+99:99"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+99:99",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+01:00"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+1:0 ,Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "+01:00"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC:+1:0, Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2019-03-14T08:50:30.400Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "file_header": {
+                    "kind": "calllog",
+                    "time": "2019-03-14T08:50:30.400Z",
+                    "utc_offset": "-05:30"
+                },
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+00:00"
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2019-03-14/calllogs_00000001.txt"
+                }
+            },
+            "message": "2019/03/14 08:50:30.400 |FileHead |UTC: -5:30 , Date: 2019/03/14,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

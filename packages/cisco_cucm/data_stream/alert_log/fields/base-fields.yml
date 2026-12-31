@@ -1,0 +1,20 @@
+- external: ecs
+  name: data_stream.type
+  type: constant_keyword
+- external: ecs
+  name: data_stream.dataset
+  type: constant_keyword
+- external: ecs
+  name: data_stream.namespace
+  type: constant_keyword
+- external: ecs
+  name: event.module
+  type: constant_keyword
+  value: cisco_cucm
+- external: ecs
+  name: event.dataset
+  type: constant_keyword
+  value: cisco_cucm.alert_log
+- external: ecs
+  name: '@timestamp'
+  description: Time of the alert, from the entry of the alert log. An error event has the time of the poll.

@@ -1,0 +1,42 @@
+00123456.001 |09:30:00.250 |FileHead |UTC:+01:00,Date: 2026/01/15,FileNumber: 123,TraceVer: 3.0,AppVersion: cisco ccm 15.0.1.12900-234 memlog=4096,AppStartTime: 2026/01/15 08:00:00,HostName: cucm-pub.example.com
+00123456.002 |09:30:01.100 |SdlSig |SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:
+[1,NET]
+INVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0
+Via: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa
+From: <sip:+15555550101@192.0.2.20>;tag=1
+To: <sip:+15555550100@192.0.2.10>
+Call-ID: abc@192.0.2.20
+CSeq: 101 INVITE
+User-Agent: Example/1.0
+Content-Type: application/sdp
+Content-Length: 12
+
+v=0
+o=- 1 1
+00123456.003 |09:30:01.200 |SdlSig |//SIP/SIPUdp/wait_SdlSPISignal: Outgoing SIP UDP message to 192.0.2.30:[5060]:
+[2,NET]
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP 192.0.2.10:5060
+From: <sip:a@example.invalid>;tag=1
+To: <sip:b@example.invalid>;tag=2
+Call-ID: def@192.0.2.20
+CSeq: 102 BYE
+P-RTP-Stat: PS=10,OS=1600,PR=9,OR=1440,PL=1,JI=2,LA=3,DU=4
+Content-Length: 0
+00123456.004 |09:30:01.300 |AppInfo |Digit analysis: analysis results
+|PretransformCallingPartyNumber=15555550101
+|CallingPartyNumber=15555550101
+|DialingPartition=PT_Lab
+|DialingPattern=5555XXX
+|FullyQualifiedCalledPartyNumber=5555100
+|DialingPatternRegularExpression=(5555[0-9][0-9][0-9])
+|DialingWhere=
+|PotentialMatches=NoPotentialMatchesExist
+|PretransformDigitString=5555100
+|CollectedDigits=5555100
+|UnconsumedDigits=
+|RouteBlockFlag=RouteThisPattern
+|VoiceMailbox=
+00123456.005 |09:30:02.400 |AppInfo |EnvProcessCdr::write CDR record (cdr)1,2,12345,16777216,1793966400,,,,"15555550101",,,,,,,,,,,,,,,,,,,,,"5555100","5555100",,,,,,,,,,,,,,,,,0,1793966460,,"00000000-0000-0000-0000-000000000001",,,,,60,"SEP000000000001","SEP000000000002",,,,,,,,,,,,,,,,,,,,,,,"192.0.2.20","192.0.2.21",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,,,,,,,,,,
+00123456.006 |09:30:02.500 |AppInfo |EnvProcessCdr::write CMR record 2,2,12345,1,"5555100",16777216,1793966460,10,1600,9,1440,1,2,3,"00000000-0000-0000-0000-000000000002",,,"SEP000000000001","MLQK=4.5000;MLQKav=4.4000;ICR=0.0000;CS=0;Ver=0.90",60,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+00123456.007 |09:30:03.000 |AppInfo |synthetic internal record

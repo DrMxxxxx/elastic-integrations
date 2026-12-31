@@ -1,0 +1,267 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "cucm-pub",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "cpu": {
+                        "pct": 0.37
+                    },
+                    "instance": "_Total",
+                    "object": "Processor"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "cucm-pub",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "memory": {
+                        "used": {
+                            "pct": 0.88
+                        },
+                        "vm_used": {
+                            "pct": 0.12
+                        }
+                    },
+                    "object": "Memory"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "cucm-pub",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "instance": "Active",
+                    "object": "Partition",
+                    "partition": {
+                        "used": {
+                            "pct": 0.63
+                        }
+                    }
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "cucm-pub",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "call": {
+                        "active": 4,
+                        "attempted": 910,
+                        "completed": 900
+                    },
+                    "device": {
+                        "registered_other": 35,
+                        "registered_phones": 120
+                    },
+                    "object": "Cisco CallManager"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "cucm-sub1",
+                "perfmon": {
+                    "server": "fallback"
+                },
+                "system": {
+                    "instance": "TrunkToExample",
+                    "object": "Cisco SIP",
+                    "trunk": {
+                        "calls_active": 7
+                    }
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "cucm-pub",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "db": {
+                        "replicate_state": 2
+                    },
+                    "instance": "ReplicateCount",
+                    "object": "Number of Replicates Created and State of Replication"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "cucm-pub",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "cpu": {
+                        "pct": 0.0
+                    },
+                    "instance": "0",
+                    "object": "Processor"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "cucm-pub",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "cpu": {
+                        "pct": 1.0
+                    },
+                    "instance": "1",
+                    "object": "Processor"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "cucm-sub2",
+                "perfmon": {
+                    "server": "publisher"
+                },
+                "system": {
+                    "call": {
+                        "active": -1,
+                        "attempted": 999999999999999999
+                    },
+                    "object": "Cisco CallManager"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

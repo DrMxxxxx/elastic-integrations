@@ -1,0 +1,929 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-14T12:00:00.001Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFEXAMPLE",
+                    "message_index": 1,
+                    "process_reference": "1,100,251,92.30^192.0.2.13^*",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sip": {
+                    "call_id": "k@192.0.2.13",
+                    "method": "INVITE"
+                },
+                "unconverted_fields": [
+                    "source.ip"
+                ]
+            },
+            "destination": {
+                "ip": "192.0.2.141",
+                "port": 5060
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 12:00:00.001|SIPL|0|TCP|IN|192.0.2.141|5060|CSFEXAMPLE|198.51.100.999|52388|1,100,251,92.30^192.0.2.13^*|1|k@192.0.2.13^*^*|INVITE",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.141"
+                ]
+            },
+            "source": {
+                "port": 52388
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T12:00:00.002Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFEXAMPLE",
+                    "message_index": 2,
+                    "process_reference": "1,100,251,92.30^192.0.2.13^*",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sip": {
+                    "call_id": "k@192.0.2.13",
+                    "method": "INVITE"
+                },
+                "unconverted_fields": [
+                    "destination.ip"
+                ]
+            },
+            "destination": {
+                "port": 5061
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 12:00:00.002|SIPL|0|TCP|OUT|192.0.2.141|5060|CSFEXAMPLE|host.example.com|5061|1,100,251,92.30^192.0.2.13^*|2|k@192.0.2.13^*^*|INVITE",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "direction": "egress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.141"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.141",
+                "port": 5060
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T12:00:00.003Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFEXAMPLE",
+                    "message_index": 3,
+                    "process_reference": "1,100,251,92.30^192.0.2.13^*",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sip": {
+                    "call_id": "k@192.0.2.13",
+                    "method": "INVITE"
+                },
+                "unconverted_fields": [
+                    "source.ip",
+                    "destination.ip"
+                ]
+            },
+            "destination": {},
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 12:00:00.003|SIPL|0|TCP|IN|192.0.2.300|*|CSFEXAMPLE|not-an-ip|*|1,100,251,92.30^192.0.2.13^*|3|k@192.0.2.13^*^*|INVITE",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "source": {},
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T12:00:00.004Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFEXAMPLE",
+                    "message_index": 4,
+                    "process_reference": "1,100,251,92.30^192.0.2.13^*",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sip": {
+                    "call_id": "k@192.0.2.13",
+                    "method": "INVITE"
+                },
+                "unconverted_fields": [
+                    "source.port"
+                ]
+            },
+            "destination": {
+                "ip": "192.0.2.141",
+                "port": 65535
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 12:00:00.004|SIPL|0|TCP|IN|192.0.2.141|65535|CSFEXAMPLE|192.0.2.13|65536|1,100,251,92.30^192.0.2.13^*|4|k@192.0.2.13^*^*|INVITE",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.13",
+                    "192.0.2.141"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.13"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T12:00:00.005Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFEXAMPLE",
+                    "message_index": 5,
+                    "process_reference": "1,100,251,92.30^192.0.2.13^*",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sip": {
+                    "call_id": "k@192.0.2.13",
+                    "method": "INVITE"
+                },
+                "unconverted_fields": [
+                    "source.port"
+                ]
+            },
+            "destination": {
+                "ip": "192.0.2.13",
+                "port": 0
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 12:00:00.005|SIPL|0|TCP|OUT|192.0.2.141|50x|CSFEXAMPLE|192.0.2.13|0|1,100,251,92.30^192.0.2.13^*|5|k@192.0.2.13^*^*|INVITE",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "direction": "egress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.141",
+                    "192.0.2.13"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.141"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T12:00:00.006Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFEXAMPLE",
+                    "message_index": 6,
+                    "process_reference": "1,100,251,92.30^192.0.2.13^*",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sip": {
+                    "call_id": "k@192.0.2.13",
+                    "method": "INVITE"
+                },
+                "unconverted_fields": [
+                    "source.port"
+                ]
+            },
+            "destination": {
+                "ip": "192.0.2.141",
+                "port": 5060
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 12:00:00.006|SIPL|0|TCP|IN|192.0.2.141|5060|CSFEXAMPLE|192.0.2.13|٥٠٦٠|1,100,251,92.30^192.0.2.13^*|6|k@192.0.2.13^*^*|INVITE",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.13",
+                    "192.0.2.141"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.13"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T12:00:00.007Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFEXAMPLE",
+                    "message_index": 7,
+                    "process_reference": "1,100,251,92.30^192.0.2.13^*",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sip": {
+                    "call_id": "k@192.0.2.13",
+                    "method": "INVITE"
+                },
+                "unconverted_fields": [
+                    "network.direction"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 12:00:00.007|SIPL|0|TCP|in|192.0.2.141|5060|CSFEXAMPLE|192.0.2.13|52388|1,100,251,92.30^192.0.2.13^*|7|k@192.0.2.13^*^*|INVITE",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T12:00:00.008Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFEXAMPLE",
+                    "message_index": 8,
+                    "process_reference": "1,100,251,92.30^192.0.2.13^*",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sip": {
+                    "call_id": "k@192.0.2.13",
+                    "method": "INVITE"
+                },
+                "unconverted_fields": [
+                    "network.direction"
+                ]
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 12:00:00.008|SIPL|0|TCP|SIDEWAYS|192.0.2.141|5060|CSFEXAMPLE|192.0.2.13|52388|1,100,251,92.30^192.0.2.13^*|8|k@192.0.2.13^*^*|INVITE",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T12:00:00.009Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFEXAMPLE",
+                    "message_index": 9,
+                    "process_reference": "1,100,251,92.30^192.0.2.13^*",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sip": {
+                    "call_id": "k@192.0.2.13",
+                    "method": "INVITE"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 12:00:00.009|SIPL|0|TCP|*|192.0.2.141|5060|CSFEXAMPLE|192.0.2.13|52388|1,100,251,92.30^192.0.2.13^*|9|k@192.0.2.13^*^*|INVITE",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T12:00:00.010Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFEXAMPLE",
+                    "message_index": 10,
+                    "process_reference": "1,100,251,92.30^192.0.2.13^*",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sip": {
+                    "method": "INVITE"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.sip.call_id"
+                ]
+            },
+            "destination": {
+                "ip": "192.0.2.141",
+                "port": 5060
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 12:00:00.010|SIPL|0|TCP|IN|192.0.2.141|5060|CSFEXAMPLE|192.0.2.13|52388|1,100,251,92.30^192.0.2.13^*|10|no-caret-here|INVITE",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.13",
+                    "192.0.2.141"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.13",
+                "port": 52388
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T12:00:00.011Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFEXAMPLE",
+                    "message_index": 11,
+                    "process_reference": "1,100,251,92.30^192.0.2.13^*",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sip": {
+                    "method": "INVITE"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.sip.call_id"
+                ]
+            },
+            "destination": {
+                "ip": "192.0.2.141",
+                "port": 5060
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 12:00:00.011|SIPL|0|TCP|IN|192.0.2.141|5060|CSFEXAMPLE|192.0.2.13|52388|1,100,251,92.30^192.0.2.13^*|11|a@192.0.2.13^0123456789abcdef0123456789abcdef^*^extra|INVITE",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.13",
+                    "192.0.2.141"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.13",
+                "port": 52388
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T12:00:00.012Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFEXAMPLE",
+                    "local_session_id": "0123456789abcdef0123456789abcdef",
+                    "message_index": 12,
+                    "process_reference": "1,100,251,92.30^192.0.2.13^*",
+                    "remote_session_id": "fedcba9876543210fedcba9876543210",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "session_id": [
+                    "0123456789abcdef0123456789abcdef",
+                    "fedcba9876543210fedcba9876543210"
+                ],
+                "sip": {
+                    "method": "INVITE"
+                }
+            },
+            "destination": {
+                "ip": "192.0.2.141",
+                "port": 5060
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 12:00:00.012|SIPL|0|TCP|IN|192.0.2.141|5060|CSFEXAMPLE|192.0.2.13|52388|1,100,251,92.30^192.0.2.13^*|12|^0123456789abcdef0123456789abcdef^fedcba9876543210fedcba9876543210|INVITE",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.13",
+                    "192.0.2.141"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.13",
+                "port": 52388
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T12:00:00.013Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFEXAMPLE",
+                    "message_index": 13,
+                    "process_reference": "1,100,251,92.30^192.0.2.13^*",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager"
+            },
+            "destination": {
+                "ip": "192.0.2.141",
+                "port": 5060
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 12:00:00.013|SIPL|0|TCP|IN|192.0.2.141|5060|CSFEXAMPLE|192.0.2.13|52388|1,100,251,92.30^192.0.2.13^*|13|*|*",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.13",
+                    "192.0.2.141"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.13",
+                "port": 52388
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T12:00:00.014Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFEXAMPLE",
+                    "message_index": 14,
+                    "process_reference": "1,100,251,92.30^192.0.2.13^*",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sip": {
+                    "call_id": "a@192.0.2.13",
+                    "method": "INVITE"
+                }
+            },
+            "destination": {
+                "ip": "192.0.2.141",
+                "port": 5060
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 12:00:00.014|SIPL|0|TCP|IN|192.0.2.141|5060|CSFEXAMPLE|192.0.2.13|52388|1,100,251,92.30^192.0.2.13^*|14|a@192.0.2.13^00000000000000000000000000000000^0|INVITE",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.13",
+                    "192.0.2.141"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.13",
+                "port": 52388
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-14T12:00:00.015Z",
+            "cisco_cucm": {
+                "calllog": {
+                    "class": "SIPL",
+                    "device_name": "CSFEXAMPLE",
+                    "message_index": 15,
+                    "process_reference": "1,100,251,92.30^192.0.2.13^*",
+                    "transport": "TCP"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sip": {
+                    "call_id": "k@192.0.2.13",
+                    "method": "INVITE"
+                },
+                "unconverted_fields": [
+                    "cisco_cucm.call_identifier"
+                ]
+            },
+            "destination": {
+                "ip": "192.0.2.141",
+                "port": 5060
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "2026/11/14 12:00:00.015|SIPL|12x|TCP|IN|192.0.2.141|5060|CSFEXAMPLE|192.0.2.13|52388|1,100,251,92.30^192.0.2.13^*|15|k@192.0.2.13^*^*|INVITE",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "name": "calllogs_00000001.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/calllogs_00000001.txt"
+                }
+            },
+            "network": {
+                "direction": "ingress",
+                "transport": "tcp"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.13",
+                    "192.0.2.141"
+                ]
+            },
+            "source": {
+                "ip": "192.0.2.13",
+                "port": 52388
+            },
+            "tags": [
+                "preserve_original_event",
+                "cucm_value_not_converted"
+            ]
+        }
+    ]
+}

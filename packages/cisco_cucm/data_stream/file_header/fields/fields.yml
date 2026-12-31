@@ -1,0 +1,60 @@
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: cluster
+      type: keyword
+      description: Cluster name, taken from the file path.
+    - name: node
+      type: keyword
+      description: Node name, taken from the file path.
+    - name: service
+      type: keyword
+      description: CUCM service, taken from the file path.
+    - name: log_dir
+      type: keyword
+      description: Folder of the file on the node below the log root of its service, taken from the part of the file path between the day folder and the file name. Missing when the file lies directly in the day folder.
+    - name: unconverted_fields
+      type: keyword
+      description: Fields whose value could not be converted to the mapped type. The value was removed, and the record has the tag cucm_value_not_converted.
+    - name: sdl
+      type: group
+      fields:
+        - name: node_id
+          type: long
+          description: Node ID from the file name, the first number of SDL<node>_<process>_<file>. Process references such as (10,100,167,52412) start with it. Not set if the file name does not have this form.
+        - name: process_id
+          type: long
+          description: Process ID from the file name, the second number of SDL<node>_<process>_<file>. Not set if the file name does not have this form.
+        - name: file_number
+          type: long
+          description: File number from the file name, the third number of SDL<node>_<process>_<file>. Not set if the file name does not have this form.
+    - name: file_header
+      type: group
+      fields:
+        - name: kind
+          type: keyword
+          description: Source format of the header, sdl for the FileHead record of an SDL file, audit_app for the HDR line of an AuditApp file and calllog for the FileHead line of a call log. A new header format adds a value.
+        - name: time
+          type: date
+          description: Time of the header record, the same value as @timestamp.
+        - name: utc_offset
+          type: keyword
+          description: UTC offset of the node when the SDL file or call log was started, as written in the head, +HH:MM or -HH:MM. A call log head writes the offset without leading zeros, for example +1:0, and it is stored as +01:00. Set for kind sdl and calllog only. Not set if the head has no UTC value or the value does not have this shape.
+        - name: running_file_number
+          type: long
+          description: FileNumber of an SDL head, a counter that runs on over the files of the service. It is not the rotating file number in the file name (cisco_cucm.sdl.file_number). Set for kind sdl only. Not set if the head has no FileNumber or the value is not a number that fits a long.
+        - name: trace_version
+          type: keyword
+          description: TraceVer of an SDL head, the version of the trace format, for example 3.0. Set for kind sdl only. Not set if the head has no TraceVer or the value is empty.
+        - name: memlog
+          type: long
+          description: The number after memlog= inside the AppVersion value of an SDL head. Set for kind sdl only. Not set if the head has no such token or the value is not a number that fits a long.
+        - name: app_start_time
+          type: keyword
+          description: AppStartTime of an SDL head as written, YYYY/MM/DD HH:MM:SS. It is a keyword and not a date, because the time zone of the value is not verified. Set for kind sdl only. Not set if the head has no AppStartTime or the value is empty.
+        - name: cluster_mode
+          type: keyword
+          description: Cluster mode of an AuditApp header, the second field after HDR|, for example StandAloneCluster. Set for kind audit_app only. Not set if the field is empty.
+        - name: detail_level
+          type: keyword
+          description: Detail level of an AuditApp header, the fourth field after HDR|, for example Detailed. Set for kind audit_app only. Not set if the field is empty.

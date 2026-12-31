@@ -1,0 +1,95 @@
+title: Syslog messages
+type: logs
+streams:
+  - input: udp
+    title: Syslog over UDP
+    description: Receive the remote syslog of CUCM over UDP.
+    template_path: udp.yml.hbs
+    enabled: false
+    vars:
+      - name: listen_address
+        type: text
+        title: Listen address
+        description: Address that the Agent listens on. The default localhost accepts senders on the Agent host only; set 0.0.0.0 to listen on all interfaces. The listener is not authenticated, so limit who can reach it.
+        multi: false
+        required: true
+        show_user: true
+        default: localhost
+      - name: listen_port
+        type: integer
+        title: Listen port
+        description: Port that the Agent listens on.
+        multi: false
+        required: true
+        show_user: true
+        default: 5514
+      - name: preserve_original_event
+        type: bool
+        title: Preserve original event
+        description: Keep the raw record in event.original. Without this setting event.original is removed after parsing. message keeps the received line. A record that fails to parse keeps event.original and may have no message. The field is not indexed but stored in the source, so it adds to the storage of the stream.
+        multi: false
+        required: true
+        show_user: true
+        default: false
+      - name: tags
+        type: text
+        title: Tags
+        description: Tags that the Agent adds to every event of this stream. The tag forwarded makes the Agent leave out the host.name of its own host. Remove it to keep host.name.
+        multi: true
+        required: false
+        show_user: false
+        default:
+          - forwarded
+      - name: processors
+        type: yaml
+        title: Processors
+        description: Agent processors for this stream, a YAML list. They run on the Agent after the processors of the integration and before the ingest pipeline, so a processor that changes message also changes event.original.
+        multi: false
+        required: false
+        show_user: false
+  - input: tcp
+    title: Syslog over TCP
+    description: Receive the remote syslog of CUCM over TCP.
+    template_path: tcp.yml.hbs
+    enabled: false
+    vars:
+      - name: listen_address
+        type: text
+        title: Listen address
+        description: Address that the Agent listens on. The default localhost accepts senders on the Agent host only; set 0.0.0.0 to listen on all interfaces. The listener is not authenticated, so limit who can reach it.
+        multi: false
+        required: true
+        show_user: true
+        default: localhost
+      - name: listen_port
+        type: integer
+        title: Listen port
+        description: Port that the Agent listens on.
+        multi: false
+        required: true
+        show_user: true
+        default: 5514
+      - name: preserve_original_event
+        type: bool
+        title: Preserve original event
+        description: Keep the raw record in event.original. Without this setting event.original is removed after parsing. message keeps the received line. A record that fails to parse keeps event.original and may have no message. The field is not indexed but stored in the source, so it adds to the storage of the stream.
+        multi: false
+        required: true
+        show_user: true
+        default: false
+      - name: tags
+        type: text
+        title: Tags
+        description: Tags that the Agent adds to every event of this stream. The tag forwarded makes the Agent leave out the host.name of its own host. Remove it to keep host.name.
+        multi: true
+        required: false
+        show_user: false
+        default:
+          - forwarded
+      - name: processors
+        type: yaml
+        title: Processors
+        description: Agent processors for this stream, a YAML list. They run on the Agent after the processors of the integration and before the ingest pipeline, so a processor that changes message also changes event.original.
+        multi: false
+        required: false
+        show_user: false

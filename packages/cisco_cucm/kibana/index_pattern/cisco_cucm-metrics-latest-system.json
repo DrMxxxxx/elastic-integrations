@@ -1,0 +1,18 @@
+{
+    "attributes": {
+        "allowHidden": false,
+        "fieldAttrs": "{}",
+        "fieldFormatMap": "{}",
+        "fields": "[]",
+        "name": "CUCM metrics, latest system",
+        "runtimeFieldMap": "{}",
+        "sourceFilters": "[]",
+        "timeFieldName": "@timestamp",
+        "title": "metrics-cisco_cucm_latest.system"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "id": "cisco_cucm-metrics-latest-system",
+    "references": [],
+    "type": "index-pattern",
+    "typeMigrationVersion": "8.0.0"
+}

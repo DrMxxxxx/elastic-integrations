@@ -1,0 +1,5 @@
+- source_dataset: cisco_cucm.calllog
+  rules:
+    - target_dataset: cisco_cucm.file_header
+      if: ctx.cisco_cucm?.file_header?.kind == 'calllog'
+      namespace: "{{data_stream.namespace}}"

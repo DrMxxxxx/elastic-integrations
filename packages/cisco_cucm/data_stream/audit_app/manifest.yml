@@ -1,0 +1,72 @@
+title: Application audit logs
+type: logs
+dataset: cisco_cucm.audit_app
+elasticsearch:
+  dynamic_dataset: true
+  dynamic_namespace: true
+streams:
+  - input: filestream
+    title: Application audit log files
+    description: Read the application audit log files of CUCM (AuditApp/Audit*.log) from the logs folder.
+    template_path: filestream.yml.hbs
+    vars:
+      - name: paths
+        type: text
+        title: Paths
+        description: "Glob patterns of the AuditApp files to read, from the cisco_cucm folder layout described in the README (logs/<cluster>/<node>/CiscoAuditLogs/<day>/AuditApp/Audit*.log). Change only if your folder is elsewhere."
+        multi: true
+        required: true
+        show_user: true
+        default:
+          - /data/logs/*/*/CiscoAuditLogs/*/AuditApp/Audit*.log
+      - name: timezone
+        type: text
+        title: Time zone of the nodes
+        description: The time zone of the CUCM nodes whose AuditApp files this policy reads, as an IANA ID such as Europe/Berlin or an offset such as +01:00. AuditApp lines carry no zone.
+        multi: false
+        required: true
+        show_user: true
+        default: UTC
+      - name: delete_grace_period
+        type: text
+        title: Grace period before delete
+        description: Time the Agent waits after reading a file before it deletes the file. If the tool that fills the folder removes unread files after some time, keep this value well below that time.
+        multi: false
+        required: true
+        show_user: false
+        default: 1m
+      - name: file_identity
+        type: select
+        title: File identity
+        description: How the Agent tells files apart. Path suits the cucm-downloader, which never stores other content under a path it still records. Fingerprint suits a tool that can store other content under a path that was just read and deleted. Changing it from fingerprint to path makes the Agent read the files still in the folder again; from path to fingerprint the Agent keeps its state.
+        multi: false
+        required: true
+        show_user: true
+        default: path
+        options:
+          - value: path
+            text: Path (cucm-downloader)
+          - value: fingerprint
+            text: Fingerprint (other tools)
+      - name: preserve_original_event
+        type: bool
+        title: Preserve original event
+        description: Keep the raw record in event.original. Without this setting event.original is removed after parsing. message keeps the received line. A record that fails to parse keeps event.original and may have no message. The field is not indexed but stored in the source, so it adds to the storage of the stream.
+        multi: false
+        required: true
+        show_user: true
+        default: false
+      - name: tags
+        type: text
+        title: Tags
+        description: Tags that the Agent adds to every event of this stream.
+        multi: true
+        required: false
+        show_user: false
+      - name: processors
+        type: yaml
+        title: Processors
+        description: Agent processors for this stream, a YAML list. They run on the Agent after the processors of the integration and before the ingest pipeline, so a processor that changes message also changes event.original.
+        multi: false
+        required: false
+        show_user: false

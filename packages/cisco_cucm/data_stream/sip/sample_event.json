@@ -1,0 +1,126 @@
+{
+    "@timestamp": "2026-01-15T08:30:01.200Z",
+    "agent": {
+        "ephemeral_id": "5e45000a-eb4d-4e6f-a9f4-f3e83eb20c22",
+        "id": "9f53ff07-0676-4d3f-8225-cdb8f930926d",
+        "name": "elastic-agent-27573",
+        "type": "filebeat",
+        "version": "9.6.0"
+    },
+    "cisco_cucm": {
+        "cluster": "cluster1",
+        "node": "cucm-pub",
+        "rtp": {
+            "duration": 4,
+            "jitter": 2,
+            "latency": 3,
+            "octets_received": 1440,
+            "octets_sent": 1600,
+            "packets_lost": 1,
+            "packets_received": 9,
+            "packets_sent": 10
+        },
+        "sdl": {
+            "file_number": 123,
+            "node_id": 1,
+            "process_id": 100,
+            "sequence": "00123456.003",
+            "signal_number": 123456,
+            "type": "SdlSig"
+        },
+        "service": "CiscoCallManager",
+        "sip": {
+            "call_id": "def@192.0.2.20",
+            "cseq_method": "BYE",
+            "cseq_number": 102,
+            "from_host": "example.invalid",
+            "from_tag": "1",
+            "from_user": "a",
+            "status_code": 200,
+            "status_phrase": "OK",
+            "to_host": "example.invalid",
+            "to_tag": "2",
+            "to_user": "b"
+        }
+    },
+    "data_stream": {
+        "dataset": "cisco_cucm.sip",
+        "namespace": "47246",
+        "type": "logs"
+    },
+    "destination": {
+        "ip": "192.0.2.30",
+        "port": 5060
+    },
+    "ecs": {
+        "version": "9.3.0"
+    },
+    "elastic_agent": {
+        "id": "9f53ff07-0676-4d3f-8225-cdb8f930926d",
+        "snapshot": false,
+        "version": "9.6.0"
+    },
+    "event": {
+        "agent_id_status": "verified",
+        "category": [
+            "network"
+        ],
+        "dataset": "cisco_cucm.sip",
+        "ingested": "2026-12-23T10:55:38Z",
+        "kind": "event",
+        "module": "cisco_cucm",
+        "timezone": "+01:00",
+        "type": [
+            "protocol"
+        ]
+    },
+    "file": {
+        "name": "SDL001_100_000123.txt"
+    },
+    "host": {
+        "architecture": "x86_64",
+        "containerized": false,
+        "hostname": "elastic-agent-27573",
+        "ip": [
+            "192.0.2.101",
+            "192.0.2.102"
+        ],
+        "mac": [
+            "00-00-5E-00-53-01",
+            "00-00-5E-00-53-02"
+        ],
+        "name": "elastic-agent-27573",
+        "os": {
+            "family": "",
+            "kernel": "6.18.58.1-microsoft-standard-WSL2",
+            "name": "Wolfi",
+            "platform": "wolfi",
+            "type": "linux",
+            "version": "20230201"
+        }
+    },
+    "input": {
+        "type": "filestream"
+    },
+    "log": {
+        "file": {
+            "device_id": "51",
+            "inode": "11258999068817634",
+            "path": "/tmp/service_logs/logs/cluster1/cucm-pub/CiscoCallManager/2026-01-15/SDL001_100_000123~h20260115T093000250+0100.txt"
+        },
+        "flags": [
+            "multiline"
+        ],
+        "offset": 998
+    },
+    "message": "//SIP/SIPUdp/wait_SdlSPISignal: Outgoing SIP UDP message to 192.0.2.30:[5060]:\n[2,NET]\nSIP/2.0 200 OK\nVia: SIP/2.0/UDP 192.0.2.10:5060\nFrom: <sip:a@example.invalid>;tag=1\nTo: <sip:b@example.invalid>;tag=2\nCall-ID: def@192.0.2.20\nCSeq: 102 BYE\nP-RTP-Stat: PS=10,OS=1600,PR=9,OR=1440,PL=1,JI=2,LA=3,DU=4\nContent-Length: 0",
+    "network": {
+        "direction": "egress",
+        "transport": "udp"
+    },
+    "related": {
+        "ip": [
+            "192.0.2.30"
+        ]
+    }
+}

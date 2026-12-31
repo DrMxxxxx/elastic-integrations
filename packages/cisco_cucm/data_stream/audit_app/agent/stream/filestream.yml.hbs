@@ -1,0 +1,46 @@
+paths:
+{{#each paths}}
+  - {{this}}
+{{/each}}
+{{#contains "path" file_identity}}
+# The path identifies a file. The cucm-downloader never stores other content under a path that is still recorded,
+# so the path cannot confuse a new file with an old one, as the fingerprint of the first bytes can.
+file_identity.path: ~
+# Elastic Agent 9.0 to 9.5 compares files by the fingerprint of their first 1024 bytes unless this is off. From
+# Agent 9.6 the scanner follows file_identity and this setting is deprecated and ignored. A 9.6 Fleet can still run an older Agent,
+# so it stays.
+prospector.scanner.fingerprint.enabled: false
+{{/contains}}
+{{#contains "fingerprint" file_identity}}
+# The Agent default is the growing fingerprint (file_identity.fingerprint.growing). Since Elastic Agent 9.5
+# it reads files under 1024 bytes.
+{{/contains}}
+# Stated on purpose. Each byte that is not valid UTF-8 becomes U+FFFD and the record stays.
+encoding: utf-8
+close.reader.on_eof: true
+delete:
+  enabled: true
+  grace_period: {{delete_grace_period}}
+{{#if preserve_original_event}}
+tags:
+  - preserve_original_event
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{else}}
+{{#if tags}}
+tags:
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{/if}}
+{{/if}}
+# AuditApp lines carry no time zone; the ingest pipeline reads it from event.timezone.
+processors:
+- add_fields:
+    target: event
+    fields:
+      timezone: "{{timezone}}"
+{{#if processors}}
+{{processors}}
+{{/if}}

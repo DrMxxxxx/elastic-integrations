@@ -1,0 +1,117 @@
+# Destination mappings of the index logs-cisco_cucm_latest.call. The destination template has dynamic: false, so every field
+# that the transform writes must be listed here. The scripted metric of the transform creates cisco_cucm.call, and the
+# transform does not map it itself.
+- name: '@timestamp'
+  type: date
+  description: Start of the call, the earliest cisco_cucm.cdr.dateTimeOrigination of its CDR records. It is the time field of the data view and of the call list.
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: cluster
+      type: keyword
+      description: Cluster name of the call.
+    - name: global_call_manager_id
+      type: long
+      description: Call Manager id of the global call ID. With global_call_id and the cluster it is the key of the call and the id of the document.
+    - name: global_call_id
+      type: long
+      description: Call id of the global call ID. With global_call_manager_id and the cluster it is the key of the call and the id of the document.
+    - name: call
+      type: group
+      fields:
+        - name: calling
+          type: keyword
+          description: Calling party number (callingPartyNumber) of the latest CDR of the call.
+        - name: calling_partition
+          type: keyword
+          description: Partition of the calling party number.
+        - name: original_called
+          type: keyword
+          description: Original called party number (originalCalledPartyNumber).
+        - name: final_called
+          type: keyword
+          description: Final called party number (finalCalledPartyNumber).
+        - name: final_called_partition
+          type: keyword
+          description: Partition of the final called party number.
+        - name: hunt_pilot
+          type: keyword
+          description: Hunt pilot number (huntPilotDN) if the call came through a hunt pilot.
+        - name: duration
+          type: long
+          description: Duration of the connected call in seconds (CDR field duration).
+        - name: connect_time
+          type: date
+          description: Time the call was connected (dateTimeConnect). Not set for a call that was never connected.
+        - name: disconnect_time
+          type: date
+          description: Time the call was disconnected (dateTimeDisconnect).
+        - name: orig_leg
+          type: long
+          description: Call Identifier of the originating leg (origLegCallIdentifier).
+        - name: dest_leg
+          type: long
+          description: Call Identifier of the destination leg (destLegIdentifier).
+        - name: orig_device
+          type: keyword
+          description: Name of the originating device (origDeviceName).
+        - name: dest_device
+          type: keyword
+          description: Name of the destination device (destDeviceName).
+        - name: orig_ip
+          type: ip
+          description: IP address of the originating device (origIpv4v6Addr).
+        - name: dest_ip
+          type: ip
+          description: IP address of the destination device (destIpv4v6Addr).
+        - name: status
+          type: keyword
+          description: Outcome of the call, cisco_cucm.call.status of the CDR (Completed, Forwarded, Transferred, Parked, Picked up, Conferenced, Referred, Busy, No answer, Not answered, Rejected or Failed; the rules are in the description of cisco_cucm.call.status).
+        - name: cause
+          type: long
+          description: Release cause of the call, cisco_cucm.call.cause of the CDR.
+        - name: cause_text
+          type: keyword
+          description: Text of the release cause, cisco_cucm.call.cause_text of the CDR (Cause <n> for a code without a Cisco text). It is the reason of a failed call.
+        - name: security
+          type: keyword
+          description: Security of the call, cisco_cucm.call.security of the CDR.
+        - name: orig_codec
+          type: keyword
+          description: Audio codec of the originating side, cisco_cucm.call.orig_codec of the CDR.
+        - name: dest_codec
+          type: keyword
+          description: Audio codec of the destination side, cisco_cucm.call.dest_codec of the CDR.
+        - name: codec
+          type: keyword
+          description: Audio codec of the call, cisco_cucm.call.codec of the CDR (destination codec, else originating codec).
+        - name: local_hour
+          type: long
+          description: Hour of the day (0 to 23) of the dateTimeOrigination of the call's latest CDR in the local time of the node (cisco_cucm.call.local_hour of that CDR, from the event.timezone offset, else UTC).
+        - name: local_weekday
+          type: keyword
+          description: Weekday (1 Mon to 7 Sun, ISO number prefix so Kibana sorts the days) of the dateTimeOrigination of the call's latest CDR in the local time of the node (cisco_cucm.call.local_weekday of that CDR).
+        - name: duration_class
+          type: long
+          description: 'Duration class of a connected call (cisco_cucm.call.duration_class of the CDR), the lower bound in seconds of the class: 0 (under 10 s), 10 (10 to 30 s), 30 (30 s to 1 min), 60 (1 to 3 min), 180 (3 to 5 min), 300 (5 to 10 min), 600 (10 to 30 min), 1800 (30 to 60 min), 3600 (1 h or longer). Not set for a call that was never connected or has a negative duration.'
+        - name: duration_range
+          type: keyword
+          description: Label of the duration class of a connected call (cisco_cucm.call.duration_range of the CDR), for example 1-3 min. Not set for a call that was never connected or has a negative duration.
+        - name: orig_media_ip
+          type: ip
+          description: Media IP address of the originating side, cisco_cucm.call.orig_media_ip of the CDR.
+        - name: dest_media_ip
+          type: ip
+          description: Media IP address of the destination side, cisco_cucm.call.dest_media_ip of the CDR.
+        - name: timezone
+          type: keyword
+          description: Time zone of the node that wrote the CDR (event.timezone). Hour-of-day panels use it for the local time of the node.
+        - name: devices
+          type: keyword
+          description: Names of the originating and the destination device of the call (orig_device and dest_device) as a list, without duplicates. One term finds a call by either device.
+        - name: grade_rank
+          type: byte
+          description: Worst call quality grade of the CMR records of the call as a number, the highest cisco_cucm.cmr.grade_rank (0 Good, 1 Acceptable, 2 Poor). Not set for a call without a graded CMR.
+        - name: grade
+          type: keyword
+          description: Text of grade_rank (Good, Acceptable, Poor), cisco_cucm.cmr.grade of the CMR with the highest rank. A call with a CDR but no graded CMR has the text No quality values and no grade_rank.

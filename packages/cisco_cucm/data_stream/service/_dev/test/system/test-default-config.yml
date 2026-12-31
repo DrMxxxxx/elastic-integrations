@@ -1,0 +1,36 @@
+service: cucm-ast-mock
+input: cel
+policy_template: cisco_cucm
+vars:
+  publisher_url: https://{{Hostname}}:{{Port}}
+  cluster_name: example-cluster
+  username: example-user
+  password: example-pass
+  http_timeout: 20s
+  # TEST ONLY, never a recommendation (a real setup never uses verification_mode `none`): the mock makes a new self-signed certificate every
+  # time it starts (see _dev/deploy/docker), so there is no CA to trust and no stable fingerprint to pin. The
+  # default of the package is `full`.
+  ssl: |
+    verification_mode: none
+# No `nodes`: the service stream reads the status of all nodes in one AST request to the publisher.
+data_stream:
+  vars:
+    interval: 60s
+# Two polls give the six services of _dev/deploy/docker/files/config.yml (two hosts with three services each) twice, 12
+# documents. The interval is 60s, so the second poll comes 60s after the first (the minimum is 30s). The check passes when
+# the count reaches 12. A program that works for the first poll only would stay at 6 and fail here after
+# wait_for_data_timeout; a rejected credential or an unreachable mock gives one error document, which never reaches 12.
+wait_for_data_timeout: 4m
+assert:
+  hit_count: 12
+  fields_present:
+    - cisco_cucm.cluster
+    - cisco_cucm.node
+    - cisco_cucm.service.name
+    - cisco_cucm.service.running
+    - cisco_cucm.service.status
+    - cisco_cucm.service.collected_at
+    - cisco_cucm.ast.server
+    - event.created
+    - event.ingested
+    - event.kind

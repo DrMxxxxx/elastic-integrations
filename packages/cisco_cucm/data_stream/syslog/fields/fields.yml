@@ -1,0 +1,61 @@
+- name: log.source.address
+  type: keyword
+  description: Address and port that the Agent received the message from, as set by the udp and tcp inputs. Not set if the input does not give it.
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: node
+      type: keyword
+      description: Node name, taken from the parameter NodeID of the Cisco message. Not set if the message has none or is of another layout.
+    - name: unconverted_fields
+      type: keyword
+      description: Fields whose value could not be converted to the mapped type. The value was removed, and the record has the tag cucm_value_not_converted.
+    - name: syslog
+      type: group
+      fields:
+        - name: sequence
+          type: long
+          description: Sequence number between the priority and the Cisco message, before the first colon. Not set if the message has none, is of another layout, or the number does not fit a long.
+        - name: counter
+          type: long
+          description: Counter of the second syslog frame, the number after the empty field and the optional tag, before the host. Not set if the message has the first frame, is of another layout, or the number does not fit a long.
+    - name: alert
+      type: group
+      fields:
+        - name: name
+          type: keyword
+          description: Name of the alert (AlertName of the message). Only set for the mnemonic RTMT_ALERT.
+        - name: display_name
+          type: keyword
+          description: Name of the alert as shown to users, shared by all alert sources. Copy of cisco_cucm.alert.name. Only set for the mnemonic RTMT_ALERT.
+        - name: description
+          type: match_only_text
+          description: Text of the alert (AlertDetail of the message), with the code #012 replaced by a line break. Only set for the mnemonic RTMT_ALERT.
+    - name: uc
+      type: group
+      fields:
+        - name: facility
+          type: keyword
+          description: Facility of the Cisco message tag, the text between the percent sign and the first dash from the end but one, for example UC_CALLMANAGER. Not set if the message is not a Cisco message of this shape.
+        - name: severity
+          type: long
+          description: Severity of the Cisco message tag, a number from 0 to 7. Not set if the message is not a Cisco message of this shape.
+        - name: mnemonic
+          type: keyword
+          description: Mnemonic of the Cisco message tag, the text after the last dash, for example DeviceUnregistered. Not set if the message is not a Cisco message of this shape.
+        - name: description
+          type: keyword
+          description: Text after the parameter block of the Cisco message, or all text after the tag if the message has no parameter block. Not set if that text is empty.
+        - name: app_id
+          type: keyword
+          description: Value of the parameter App ID (or AppID) of the Cisco message. Not set if the parameter is missing or empty.
+        - name: cluster_id
+          type: keyword
+          description: Value of the parameter Cluster ID (or ClusterID) of the Cisco message. Not set if the parameter is missing or empty.
+        - name: node_id
+          type: keyword
+          description: Value of the parameter Node ID (or NodeID) of the Cisco message. Not set if the parameter is missing or empty.
+        - name: params
+          type: flattened
+          ignore_above: 1024
+          description: The parameters of the Cisco message that have no field of their own, with the key as written (without surrounding spaces). Not set if there are none.

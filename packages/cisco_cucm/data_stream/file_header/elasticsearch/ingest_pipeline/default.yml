@@ -1,0 +1,279 @@
+---
+description: Default pipeline for file header records, the FileHead record of an SDL file or a call log and the HDR line of an AuditApp file. The source pipeline has set the root fields, the path fields, message, @timestamp and cisco_cucm.file_header.kind before the record is routed here.
+processors:
+  - fail:
+      tag: check_kind
+      message: cisco_cucm.file_header.kind is missing or unknown
+      if: ctx.cisco_cucm?.file_header?.kind != 'sdl' && ctx.cisco_cucm?.file_header?.kind != 'audit_app' && ctx.cisco_cucm?.file_header?.kind != 'calllog'
+  - fail:
+      tag: check_timestamp
+      message: The header record has no @timestamp
+      if: ctx['@timestamp'] == null
+  # The fields of the source stream that this stream does not define. cisco_cucm.sdl.node_id, process_id and file_number stay.
+  - remove:
+      tag: remove_source_fields
+      field:
+        - cisco_cucm.sdl.sequence
+        - cisco_cucm.sdl.signal_number
+        - cisco_cucm.sdl.type
+        - cisco_cucm.audit_app
+        - _tmp
+      ignore_missing: true
+  - set:
+      tag: copy_time
+      field: cisco_cucm.file_header.time
+      copy_from: "@timestamp"
+  - script:
+      tag: parse_header
+      description: >-
+        Reads message by cisco_cucm.file_header.kind. sdl: the body after the FileHead frame field, UTC:+HH:MM,Key: value,...
+        gives utc_offset, running_file_number (FileNumber), trace_version (TraceVer), memlog (the memlog=<digits> token
+        inside AppVersion) and app_start_time (AppStartTime); empty parts (the trailing comma) are skipped; the other
+        keys come from the APIs and stay in message.
+        calllog: the body after the FileHead frame field, UTC:+H:M..., gives utc_offset as +HH:MM (1 or 2 digits each, padded); nothing else is read.
+        audit_app: the five fields after HDR| give cluster_mode (field 2) and detail_level (field 4). A body of another
+        layout gets the tag cucm_file_header_layout_unknown and no field. A value that cannot be converted is not set and
+        gets the tag cucm_value_not_converted and its name in cisco_cucm.unconverted_fields. message is not changed.
+      lang: painless
+      source: |
+        // Painless has no shared code, so these functions are repeated in the other scripts that convert.
+        // A value that cannot be converted is not stored by the caller, and the record is tagged.
+        void reject(Map record, String name) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains('cucm_value_not_converted') == false) {
+            record.get('tags').add('cucm_value_not_converted');
+          }
+          Map cisco_cucm = record.get('cisco_cucm');
+          if (cisco_cucm.get('unconverted_fields') == null) {
+            cisco_cucm.put('unconverted_fields', new ArrayList());
+          }
+          cisco_cucm.get('unconverted_fields').add(name);
+        }
+
+        void addTag(Map record, String tag) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains(tag) == false) {
+            record.get('tags').add(tag);
+          }
+        }
+
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean isAsciiDigit(char c) {
+          return c >= (char) '0' && c <= (char) '9';
+        }
+
+        boolean onlyDigits(String text, int from, int to) {
+          if (to <= from || to > text.length()) {
+            return false;
+          }
+          for (int i = from; i < to; i++) {
+            if (isAsciiDigit(text.charAt(i)) == false) {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        // Returns -1 for a value that is not ASCII digits only or does not fit a long.
+        long parseDigits(String text) {
+          if (onlyDigits(text, 0, text.length()) == false) {
+            return -1L;
+          }
+          try {
+            return Long.parseLong(text);
+          } catch (NumberFormatException e) {
+            return -1L;
+          }
+        }
+
+        // Removes spaces only; trim() would also remove control characters.
+        String stripSpaces(String text) {
+          int from = 0;
+          int to = text.length();
+          while (from < to && text.charAt(from) == (char) ' ') {
+            from++;
+          }
+          while (to > from && text.charAt(to - 1) == (char) ' ') {
+            to--;
+          }
+          return text.substring(from, to);
+        }
+
+        // +HH:MM or -HH:MM.
+        boolean isUtcOffset(String text) {
+          return text.length() == 6 && (text.charAt(0) == (char) '+' || text.charAt(0) == (char) '-')
+              && onlyDigits(text, 1, 3) && text.charAt(3) == (char) ':' && onlyDigits(text, 4, 6);
+        }
+
+        // The text after memlog= in the first token memlog=<value> of the AppVersion value, or null if there is none.
+        String findMemlog(String appVersion) {
+          String PREFIX = 'memlog=';
+          for (String token : appVersion.splitOnToken(' ')) {
+            if (token.startsWith(PREFIX)) {
+              return token.substring(PREFIX.length());
+            }
+          }
+          return null;
+        }
+
+        // The key is the text before the first ':' and the value the text after it. An empty part is skipped: the head
+        // ends with a comma. Returns null if a part has no ':', the first pair is not UTC or there is no pair.
+        Map readSdlPairs(String body) {
+          Map pairs = new HashMap();
+          String[] parts = body.splitOnToken(',');
+          for (int i = 0; i < parts.length; i++) {
+            String part = stripSpaces(parts[i]);
+            if (part.isEmpty()) {
+              continue;
+            }
+            int colon = part.indexOf(':');
+            if (colon < 0) {
+              return null;
+            }
+            String key = stripSpaces(part.substring(0, colon));
+            if (pairs.isEmpty() && key != 'UTC') {
+              return null;
+            }
+            pairs.put(key, stripSpaces(part.substring(colon + 1)));
+          }
+          if (pairs.isEmpty()) {
+            return null;
+          }
+          return pairs;
+        }
+
+        void parseSdl(Map record, Map header) {
+          if (record.get('message') instanceof String == false) {
+            addTag(record, 'cucm_file_header_layout_unknown');
+            return;
+          }
+          Map pairs = readSdlPairs(record.get('message'));
+          if (pairs == null) {
+            addTag(record, 'cucm_file_header_layout_unknown');
+            return;
+          }
+          String utc = pairs.get('UTC');
+          if (isUtcOffset(utc)) {
+            header.put('utc_offset', utc);
+          } else {
+            reject(record, 'cisco_cucm.file_header.utc_offset');
+          }
+          if (pairs.containsKey('FileNumber')) {
+            long number = parseDigits(pairs.get('FileNumber'));
+            if (number < 0) {
+              reject(record, 'cisco_cucm.file_header.running_file_number');
+            } else {
+              header.put('running_file_number', number);
+            }
+          }
+          if (pairs.containsKey('TraceVer') && pairs.get('TraceVer').isEmpty() == false) {
+            header.put('trace_version', pairs.get('TraceVer'));
+          }
+          if (pairs.containsKey('AppStartTime') && pairs.get('AppStartTime').isEmpty() == false) {
+            header.put('app_start_time', pairs.get('AppStartTime'));
+          }
+          String memlogText = pairs.containsKey('AppVersion') ? findMemlog(pairs.get('AppVersion')) : null;
+          if (memlogText != null) {
+            long memlog = parseDigits(memlogText);
+            if (memlog < 0) {
+              reject(record, 'cisco_cucm.file_header.memlog');
+            } else {
+              header.put('memlog', memlog);
+            }
+          }
+        }
+
+        // <clock> HDR|<MM/DD/YYYY> AuditLog,<cluster mode>,<host name>,<detail level>,<CUCM version>
+        void parseAuditApp(Map record, Map header) {
+          int HEADER_FIELDS = 5;
+          String MARKER = 'HDR|';
+          int CLUSTER_MODE = 1;
+          int DETAIL_LEVEL = 3;
+          String message = record.get('message') instanceof String ? record.get('message') : '';
+          int at = message.indexOf(MARKER);
+          String[] fields = at < 0 ? new String[0] : message.substring(at + MARKER.length()).splitOnToken(',');
+          if (fields.length != HEADER_FIELDS) {
+            addTag(record, 'cucm_file_header_layout_unknown');
+            return;
+          }
+          String clusterMode = stripSpaces(fields[CLUSTER_MODE]);
+          String detailLevel = stripSpaces(fields[DETAIL_LEVEL]);
+          if (clusterMode.isEmpty() == false) {
+            header.put('cluster_mode', clusterMode);
+          }
+          if (detailLevel.isEmpty() == false) {
+            header.put('detail_level', detailLevel);
+          }
+        }
+
+        // A call log writes the offset without leading zeros, +1:0. Returns +HH:MM for a sign, 1 or 2 digits, ':' and
+        // 1 or 2 digits, and null for anything else. Like isUtcOffset it does not check a range.
+        String callLogOffset(String text) {
+          int MAX_DIGITS = 2;
+          int colon = text.indexOf(':');
+          if (text.length() < 4 || (text.charAt(0) != (char) '+' && text.charAt(0) != (char) '-') || colon < 0) {
+            return null;
+          }
+          int hoursLength = colon - 1;
+          int minutesLength = text.length() - colon - 1;
+          if (hoursLength < 1 || hoursLength > MAX_DIGITS || minutesLength < 1 || minutesLength > MAX_DIGITS
+              || onlyDigits(text, 1, colon) == false || onlyDigits(text, colon + 1, text.length()) == false) {
+            return null;
+          }
+          String hours = text.substring(1, colon);
+          String minutes = text.substring(colon + 1);
+          return text.charAt(0) + (hours.length() == 1 ? '0' : '') + hours + ':' + (minutes.length() == 1 ? '0' : '') + minutes;
+        }
+
+        // <date> <time> |FileHead |UTC:+H:M... Only the value after UTC: is read; the rest of the body is not verified.
+        void parseCallLog(Map record, Map header) {
+          String MARKER = '|FileHead |';
+          String KEY = 'UTC:';
+          String message = record.get('message') instanceof String ? record.get('message') : '';
+          int at = message.indexOf(MARKER);
+          int keyAt = at < 0 ? -1 : at + MARKER.length();
+          if (keyAt < 0 || message.startsWith(KEY, keyAt) == false) {
+            addTag(record, 'cucm_file_header_layout_unknown');
+            return;
+          }
+          int from = keyAt + KEY.length();
+          int to = message.indexOf(',', from);
+          String utc = callLogOffset(stripSpaces(message.substring(from, to < 0 ? message.length() : to)));
+          if (utc != null) {
+            header.put('utc_offset', utc);
+          } else {
+            reject(record, 'cisco_cucm.file_header.utc_offset');
+          }
+        }
+
+        Map header = ctx.cisco_cucm.file_header;
+        // reject() needs ctx.cisco_cucm; it exists because the kind is set below it.
+        if (header.kind == 'sdl') {
+          parseSdl(ctx, header);
+        } else if (header.kind == 'calllog') {
+          parseCallLog(ctx, header);
+        } else {
+          parseAuditApp(ctx, header);
+        }
+on_failure:
+  - append:
+      tag: append_pipeline_error_message
+      field: error.message
+      value: >-
+        Processor '{{{ _ingest.on_failure_processor_type }}}'
+        {{{#_ingest.on_failure_processor_tag}}}with tag '{{{ _ingest.on_failure_processor_tag }}}'
+        {{{/_ingest.on_failure_processor_tag}}}in pipeline '{{{ _ingest.pipeline }}}'
+        failed with message '{{{ _ingest.on_failure_message }}}'
+  - set:
+      tag: set_pipeline_error_to_event_kind
+      field: event.kind
+      value: pipeline_error
+  - append:
+      tag: append_preserve_original_event_on_failure
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false

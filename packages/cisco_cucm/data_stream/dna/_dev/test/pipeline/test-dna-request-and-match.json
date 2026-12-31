@@ -1,0 +1,173 @@
+{
+    "events": [
+        {
+            "message": "DaReq                                  |wait                           |Da(1,100,47,1)                   |Cdcc(1,100,39,20001)             |1,200,21,77.1001^192.0.2.10^SEP0000AAAA0001 |[R:N-H:0,N:0,L:0,V:0,Z:0,D:0]  CI=40000001 Fqdn=ti=1nd=+4930123456pi=0si1 Cgpn=tn=0npi=0ti=1nd=0030123456pi=1si0 DialedNum=tn=0npi=1ti=1nd=+4930999888pi=0si1 requestID=",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000017.000",
+                    "type": "SdlSig"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "Digit analysis: match(pi=\"2\", fqcn=\"+4930123456\", cn=\"0030123456\",plv=\"5\", pss=\"Internal-PT:Directory URI:PSTN-National-PT:Blocking-PT\", TodFilteredPss=\"Internal-PT:Directory URI:PSTN-National-PT:Blocking-PT\", dd=\"+4930999888\",dac=\"1\")",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000017.010",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "DaReq   |wait |Da(1,100,47,1) |[R:N-H:0]  CI=0 Fqdn=ti=1nd=+4930123456pi=0si1 Cgpn=tn=0npi=0ti=1nd=0030123456pi=1si0 DialedNum=tn=0npi=1ti=1nd=+4930999888pi=0si1 requestID=",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000018.000",
+                    "type": "SdlSig"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "DaReq   |wait |Da(1,100,47,1) |[R:N-H:0]  CI=99999999999999999999 Fqdn=ti=1nd=+4930123456pi=0si1 Cgpn=tn=0npi=0ti=1nd=0030123456pi=1si0 DialedNum=tn=0npi=1ti=1nd=+4930999888pi=0si1 requestID=",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000019.000",
+                    "type": "SdlSig"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "DaReq   |wait |Da(1,100,47,1) |[R:N-H:0]  CI=[40000001] Fqdn=ti=1nd=+4930123456pi=0si1 Cgpn=tn=0npi=0ti=1nd=0030123456pi=1si0 DialedNum=tn=0npi=1ti=1nd=+4930999888pi=0si1 requestID=",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000020.000",
+                    "type": "SdlSig"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "DaReq   |wait |Da(1,100,47,1) |[R:N-H:0]  CI=40000002 Fqdn=ti=1nd=+4930123456pi=0si1 Cgpn=tn=0npi=0ti=1nd=pi=1si0 DialedNum= requestID=",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000021.000",
+                    "type": "SdlSig"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "Digit analysis: match(pi=\"2\", fqcn=\"\", cn=\"\",plv=\"5\", pss=\"\", TodFilteredPss=\"\", dd=\"123\",dac=\"1\")",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000022.010",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "Digit analysis: match(pi=\"2\", fqcn=\"+4930123456\", cn=\"0030123456\",plv=\"5\", pss=\"Internal-PT:Lab",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000023.010",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "Digit analysis: match(pi=\"2\", fqcn=\"+49301\", cn=\"030\",plv=\"5\", pss=\"B:A:B\", TodFilteredPss=\"B:A\", dd=\"9\",dac=\"1\")",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000024.010",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "Digit analysis: match(pi=\"2\", fqcn=\"+49301\", cn=\"030\",plv=\"5\", pss=\"A,B:C\", TodFilteredPss=\"A,B\", dd=\"9\",dac=\"1\")",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000025.010",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "Digit analysis: match(pi=\"2\", fqcn=\"+49301\", cn=\"030\",plv=\"5\", pss=\"Internal-PT:Lab)",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000026.010",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "Digit analysis: match(pi=\"2\", fqcn=\"+49301\"cn=\"030\")",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000027.010",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "DaReq   |wait |Da(1,100,47,1) |[R:N-H:0]  CI=40000003 requestID=",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000028.000",
+                    "type": "SdlSig"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        }
+    ]
+}

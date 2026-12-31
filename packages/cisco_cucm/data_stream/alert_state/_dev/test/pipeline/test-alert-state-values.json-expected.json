@@ -1,0 +1,165 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "Server Down",
+                    "enabled": 1,
+                    "group": "System",
+                    "last_cleared": "2023-11-14T22:15:00Z",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "ServerDown",
+                    "triggered": 1,
+                    "within_safe_range": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "Call Processing Node CPU Pegging",
+                    "enabled": 0,
+                    "group": "CallManager",
+                    "name": "CallProcessingNodeCpuPegging",
+                    "triggered": 0,
+                    "within_safe_range": 1
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "Example Alarm",
+                    "enabled": 1,
+                    "group": "CallManager",
+                    "last_cleared": "2023-11-14T22:13:20.123Z",
+                    "name": "Example Service:EXAMPLECATALOG:ExampleAlarm",
+                    "triggered": 0
+                },
+                "ast": {
+                    "server": "fallback"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "OnlyTheName",
+                    "name": "OnlyTheName"
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "EmptyTexts",
+                    "name": "EmptyTexts",
+                    "triggered": 1
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "LargestTime",
+                    "last_cleared": "9999-12-31T23:59:59.999Z",
+                    "last_triggered": "9999-12-31T23:59:59.999Z",
+                    "name": "LargestTime"
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

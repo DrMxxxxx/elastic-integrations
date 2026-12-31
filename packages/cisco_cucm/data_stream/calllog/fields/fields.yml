@@ -1,0 +1,123 @@
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: cluster
+      type: keyword
+      description: Cluster name, taken from the file path.
+    - name: node
+      type: keyword
+      description: Node name, taken from the file path.
+    - name: service
+      type: keyword
+      description: CUCM service, taken from the file path.
+    - name: log_dir
+      type: keyword
+      description: Folder of the file on the node below the log root of its service, taken from the part of the file path between the day folder and the file name. Missing when the file lies directly in the day folder.
+    - name: file_header
+      type: group
+      fields:
+        - name: kind
+          type: keyword
+          description: Mark that the source pipeline sets on a FileHead line of a call log so that the routing rule moves it to logs-cisco_cucm.file_header. A record that stays in this stream never has it.
+    - name: unconverted_fields
+      type: keyword
+      description: Fields whose value could not be converted to the mapped type. The value was removed, and the record has the tag cucm_value_not_converted.
+    - name: call_identifier
+      type: long
+      description: Call Identifier of the legs of a call, as a list. SIP gives the numbers from the tags of From and To, CDR gives origLegCallIdentifier and destLegIdentifier, CMR gives callIdentifier. The same name and type in both streams, so one term finds a leg in both. A leg that is not set or is 0 is left out.
+    - name: session_id
+      type: keyword
+      description: Session IDs of the legs of a call (RFC 7989), as a list, local first. SIP gives the UUIDs of the Session-ID header, call logs give the local and remote session ID of the line. The same name and type in both streams, so one term finds a leg in both. Null UUIDs (only zeros) and duplicates are left out.
+    - name: sip
+      type: group
+      fields:
+        - name: method
+          type: keyword
+          description: SIP value method.
+        - name: status_code
+          type: long
+          description: SIP value status_code.
+        - name: status_phrase
+          type: keyword
+          description: SIP value status_phrase.
+        - name: call_id
+          type: keyword
+          description: SIP value call_id.
+    - name: calllog
+      type: group
+      fields:
+        - name: class
+          type: keyword
+          description: Record class, the second field of the line, such as CC, SIPL, SIPT or MRM. Not set if the field is empty.
+        - name: type
+          type: keyword
+          description: Record type, the third field of the line for the classes CC and MRM, such as SETUP or REQ. Set also for a record of an unknown layout, if the field exists and is not empty. Not set for SIPL and SIPT.
+        - name: orig_call_identifier
+          type: long
+          description: Call Identifier of the originating leg in a CC record. Can be 0. Not set if the value is empty or is not a number that fits a long.
+        - name: dest_call_identifier
+          type: long
+          description: Call Identifier of the destination leg in a CC record. Can be 0, for example in a RELEASE of a call that was not set up. Not set if the value is empty or is not a number that fits a long.
+        - name: old_call_identifier
+          type: long
+          description: Call Identifier before the redirect in a CC REDIRECTRES record. Can be 0. Not set if the value is empty or is not a number that fits a long.
+        - name: new_call_identifier
+          type: long
+          description: Call Identifier after the redirect in a CC REDIRECTRES record. Can be 0. Not set if the value is empty or is not a number that fits a long.
+        - name: calling_party_number
+          type: keyword
+          description: Calling party number of a CC SETUP, OFFERED or REJECT record, as written in the line. Not set if the value is empty.
+        - name: called_party_number
+          type: keyword
+          description: Called party number of a CC SETUP, OFFERED or REJECT record, as written in the line. Not set if the value is empty.
+        - name: final_called_party_number
+          type: keyword
+          description: Final called party number of a CC SETUP, OFFERED or REJECT record, as written in the line. Not set if the value is empty.
+        - name: redirect_from_number
+          type: keyword
+          description: Number the call is redirected from, in a CC REDIRECTREQ record, as written in the line. Not set if the value is empty.
+        - name: redirect_to_number
+          type: keyword
+          description: Number the call is redirected to, in a CC REDIRECTREQ record, as written in the line. Not set if the value is empty.
+        - name: orig_device_name
+          type: keyword
+          description: Name of the originating device in a CC OFFERED record. Not set if the value is empty.
+        - name: dest_device_name
+          type: keyword
+          description: Name of the destination device in a CC OFFERED record. Not set if the value is empty.
+        - name: device_name
+          type: keyword
+          description: Name of the device in a SIPL or SIPT record. Not set if the value is empty.
+        - name: local_session_id
+          type: keyword
+          description: Local session ID of the call, 32 hexadecimal characters, from CC SETUP, OFFERED, REJECT and RELEASE records and from the SIP call field of SIPL and SIPT records. Not set if the value is empty or all zeros.
+        - name: remote_session_id
+          type: keyword
+          description: Remote session ID of the call, from the same records as local_session_id. Not set if the value is empty or all zeros.
+        - name: cause_value
+          type: long
+          description: Cause value of a CC REJECT or RELEASE record. Not set if the value is empty or is not a number that fits a long.
+        - name: redirect_reason
+          type: keyword
+          description: Reason of a CC REDIRECTREQ or REDIRECTRES record, for example Recording. Not set if the value is empty.
+        - name: resource
+          type: keyword
+          description: Resource of an MRM REQ or RES record, for example ANN. Not set if the value is empty.
+        - name: process_reference
+          type: keyword
+          description: Process reference of a SIPL, SIPT or MRM record, as written in the line. The parts are separated by commas or by the character ^. Not set if the value is empty.
+        - name: transport
+          type: keyword
+          description: Transport of a SIPL or SIPT record as written in the line, such as TCP, UDP or TLS. Not set if the value is empty.
+        - name: message_index
+          type: long
+          description: Message index of a SIPL or SIPT record. Not set if the value is empty or is not a number that fits a long.
+        - name: unnamed_5
+          type: keyword
+          description: Meaning unknown. Position 5 of the line, counting the date and time as 1. It occurs in CC REDIRECTREQ, CC REDIRECTRES and MRM records. Not set if the value is empty.
+        - name: unnamed_8
+          type: keyword
+          description: Meaning unknown. Position 8 of the line, counting the date and time as 1. It occurs in CC REDIRECTRES records. Not set if the value is empty.
+        - name: unnamed_9
+          type: keyword
+          description: Meaning unknown. Position 9 of the line, counting the date and time as 1. It occurs in CC REDIRECTREQ records. Not set if the value is empty.

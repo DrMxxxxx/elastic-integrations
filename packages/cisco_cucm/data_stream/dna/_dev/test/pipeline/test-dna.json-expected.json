@@ -1,0 +1,41 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "dna": {
+                    "calling_party_number": "15555550101",
+                    "collected_digits": "5555100",
+                    "dialing_partition": "PT_Lab",
+                    "dialing_pattern": "5555XXX",
+                    "dialing_pattern_regular_expression": "(5555[0-9][0-9][0-9])",
+                    "fully_qualified_called_party_number": "5555100",
+                    "potential_matches": "NoPotentialMatchesExist",
+                    "pretransform_calling_party_number": "15555550101",
+                    "pretransform_digit_string": "5555100",
+                    "record": "result",
+                    "route_block_flag": "RouteThisPattern"
+                },
+                "node": "cucm1",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "Digit analysis: analysis results\n|PretransformCallingPartyNumber=15555550101\n|CallingPartyNumber=15555550101\n|DialingPartition=PT_Lab\n|DialingPattern=5555XXX\n|FullyQualifiedCalledPartyNumber=5555100\n|DialingPatternRegularExpression=(5555[0-9][0-9][0-9])\n|DialingWhere=\n|PotentialMatches=NoPotentialMatchesExist\n|PretransformDigitString=5555100\n|CollectedDigits=5555100\n|UnconsumedDigits=\n|RouteBlockFlag=RouteThisPattern\n|VoiceMailbox=\n",
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

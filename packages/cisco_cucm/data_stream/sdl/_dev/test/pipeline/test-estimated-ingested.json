@@ -1,0 +1,18 @@
+{
+    "events": [
+        {
+            "message": "00001234.001 |13:00:01.123 |AppInfo  |case ingested reference without stamp",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.002 |13:00:01.123 |AppInfo  |case ingested reference without path and with a tag",
+            "tags": [
+                "forwarded"
+            ]
+        }
+    ]
+}

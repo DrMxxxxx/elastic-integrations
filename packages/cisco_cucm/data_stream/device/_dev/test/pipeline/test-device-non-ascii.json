@@ -1,0 +1,24 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "SEP-Büro-Ü1",
+                        "node": "knoten-ä",
+                        "user": "Jörg Müller",
+                        "firmware": "LOAD-ß",
+                        "status": "1"
+                    }
+                }
+            }
+        }
+    ]
+}

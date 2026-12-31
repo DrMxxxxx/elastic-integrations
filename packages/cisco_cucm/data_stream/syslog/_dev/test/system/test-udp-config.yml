@@ -1,0 +1,18 @@
+service: cucm-syslog-udp
+input: udp
+policy_template: cisco_cucm
+# The service sends sample_syslog/cucm-syslog.log (4 lines) to elastic-agent:5514 after the SIGHUP of the test. One line is
+# an RTMT alert; alerts_via_syslog is off by default, so the Agent drops it and 3 documents remain.
+# listen_address is 0.0.0.0 because the sender runs in another container; the default is localhost.
+service_notify_signal: SIGHUP
+data_stream:
+  vars:
+    listen_address: 0.0.0.0
+    listen_port: 5514
+wait_for_data_timeout: 2m
+assert:
+  hit_count: 3
+  fields_present:
+    - cisco_cucm.uc.facility
+    - cisco_cucm.uc.mnemonic
+    - event.ingested

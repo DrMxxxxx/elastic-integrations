@@ -1,0 +1,177 @@
+{
+    "events": [
+        {
+            "@timestamp": "2026-11-14T10:15:32.123Z",
+            "message": "10:15:32.123 HDR|11/14/2026 AuditLog,StandAloneCluster,cucm1,Detailed",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-14T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm"
+            },
+            "file": {
+                "name": "Audit00000001.log"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs",
+                "log_dir": "AuditApp",
+                "file_header": {
+                    "kind": "audit_app"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-14T10:15:32.123Z",
+            "message": "10:15:32.123 HDR|11/14/2026 AuditLog,StandAloneCluster,cucm1,Detailed,15.0,extra",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-14T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm"
+            },
+            "file": {
+                "name": "Audit00000001.log"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs",
+                "log_dir": "AuditApp",
+                "file_header": {
+                    "kind": "audit_app"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-14T10:15:32.123Z",
+            "message": "10:15:32.123 |LogMessage UserID : admin",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-14T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm"
+            },
+            "file": {
+                "name": "Audit00000001.log"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs",
+                "log_dir": "AuditApp",
+                "file_header": {
+                    "kind": "audit_app"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-14T10:15:32.123Z",
+            "message": "",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-14T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm"
+            },
+            "file": {
+                "name": "Audit00000001.log"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs",
+                "log_dir": "AuditApp",
+                "file_header": {
+                    "kind": "audit_app"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-14T10:15:32.123Z",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-14T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm"
+            },
+            "file": {
+                "name": "Audit00000001.log"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs",
+                "log_dir": "AuditApp",
+                "file_header": {
+                    "kind": "audit_app"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-14T10:15:32.123Z",
+            "message": "HDR|",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-14T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm"
+            },
+            "file": {
+                "name": "Audit00000001.log"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/AuditApp/Audit00000001.log"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoAuditLogs",
+                "log_dir": "AuditApp",
+                "file_header": {
+                    "kind": "audit_app"
+                }
+            }
+        }
+    ]
+}

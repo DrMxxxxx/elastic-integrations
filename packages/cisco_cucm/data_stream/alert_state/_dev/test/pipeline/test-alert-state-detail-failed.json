@@ -1,0 +1,30 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T12:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "FailedDetail",
+                        "display_name": "FailedDetail",
+                        "group": "System",
+                        "triggered": "1",
+                        "within_safe_range": "0",
+                        "enabled": "1",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "1700000100000"
+                    }
+                }
+            },
+            "tags": [
+                "cucm_alert_detail_failed"
+            ]
+        }
+    ]
+}

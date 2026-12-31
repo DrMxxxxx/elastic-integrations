@@ -1,0 +1,682 @@
+---
+description: Root pipeline for all SDL records. Builds the timestamp from the record time and the file head stamp in the file name.
+processors:
+  - rename:
+      tag: rename_message_to_event_original
+      description: >-
+        The raw record line is kept in event.original. Every later step reads it from there. The tag preserve_original_event
+        is set on a failure; Elastic's global final pipeline removes event.original when the tag is absent.
+      field: message
+      target_field: event.original
+      ignore_missing: true
+      if: ctx.event?.original == null
+  - remove:
+      tag: remove_message_after_rename
+      description: The raw line is already in event.original, so a message that came in too is dropped.
+      field: message
+      ignore_missing: true
+      if: ctx.event?.original != null
+  - script:
+      tag: redact_srtp_keys
+      description: >-
+        Replaces SRTP key material in event.original with <redacted> before any other processor reads or copies the text, so that
+        no later step, no routed stream and no pipeline_error document can keep a key. It covers the key parameters of
+        a=crypto lines (RFC 4568; tag, suite, lifetime, MKI and the known session parameters stay), the data of a=key-mgmt
+        lines (the protocol stays), k= lines (RFC 4566, only k=prompt stays) and any other inline: value, in any letter case.
+        Lines end at CR, LF or CRLF, and the body of the first line starts after the SDL frame prefix. The tag
+        cucm_srtp_key_redacted marks a record that was changed. If the script fails, event.original is replaced by a notice.
+      lang: painless
+      if: >-
+        ctx.event?.original instanceof String && (ctx.event.original.toLowerCase(Locale.ROOT).contains('a=crypto:')
+        || ctx.event.original.toLowerCase(Locale.ROOT).contains('a=key-mgmt:') || ctx.event.original.toLowerCase(Locale.ROOT).contains('inline:')
+        || ctx.event.original.toLowerCase(Locale.ROOT).contains('k='))
+      source: |
+        // Painless runs no statement before the last function, so the constants are functions.
+        String marker() {
+          return '<redacted>';
+        }
+
+        String cryptoPrefix() {
+          return 'a=crypto:';
+        }
+
+        String keyManagementPrefix() {
+          return 'a=key-mgmt:';
+        }
+
+        String inlinePrefix() {
+          return 'inline:';
+        }
+
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean isAsciiDigit(char c) {
+          return c >= (char) '0' && c <= (char) '9';
+        }
+
+        // The index of needle in text from from, ignoring the letter case, or -1. Lower-casing the text could change its length.
+        int indexOfIgnoreCase(String text, String needle, int from) {
+          for (int i = from; i + needle.length() <= text.length(); i++) {
+            if (text.regionMatches(true, i, needle, 0, needle.length())) {
+              return i;
+            }
+          }
+          return -1;
+        }
+
+        boolean isNumber(String text) {
+          for (int i = 0; i < text.length(); i++) {
+            if (isAsciiDigit(text.charAt(i)) == false) {
+              return false;
+            }
+          }
+          return text.isEmpty() == false;
+        }
+
+        // Letters, digits and underscore only: no ':', '=', '/', '|' or '^' of key parameters.
+        boolean isSuiteName(String text) {
+          for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            boolean letter = (c >= (char) 'a' && c <= (char) 'z') || (c >= (char) 'A' && c <= (char) 'Z');
+            if (letter == false && isAsciiDigit(c) == false && c != (char) '_') {
+              return false;
+            }
+          }
+          return text.isEmpty() == false;
+        }
+
+        // key-params = <key-method>:<key-info> [;<key-method>:<key-info>]. The key of inline: ends at the first '|', which
+        // base64 never holds, so the lifetime and the MKI stay. The info of any other key method is replaced as a whole.
+        String redactKeyParams(String params) {
+          List entries = new ArrayList();
+          for (String entry : params.splitOnToken(';')) {
+            int colon = entry.indexOf(':');
+            if (entry.isEmpty()) {
+              entries.add(entry);
+            } else if (colon <= 0) {
+              entries.add(marker());
+            } else if (entry.substring(0, colon).equalsIgnoreCase('inline')) {
+              int bar = entry.indexOf('|');
+              entries.add(entry.substring(0, colon + 1) + marker() + (bar < 0 ? '' : entry.substring(bar)));
+            } else {
+              entries.add(entry.substring(0, colon + 1) + marker());
+            }
+          }
+          return String.join(';', entries);
+        }
+
+        // The session parameters of RFC 4568 section 6.3. Anything else is replaced, and FEC_KEY carries key parameters.
+        String redactSessionParam(String token) {
+          int equal = token.indexOf('=');
+          String name = equal < 0 ? token : token.substring(0, equal);
+          String value = equal < 0 ? null : token.substring(equal + 1);
+          List FLAGS = ['UNENCRYPTED_SRTP', 'UNENCRYPTED_SRTCP', 'UNAUTHENTICATED_SRTP'];
+          if (token.isEmpty() || (value == null && FLAGS.contains(name))) {
+            return token;
+          }
+          if (value != null && (name == 'KDR' || name == 'WSH') && isNumber(value)) {
+            return token;
+          }
+          if (value != null && name == 'FEC_ORDER' && isSuiteName(value)) {
+            return token;
+          }
+          return name == 'FEC_KEY' && value != null ? name + '=' + marker() : marker();
+        }
+
+        // The text after a=crypto: up to the end of the line.
+        String redactCrypto(String text) {
+          String[] parts = text.splitOnToken(' ');
+          List used = new ArrayList();
+          for (int i = 0; i < parts.length; i++) {
+            if (parts[i].isEmpty() == false) {
+              used.add(i);
+            }
+          }
+          boolean layout = used.size() >= 3 && indexOfIgnoreCase(text, cryptoPrefix(), 0) < 0 && isNumber(parts[used.get(0)])
+              && isSuiteName(parts[used.get(1)]) && parts[used.get(2)].indexOf(':') > 0;
+          if (layout == false) {
+            return marker();
+          }
+          parts[used.get(2)] = redactKeyParams(parts[used.get(2)]);
+          for (int k = 3; k < used.size(); k++) {
+            parts[used.get(k)] = redactSessionParam(parts[used.get(k)]);
+          }
+          StringBuilder joined = new StringBuilder();
+          for (int i = 0; i < parts.length; i++) {
+            joined.append(i == 0 ? '' : ' ').append(parts[i]);
+          }
+          return joined.toString();
+        }
+
+        // a=key-mgmt:<protocol> <data>. The protocol stays, the data is replaced.
+        String redactKeyManagement(String text) {
+          int space = text.indexOf(' ');
+          return space < 0 ? text : text.substring(0, space + 1) + marker();
+        }
+
+        // Replaces the key after every inline: up to '|', a space, a tab, ';' or ','.
+        String redactInline(String line) {
+          StringBuilder text = new StringBuilder();
+          int from = 0;
+          int at = indexOfIgnoreCase(line, inlinePrefix(), 0);
+          while (at >= 0) {
+            int start = at + inlinePrefix().length();
+            int end = start;
+            while (end < line.length() && '| ;,'.indexOf(Character.toString(line.charAt(end))) < 0 && line.charAt(end) != (char) 9) {
+              end++;
+            }
+            String key = line.substring(start, end);
+            text.append(line.substring(from, start)).append(key.isEmpty() || key == marker() ? key : marker());
+            from = end;
+            at = indexOfIgnoreCase(line, inlinePrefix(), end);
+          }
+          return text.append(line.substring(from)).toString();
+        }
+
+        // The index of a k= that starts the line after spaces, tabs and bars, or -1.
+        int keyLineStart(String line) {
+          int at = 0;
+          while (at < line.length() && (line.charAt(at) == (char) ' ' || line.charAt(at) == (char) '|' || line.charAt(at) == (char) 9)) {
+            at++;
+          }
+          return line.regionMatches(true, at, 'k=', 0, 2) ? at : -1;
+        }
+
+        String redactLine(String line) {
+          int keyLine = keyLineStart(line);
+          if (keyLine >= 0) {
+            return line.substring(keyLine).trim().equalsIgnoreCase('k=prompt') ? line : line.substring(0, keyLine) + 'k=' + marker();
+          }
+          String result = line;
+          int crypto = indexOfIgnoreCase(line, cryptoPrefix(), 0);
+          int management = indexOfIgnoreCase(line, keyManagementPrefix(), 0);
+          if (crypto >= 0) {
+            int from = crypto + cryptoPrefix().length();
+            result = line.substring(0, from) + redactCrypto(line.substring(from));
+          } else if (management >= 0) {
+            int from = management + keyManagementPrefix().length();
+            result = line.substring(0, from) + redactKeyManagement(line.substring(from));
+          }
+          return redactInline(result);
+        }
+
+        // The line prefix of the SDL frame: <sequence> |<time> |<type> |. The body of the first line starts after it.
+        int framePrefixLength(String line) {
+          int end = 0;
+          for (int field = 0; field < 3; field++) {
+            int bar = line.indexOf(' |', end);
+            if (bar < 0) {
+              return 0;
+            }
+            end = bar + 2;
+          }
+          return end;
+        }
+
+        // [text, separator] pairs. A line ends at CR, LF or CRLF, and the separator is kept as it was.
+        List splitLines(String message) {
+          List lines = new ArrayList();
+          int start = 0;
+          int i = 0;
+          while (i < message.length()) {
+            char c = message.charAt(i);
+            if (c != (char) 10 && c != (char) 13) {
+              i++;
+              continue;
+            }
+            int end = c == (char) 13 && i + 1 < message.length() && message.charAt(i + 1) == (char) 10 ? i + 2 : i + 1;
+            lines.add([message.substring(start, i), message.substring(i, end)]);
+            start = end;
+            i = end;
+          }
+          lines.add([message.substring(start), '']);
+          return lines;
+        }
+
+        StringBuilder text = new StringBuilder();
+        boolean changed = false;
+        List lines = splitLines(ctx.event.original);
+        for (int i = 0; i < lines.size(); i++) {
+          String original = lines.get(i).get(0);
+          int prefix = i == 0 ? framePrefixLength(original) : 0;
+          String line = original.substring(0, prefix) + redactLine(original.substring(prefix));
+          changed = changed || line.equals(original) == false;
+          text.append(line).append(lines.get(i).get(1));
+        }
+        if (changed) {
+          ctx.event.original = text.toString();
+          if (ctx.tags == null) {
+            ctx.tags = new ArrayList();
+          }
+          if (ctx.tags.contains('cucm_srtp_key_redacted') == false) {
+            ctx.tags.add('cucm_srtp_key_redacted');
+          }
+        }
+      on_failure:
+        # Fail closed: a line that could not be checked must not keep a key.
+        - set:
+            tag: redact_srtp_keys_set_event_original
+            field: event.original
+            value: Record message removed because the SRTP key redaction failed
+        - append:
+            tag: redact_srtp_keys_append_error_message
+            field: error.message
+            value: "{{{_ingest.on_failure_processor_type}}} {{{_ingest.on_failure_processor_tag}}}: {{{_ingest.on_failure_message}}}"
+  - dot_expander:
+      tag: expand_quality_limits
+      description: >-
+        The Agent sends the limits of the call quality grade as the flat key "cisco_cucm._quality" (a field name with a dot),
+        not as an object. This turns it into the nested cisco_cucm._quality that the processors below and the cdr pipeline read.
+      field: cisco_cucm._quality
+      if: ctx['cisco_cucm._quality'] != null
+  - set:
+      tag: set_ecs_version
+      field: ecs.version
+      value: "9.3.0"
+  - set:
+      tag: set_event_module
+      field: event.module
+      value: cisco_cucm
+  - set:
+      tag: set_event_kind
+      field: event.kind
+      value: event
+  - script:
+      tag: parse_path
+      description: >-
+        Splits the path of a stored file. Below logs/ it is
+        <data>/logs/<cluster>/<node>/<service>/<YYYY-MM-DD>/[<dir>/]<name>: the first /logs/ whose
+        remainder has the day folder as its fourth segment is the root, so a data root that contains a logs
+        segment is read right. Below live/ it is <data>/live/<cluster>/<node>/<service>/[<dir>/]<name> without a
+        day folder: the last /live/ with at least four segments after it is the root, and only if the
+        name carries a generation tag ~g<YYYYMMDDTHHMMSSZ>, which every live file has. A <dir>
+        segment named live with three more segments below it stays ambiguous: the last /live/ is taken when its
+        remainder fits. The day folder is checked for the shape NNNN-NN-NN only, not as a calendar date. Text after
+        the tag and an earlier valid tag in the same name are accepted: the name only has to hold one valid tag.
+        The last segment is file.name, the segments between the fixed ones and the name are cisco_cucm.log_dir.
+      lang: painless
+      if: ctx.log?.file?.path instanceof String
+      source: |
+        // Painless has no shared code: this script is copied byte for byte into the sdl, calllog, audit_app and audit_os pipelines and the copies must stay identical.
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean isDay(String text) {
+          int DAY_LENGTH = 10;
+          int FIRST_DASH = 4;
+          int SECOND_DASH = 7;
+          if (text.length() != DAY_LENGTH) {
+            return false;
+          }
+          for (int i = 0; i < DAY_LENGTH; i++) {
+            char c = text.charAt(i);
+            if (i == FIRST_DASH || i == SECOND_DASH) {
+              if (c != (char) '-') {
+                return false;
+              }
+            } else if (c < (char) '0' || c > (char) '9') {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        // The segments below the first /logs/ that has the day folder as its fourth segment and a name after it, or null.
+        String[] segmentsBelowLogs(String path, int fixedSegments) {
+          String MARKER = '/logs/';
+          int DAY_INDEX = 3;
+          int at = path.indexOf(MARKER);
+          while (at >= 0) {
+            String[] parts = path.substring(at + MARKER.length()).splitOnToken('/');
+            if (parts.length >= fixedSegments + 1 && isDay(parts[DAY_INDEX])) {
+              return parts;
+            }
+            at = path.indexOf(MARKER, at + 1);
+          }
+          return null;
+        }
+
+        // True if the name holds ~g followed by 8 digits, T, 6 digits and Z (the last ~g that fits counts).
+        boolean hasGenerationTag(String name) {
+          String PREFIX = '~g';
+          String SHAPE = 'DDDDDDDDTDDDDDDZ';
+          int at = name.lastIndexOf(PREFIX);
+          while (at >= 0) {
+            int from = at + PREFIX.length();
+            if (name.length() >= from + SHAPE.length()) {
+              boolean fits = true;
+              for (int i = 0; i < SHAPE.length() && fits; i++) {
+                char c = name.charAt(from + i);
+                fits = SHAPE.charAt(i) == (char) 'D' ? (c >= (char) '0' && c <= (char) '9') : c == SHAPE.charAt(i);
+              }
+              if (fits) {
+                return true;
+              }
+            }
+            at = at == 0 ? -1 : name.lastIndexOf(PREFIX, at - 1);
+          }
+          return false;
+        }
+
+        // The segments below the last /live/ that has at least the fixed segments and a name with a generation tag, or null.
+        String[] segmentsBelowLive(String path, int fixedSegments) {
+          String MARKER = '/live/';
+          int at = path.lastIndexOf(MARKER);
+          while (at >= 0) {
+            String[] parts = path.substring(at + MARKER.length()).splitOnToken('/');
+            if (parts.length >= fixedSegments + 1 && hasGenerationTag(parts[parts.length - 1])) {
+              return parts;
+            }
+            at = at == 0 ? -1 : path.lastIndexOf(MARKER, at - 1);
+          }
+          return null;
+        }
+
+        // Number of segments before <dir>: cluster, node, service and, below logs/, the day folder.
+        int LOGS_FIXED_SEGMENTS = 4;
+        int LIVE_FIXED_SEGMENTS = 3;
+        String path = ctx.log.file.path;
+        int fixedSegments = LOGS_FIXED_SEGMENTS;
+        String[] parts = segmentsBelowLogs(path, fixedSegments);
+        if (parts == null) {
+          fixedSegments = LIVE_FIXED_SEGMENTS;
+          parts = segmentsBelowLive(path, fixedSegments);
+        }
+        if (parts == null) {
+          throw new IllegalArgumentException('log.file.path has neither <cluster>/<node>/<service>/<YYYY-MM-DD>/[<dir>/]<name> below logs/ nor <cluster>/<node>/<service>/[<dir>/]<name>~g<YYYYMMDDTHHMMSSZ><ext> below live/');
+        }
+        if (ctx.cisco_cucm == null) {
+          ctx.cisco_cucm = new HashMap();
+        }
+        ctx.cisco_cucm.cluster = parts[0];
+        ctx.cisco_cucm.node = parts[1];
+        ctx.cisco_cucm.service = parts[2];
+        if (ctx.file == null) {
+          ctx.file = new HashMap();
+        }
+        ctx.file.name = parts[parts.length - 1];
+        if (parts.length > fixedSegments + 1) {
+          StringBuilder dir = new StringBuilder(parts[fixedSegments]);
+          for (int i = fixedSegments + 1; i < parts.length - 1; i++) {
+            dir.append('/').append(parts[i]);
+          }
+          ctx.cisco_cucm.log_dir = dir.toString();
+        }
+  - set:
+      tag: set_reference_ingest_time
+      description: The reference time for estimates is the ingest time, replaced below by event.created if that is a string.
+      field: _tmp.reference
+      value: "{{{_ingest.timestamp}}}"
+  - set:
+      tag: set_reference_created
+      field: _tmp.reference
+      value: "{{{event.created}}}"
+      if: ctx.event?.created instanceof String
+  - dissect:
+      tag: parse_record
+      field: event.original
+      pattern: "%{cisco_cucm.sdl.sequence} |%{_tmp.time} |%{cisco_cucm.sdl.type} |%{_tmp.body}"
+  - trim:
+      tag: trim_tmp_time
+      field: _tmp.time
+  - trim:
+      tag: trim_sdl_type
+      field: cisco_cucm.sdl.type
+  - script:
+      tag: set_signal_number
+      description: >-
+        cisco_cucm.sdl.signal_number is the integer part of cisco_cucm.sdl.sequence: 40000017 for 40000017.012. All records of
+        one signal and its digit analysis share it, while the part after the dot differs, so a link must use the
+        integer part only. A sequence whose integer part is not ASCII digits or does not fit a long gives no field;
+        the record gets the tag cucm_value_not_converted and the name goes to cisco_cucm.unconverted_fields.
+      lang: painless
+      if: ctx.cisco_cucm?.sdl?.sequence instanceof String
+      source: |
+        String sequence = ctx.cisco_cucm.sdl.sequence;
+        int dot = sequence.indexOf('.');
+        String integerPart = dot < 0 ? sequence : sequence.substring(0, dot);
+        boolean digits = integerPart.length() > 0;
+        for (int i = 0; i < integerPart.length(); i++) {
+          // ASCII only: Character.isDigit accepts digits of other scripts.
+          char c = integerPart.charAt(i);
+          if (c < (char) '0' || c > (char) '9') {
+            digits = false;
+          }
+        }
+        boolean stored = false;
+        if (digits) {
+          try {
+            ctx.cisco_cucm.sdl.signal_number = Long.parseLong(integerPart);
+            stored = true;
+          } catch (NumberFormatException e) {
+            // Too large for a long: handled below like any other value that does not fit.
+          }
+        }
+        if (stored == false) {
+          if (ctx.tags == null) {
+            ctx.tags = new ArrayList();
+          }
+          if (ctx.tags.contains('cucm_value_not_converted') == false) {
+            ctx.tags.add('cucm_value_not_converted');
+          }
+          if (ctx.cisco_cucm.unconverted_fields == null) {
+            ctx.cisco_cucm.unconverted_fields = new ArrayList();
+          }
+          ctx.cisco_cucm.unconverted_fields.add('cisco_cucm.sdl.signal_number');
+        }
+  # The head of a file is kept: it holds data that no other source has. It passes the steps below like
+  # any record, and the routing rule of the data stream sends it to cisco_cucm.file_header, which parses it.
+  - set:
+      tag: mark_file_head
+      field: cisco_cucm.file_header.kind
+      value: sdl
+      if: ctx.cisco_cucm.sdl.type == 'FileHead'
+  - script:
+      tag: build_timestamp
+      description: >-
+        A record holds only the time of day. The date and the offset come from the stamp that the
+        producer puts into the stored file name, ~h<YYYYMMDD>T<HHMMSSmmm><+|-><HHMM>. The stamp is
+        removed from file.name. Without a valid stamp the line time counts as UTC, the date is the
+        one closest to the reference, and the tag cucm_timestamp_estimated is set.
+      lang: painless
+      source: |
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean digits(String text, int from, int to) {
+          for (int i = from; i < to; i++) {
+            if (text.charAt(i) < (char) '0' || text.charAt(i) > (char) '9') {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        // Returns null for a missing, incomplete or invalid stamp.
+        Map parseStamp(def name) {
+          // Layout of ~h<YYYYMMDD>T<HHMMSSmmm><+|-><HHMM>: each name is the index where a part starts.
+          int STAMP_LENGTH = 25;
+          int DATE_AT = 2;
+          int TIME_AT = 11;
+          int SIGN_AT = 20;
+          int OFFSET_AT = 21;
+          int SEPARATOR_AT = 10;
+          int MAX_OFFSET_MINUTES = 14 * 60;
+          if (name instanceof String == false) {
+            return null;
+          }
+          int at = name.indexOf('~h');
+          if (at < 0 || name.length() < at + STAMP_LENGTH) {
+            return null;
+          }
+          String stamp = name.substring(at, at + STAMP_LENGTH);
+          char sign = stamp.charAt(SIGN_AT);
+          if (stamp.charAt(SEPARATOR_AT) != (char) 'T' || (sign != (char) '+' && sign != (char) '-')
+              || digits(stamp, DATE_AT, SEPARATOR_AT) == false || digits(stamp, TIME_AT, SIGN_AT) == false
+              || digits(stamp, OFFSET_AT, STAMP_LENGTH) == false) {
+            return null;
+          }
+          try {
+            LocalDate date = LocalDate.of(Integer.parseInt(stamp.substring(DATE_AT, DATE_AT + 4)),
+                Integer.parseInt(stamp.substring(DATE_AT + 4, DATE_AT + 6)),
+                Integer.parseInt(stamp.substring(DATE_AT + 6, DATE_AT + 8)));
+            LocalTime head = LocalTime.of(Integer.parseInt(stamp.substring(TIME_AT, TIME_AT + 2)),
+                Integer.parseInt(stamp.substring(TIME_AT + 2, TIME_AT + 4)),
+                Integer.parseInt(stamp.substring(TIME_AT + 4, TIME_AT + 6)),
+                Integer.parseInt(stamp.substring(TIME_AT + 6, SIGN_AT)) * 1000000);
+            int offsetHours = Integer.parseInt(stamp.substring(OFFSET_AT, OFFSET_AT + 2));
+            int offsetMinutes = Integer.parseInt(stamp.substring(OFFSET_AT + 2, STAMP_LENGTH));
+            if (offsetMinutes > 59 || offsetHours * 60 + offsetMinutes > MAX_OFFSET_MINUTES) {
+              return null;
+            }
+            int seconds = (offsetHours * 3600 + offsetMinutes * 60) * (sign == (char) '-' ? -1 : 1);
+            Map result = new HashMap();
+            result.put('date', date);
+            result.put('head', head);
+            result.put('offset', ZoneOffset.ofTotalSeconds(seconds));
+            result.put('offsetText', stamp.substring(SIGN_AT, OFFSET_AT + 2) + ':' + stamp.substring(OFFSET_AT + 2, STAMP_LENGTH));
+            result.put('name', name.substring(0, at) + name.substring(at + STAMP_LENGTH));
+            return result;
+          } catch (Exception e) {
+            return null;
+          }
+        }
+
+        void addTag(Map doc, String tag) {
+          if (doc.get('tags') == null) {
+            doc.put('tags', new ArrayList());
+          }
+          doc.get('tags').add(tag);
+        }
+
+        // Records follow the head in time. A line time that lies more than this far before the head
+        // time means the file ran past midnight, so the record belongs to the next day. A smaller
+        // lead is a clock step and keeps the date.
+        long MIDNIGHT_ROLLOVER_MILLIS = 3600000L;
+        LocalTime line = LocalTime.parse(ctx._tmp.time);
+        Map head = parseStamp(ctx.file?.name);
+        if (head != null) {
+          LocalDate date = head.date;
+          long lead = (head.head.toNanoOfDay() - line.toNanoOfDay()) / 1000000L;
+          if (lead > MIDNIGHT_ROLLOVER_MILLIS) {
+            date = date.plusDays(1);
+          } else if (lead > 0) {
+            addTag(ctx, 'cucm_timestamp_before_head');
+          }
+          ctx['@timestamp'] = ZonedDateTime.of(date, line, head.offset).toInstant().toString();
+          ctx.event.timezone = head.offsetText;
+          ctx.file.name = head.name;
+        } else {
+          String reference = ctx._tmp.reference;
+          ZonedDateTime now = ZonedDateTime.parse(reference).withZoneSameInstant(ZoneOffset.UTC);
+          ZonedDateTime time = now.with(line);
+          if (time.isAfter(now.plusHours(12))) {
+            time = time.minusDays(1);
+          } else if (time.isBefore(now.minusHours(12))) {
+            time = time.plusDays(1);
+          }
+          ctx['@timestamp'] = time.toInstant().toString();
+          addTag(ctx, 'cucm_timestamp_estimated');
+        }
+  - script:
+      tag: parse_file_name
+      description: >-
+        SDL<node>_<process>_<file> in the file name gives cisco_cucm.sdl.node_id, process_id and
+        file_number, for example SDL003_100_000422 is node 3, process 100, file 422. The name is read
+        after build_timestamp has removed the stamp. A name of another form gives no field, no tag
+        and no error, because the name is not a converted value.
+      lang: painless
+      if: ctx.file?.name instanceof String
+      source: |
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        int digitsEnd(String text, int from) {
+          int at = from;
+          while (at < text.length() && text.charAt(at) >= (char) '0' && text.charAt(at) <= (char) '9') {
+            at++;
+          }
+          return at;
+        }
+
+        String name = ctx.file.name;
+        int nodeEnd = name.startsWith('SDL') ? digitsEnd(name, 3) : 0;
+        int processAt = nodeEnd + 1;
+        int processEnd = nodeEnd > 3 && name.startsWith('_', nodeEnd) ? digitsEnd(name, processAt) : 0;
+        int fileAt = processEnd + 1;
+        int fileEnd = processEnd > processAt && name.startsWith('_', processEnd) ? digitsEnd(name, fileAt) : 0;
+        // The producer can add ~<hash><extension> directly after the stem, so ~ ends the number too.
+        boolean ended = fileEnd > fileAt && (fileEnd == name.length() || name.charAt(fileEnd) == (char) '.' || name.charAt(fileEnd) == (char) '~');
+        if (ended) {
+          try {
+            long node = Long.parseLong(name.substring(3, nodeEnd));
+            long process = Long.parseLong(name.substring(processAt, processEnd));
+            long file = Long.parseLong(name.substring(fileAt, fileEnd));
+            ctx.cisco_cucm.sdl.node_id = node;
+            ctx.cisco_cucm.sdl.process_id = process;
+            ctx.cisco_cucm.sdl.file_number = file;
+          } catch (NumberFormatException e) {
+            // A number that does not fit a long is a name of another form.
+          }
+        }
+  - fingerprint:
+      tag: set_document_id
+      description: >-
+        SHA-256 of log.file.path, log.offset and event.original as _id, so a repeated read of the same line of the same
+        file is one document when the input creates (op_type create). Offset 0 counts. It runs after the redaction
+        of the SRTP keys, so event.original is the full line as redacted. Without one of the three values there is no
+        _id; the id never fails a document.
+      fields:
+        - log.file.path
+        - log.offset
+        - event.original
+      target_field: _id
+      method: SHA-256
+      if: ctx.log?.file?.path != null && ctx.log?.offset != null && ctx.event?.original != null
+  - rename:
+      tag: rename_tmp_body_to_message
+      field: _tmp.body
+      target_field: message
+      override: true
+  - remove:
+      tag: remove_quality_limits_outside_cdr
+      description: >-
+        The Agent adds the limits of the call quality grade (expanded to cisco_cucm._quality by expand_quality_limits above) to the records that look like CDR or CMR records.
+        Only the cdr pipeline uses and removes it. This removes it from every record that routing_rules.yml does not
+        send to cisco_cucm.cdr, so it never stays in another stream. The condition is the negation of the file header, CTI, SIP,
+        DNA and cdr rules there; keep them in step.
+      field: cisco_cucm._quality
+      ignore_missing: true
+      if: >-
+        ctx.message == null || ctx.cisco_cucm?.file_header?.kind == 'sdl' || ctx.cisco_cucm?.service == 'CiscoCTIManager'
+        || ctx.message.contains('Incoming SIP ') || ctx.message.contains('Outgoing SIP ')
+        || ctx.message.contains('PretransformDigitString=') || ctx.message.contains('Digit analysis: match(')
+        || (ctx.cisco_cucm?.sdl?.type == 'SdlSig' && ctx.message.startsWith('DaReq ') && ctx.message.contains('CI='))
+        || (ctx.message.contains('star_DaReq') && ctx.message.contains('Matching ')) || ctx.message.contains('EnvProcessCdr::') == false
+        || (ctx.message.contains(' CDR ') == false && ctx.message.contains(' CMR ') == false)
+        || ctx.message.contains(',') == false
+  - remove:
+      tag: remove_tmp
+      field: _tmp
+      ignore_missing: true
+on_failure:
+  - append:
+      tag: append_pipeline_error_message
+      field: error.message
+      value: >-
+        Processor '{{{ _ingest.on_failure_processor_type }}}'
+        {{{#_ingest.on_failure_processor_tag}}}with tag '{{{ _ingest.on_failure_processor_tag }}}'
+        {{{/_ingest.on_failure_processor_tag}}}in pipeline '{{{ _ingest.pipeline }}}'
+        failed with message '{{{ _ingest.on_failure_message }}}'
+  - set:
+      tag: set_pipeline_error_to_event_kind
+      field: event.kind
+      value: pipeline_error
+  - append:
+      tag: append_preserve_original_event_on_failure
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false
+  - remove:
+      tag: remove_quality_on_failure
+      field: cisco_cucm._quality
+      ignore_missing: true
+  # The record stays in this stream when it fails (no routing after a pipeline-level on_failure), and it must
+  # not keep the mark of a header.
+  - remove:
+      tag: remove_file_header_on_failure
+      field: cisco_cucm.file_header
+      ignore_missing: true

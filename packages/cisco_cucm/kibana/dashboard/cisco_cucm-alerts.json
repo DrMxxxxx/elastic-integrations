@@ -1,0 +1,140 @@
+{
+    "attributes": {
+        "description": "RTMT alerts over time, the alerts active now and the node of each alert, filterable by cluster, node and alert.",
+        "hits": 0,
+        "kibanaSavedObjectMeta": {
+            "searchSourceJSON": "{\"query\": {\"query\": \"\", \"language\": \"kuery\"}, \"filter\": [{\"$state\": {\"store\": \"appState\"}, \"meta\": {\"alias\": null, \"disabled\": false, \"negate\": false, \"key\": \"data_stream.dataset\", \"type\": \"phrases\", \"params\": [\"cisco_cucm.alert_log\", \"cisco_cucm.alert_state\", \"cisco_cucm.syslog\"]}, \"query\": {\"bool\": {\"minimum_should_match\": 1, \"should\": [{\"match_phrase\": {\"data_stream.dataset\": \"cisco_cucm.alert_log\"}}, {\"match_phrase\": {\"data_stream.dataset\": \"cisco_cucm.alert_state\"}}, {\"match_phrase\": {\"data_stream.dataset\": \"cisco_cucm.syslog\"}}]}}}]}"
+        },
+        "optionsJSON": "{\"useMargins\": true, \"syncColors\": false, \"syncCursor\": true, \"syncTooltips\": false, \"hidePanelTitles\": false}",
+        "panelsJSON": "[{\"type\": \"links\", \"embeddableConfig\": {\"title\": \"CUCM dashboards\", \"hide_title\": true, \"layout\": \"horizontal\", \"links\": [{\"type\": \"dashboardLink\", \"label\": \"Cluster\", \"options\": {\"open_in_new_tab\": false, \"use_filters\": false, \"use_time_range\": true}, \"destinationRefName\": \"link_cisco_cucm-cluster_dashboard\"}, {\"type\": \"dashboardLink\", \"label\": \"Alerts\", \"options\": {\"open_in_new_tab\": false, \"use_filters\": false, \"use_time_range\": true}, \"destinationRefName\": \"link_cisco_cucm-alerts_dashboard\"}, {\"type\": \"dashboardLink\", \"label\": \"Audit\", \"options\": {\"open_in_new_tab\": false, \"use_filters\": false, \"use_time_range\": true}, \"destinationRefName\": \"link_cisco_cucm-audit_dashboard\"}, {\"type\": \"dashboardLink\", \"label\": \"Calls\", \"options\": {\"open_in_new_tab\": false, \"use_filters\": false, \"use_time_range\": true}, \"destinationRefName\": \"link_cisco_cucm-calls_dashboard\"}, {\"type\": \"dashboardLink\", \"label\": \"Devices\", \"options\": {\"open_in_new_tab\": false, \"use_filters\": false, \"use_time_range\": true}, \"destinationRefName\": \"link_cisco_cucm-devices_dashboard\"}]}, \"panelIndex\": \"links\", \"gridData\": {\"x\": 0, \"y\": 0, \"w\": 48, \"h\": 3, \"i\": \"links\"}}, {\"type\": \"vis\", \"embeddableConfig\": {\"title\": \"Alerts active now\", \"attributes\": {\"visualizationType\": \"lnsMetric\", \"title\": \"\", \"references\": [], \"version\": 2, \"state\": {\"datasourceStates\": {\"textBased\": {\"layers\": {\"layer_0\": {\"index\": \"metrics-cisco_cucm_latest.alert_state-9efbbd8f5833df655aab97c1b99e7c478082ade426a905c729a6ab36d5027639\", \"query\": {\"esql\": \"FROM metrics-cisco_cucm_latest.alert_state\\n| STATS polled = COUNT(*), triggered = COUNT(*) WHERE cisco_cucm.alert.triggered == 1 AND (cisco_cucm.alert.last_cleared IS NULL OR cisco_cucm.alert.last_triggered IS NULL OR cisco_cucm.alert.last_cleared < cisco_cucm.alert.last_triggered)\\n| EVAL triggered = CASE(polled > 0, triggered)\\n| KEEP triggered\"}, \"columns\": [{\"columnId\": \"metric_accessor_metric\", \"fieldName\": \"triggered\", \"label\": \"Alerts active now\", \"customLabel\": true, \"meta\": {\"type\": \"number\"}, \"params\": {\"format\": {\"id\": \"number\", \"params\": {\"decimals\": 0, \"compact\": false}}}}], \"ignoreGlobalFilters\": false}}}}, \"internalReferences\": [{\"type\": \"index-pattern\", \"id\": \"metrics-cisco_cucm_latest.alert_state-9efbbd8f5833df655aab97c1b99e7c478082ade426a905c729a6ab36d5027639\", \"name\": \"indexpattern-datasource-layer-layer_0\"}], \"visualization\": {\"layerId\": \"layer_0\", \"layerType\": \"data\", \"metricAccessor\": \"metric_accessor_metric\", \"showBar\": false, \"density\": \"default\", \"palette\": {\"type\": \"custom\", \"name\": \"custom\", \"params\": {\"name\": \"custom\", \"rangeType\": \"number\", \"rangeMin\": 0, \"rangeMax\": 100000, \"continuity\": \"above\", \"reverse\": false, \"progression\": \"fixed\", \"steps\": 2, \"maxSteps\": 5, \"stops\": [{\"color\": \"#3EA86B\", \"stop\": 1}, {\"color\": \"#D63A3A\", \"stop\": 100000}], \"colorStops\": [{\"color\": \"#3EA86B\", \"stop\": 0}, {\"color\": \"#D63A3A\", \"stop\": 1}]}}, \"applyColorTo\": \"background\"}, \"adHocDataViews\": {\"metrics-cisco_cucm_latest.alert_state-9efbbd8f5833df655aab97c1b99e7c478082ade426a905c729a6ab36d5027639\": {\"id\": \"metrics-cisco_cucm_latest.alert_state-9efbbd8f5833df655aab97c1b99e7c478082ade426a905c729a6ab36d5027639\", \"title\": \"metrics-cisco_cucm_latest.alert_state\", \"name\": \"metrics-cisco_cucm_latest.alert_state\", \"sourceFilters\": [], \"allowNoIndex\": false, \"type\": \"esql\"}}, \"query\": {\"esql\": \"FROM metrics-cisco_cucm_latest.alert_state\\n| STATS polled = COUNT(*), triggered = COUNT(*) WHERE cisco_cucm.alert.triggered == 1 AND (cisco_cucm.alert.last_cleared IS NULL OR cisco_cucm.alert.last_triggered IS NULL OR cisco_cucm.alert.last_cleared < cisco_cucm.alert.last_triggered)\\n| EVAL triggered = CASE(polled > 0, triggered)\\n| KEEP triggered\"}, \"filters\": []}}, \"hidePanelTitles\": true, \"description\": \"Number of RTMT alerts active now (triggered and not cleared since); 0 is good. Shows the last poll; empty when the time range does not end at now.\"}, \"panelIndex\": \"alerts_now_wide\", \"gridData\": {\"x\": 0, \"y\": 3, \"w\": 8, \"h\": 14, \"i\": \"alerts_now_wide\"}}, {\"type\": \"vis\", \"embeddableConfig\": {\"title\": \"Active alerts\", \"attributes\": {\"visualizationType\": \"lnsDatatable\", \"title\": \"\", \"references\": [], \"version\": 2, \"state\": {\"datasourceStates\": {\"textBased\": {\"layers\": {\"layer_0\": {\"index\": \"metrics-cisco_cucm_latest.alert_state-a25b6ed652739da924feb136728ab5840cf0d7036079a8d6a7f82cc372100aa3\", \"query\": {\"esql\": \"FROM metrics-cisco_cucm_latest.alert_state\\n| WHERE cisco_cucm.alert.triggered == 1 AND (cisco_cucm.alert.last_cleared IS NULL OR cisco_cucm.alert.last_triggered IS NULL OR cisco_cucm.alert.last_cleared < cisco_cucm.alert.last_triggered)\\n| SORT cisco_cucm.alert.last_triggered DESC\\n| KEEP cisco_cucm.alert.display_name, cisco_cucm.node, cisco_cucm.alert.group, cisco_cucm.cluster, cisco_cucm.alert.last_triggered\"}, \"columns\": [{\"columnId\": \"datatable_accessor_row_0\", \"fieldName\": \"cisco_cucm.alert.display_name\", \"label\": \"Alert\", \"customLabel\": true, \"meta\": {\"type\": \"string\"}}, {\"columnId\": \"datatable_accessor_row_1\", \"fieldName\": \"cisco_cucm.node\", \"label\": \"Node (last trigger)\", \"customLabel\": true, \"meta\": {\"type\": \"string\"}}, {\"columnId\": \"datatable_accessor_row_2\", \"fieldName\": \"cisco_cucm.alert.group\", \"label\": \"Group\", \"customLabel\": true, \"meta\": {\"type\": \"string\"}}, {\"columnId\": \"datatable_accessor_row_3\", \"fieldName\": \"cisco_cucm.cluster\", \"label\": \"Cluster\", \"customLabel\": true, \"meta\": {\"type\": \"string\"}}, {\"columnId\": \"datatable_accessor_row_4\", \"fieldName\": \"cisco_cucm.alert.last_triggered\", \"label\": \"Last triggered\", \"customLabel\": true, \"meta\": {\"type\": \"date\"}, \"params\": {\"format\": {\"id\": \"date\", \"params\": {\"pattern\": \"YYYY-MM-DD HH:mm:ss\"}}}}], \"ignoreGlobalFilters\": false}}}}, \"internalReferences\": [{\"type\": \"index-pattern\", \"id\": \"metrics-cisco_cucm_latest.alert_state-a25b6ed652739da924feb136728ab5840cf0d7036079a8d6a7f82cc372100aa3\", \"name\": \"indexpattern-datasource-layer-layer_0\"}], \"visualization\": {\"layerId\": \"layer_0\", \"layerType\": \"data\", \"columns\": [{\"columnId\": \"datatable_accessor_row_0\", \"isTransposed\": false, \"isMetric\": false}, {\"columnId\": \"datatable_accessor_row_1\", \"isTransposed\": false, \"isMetric\": false, \"width\": 170}, {\"columnId\": \"datatable_accessor_row_2\", \"isTransposed\": false, \"isMetric\": false, \"width\": 130}, {\"columnId\": \"datatable_accessor_row_3\", \"isTransposed\": false, \"isMetric\": false, \"width\": 110}, {\"columnId\": \"datatable_accessor_row_4\", \"isTransposed\": false, \"isMetric\": false, \"width\": 170}], \"rowHeight\": \"auto\"}, \"adHocDataViews\": {\"metrics-cisco_cucm_latest.alert_state-a25b6ed652739da924feb136728ab5840cf0d7036079a8d6a7f82cc372100aa3\": {\"id\": \"metrics-cisco_cucm_latest.alert_state-a25b6ed652739da924feb136728ab5840cf0d7036079a8d6a7f82cc372100aa3\", \"title\": \"metrics-cisco_cucm_latest.alert_state\", \"name\": \"metrics-cisco_cucm_latest.alert_state\", \"sourceFilters\": [], \"allowNoIndex\": false, \"type\": \"esql\"}}, \"query\": {\"esql\": \"FROM metrics-cisco_cucm_latest.alert_state\\n| WHERE cisco_cucm.alert.triggered == 1 AND (cisco_cucm.alert.last_cleared IS NULL OR cisco_cucm.alert.last_triggered IS NULL OR cisco_cucm.alert.last_cleared < cisco_cucm.alert.last_triggered)\\n| SORT cisco_cucm.alert.last_triggered DESC\\n| KEEP cisco_cucm.alert.display_name, cisco_cucm.node, cisco_cucm.alert.group, cisco_cucm.cluster, cisco_cucm.alert.last_triggered\"}, \"filters\": []}}, \"description\": \"RTMT alerts active at the last poll, newest trigger first. The node is the one of the last trigger; it can be missing for cluster-wide alerts or if CUCM did not answer.\"}, \"panelIndex\": \"alerts_active\", \"gridData\": {\"x\": 8, \"y\": 3, \"w\": 40, \"h\": 14, \"i\": \"alerts_active\"}}, {\"type\": \"vis\", \"embeddableConfig\": {\"title\": \"Alerts over time\", \"attributes\": {\"visualizationType\": \"lnsXY\", \"title\": \"\", \"references\": [], \"version\": 2, \"state\": {\"datasourceStates\": {\"textBased\": {\"layers\": {\"layer_0\": {\"index\": \"logs-cisco_cucm.alert_log-*,logs-cisco_cucm.syslog-*-f5d7995667474b7c551ee8b3c777be5acebf14a2b14bc896ab3f65c4470ba06d\", \"query\": {\"esql\": \"FROM logs-cisco_cucm.alert_log-*, logs-cisco_cucm.syslog-*\\n| WHERE cisco_cucm.alert.display_name IS NOT NULL\\n| EVAL alert = COALESCE(cisco_cucm.alert.display_name, \\\"Unknown\\\")\\n| STATS alerts = COUNT(*) BY bucket = BUCKET(@timestamp, 75, ?_tstart, ?_tend), alert\\n| INLINE STATS series_total = SUM(alerts), first_bucket = MIN(bucket) BY alert\\n| EVAL rank_total = CASE(bucket == first_bucket, series_total)\\n| INLINE STATS ranked = TOP(rank_total, 10, \\\"desc\\\")\\n| EVAL alert = CASE(MV_COUNT(ranked) <= 9 OR series_total > MV_MIN(ranked), alert, \\\"Other\\\")\\n| STATS alerts = SUM(alerts) BY bucket, alert\\n| SORT bucket\\n| LIMIT 10000\"}, \"columns\": [{\"columnId\": \"x\", \"fieldName\": \"bucket\", \"meta\": {\"type\": \"date\"}}, {\"columnId\": \"y\", \"fieldName\": \"alerts\", \"meta\": {\"type\": \"number\"}}, {\"columnId\": \"breakdown\", \"fieldName\": \"alert\", \"meta\": {\"type\": \"string\"}}], \"ignoreGlobalFilters\": false, \"timeField\": \"@timestamp\"}}}}, \"internalReferences\": [{\"type\": \"index-pattern\", \"id\": \"logs-cisco_cucm.alert_log-*,logs-cisco_cucm.syslog-*-f5d7995667474b7c551ee8b3c777be5acebf14a2b14bc896ab3f65c4470ba06d\", \"name\": \"indexpattern-datasource-layer-layer_0\"}], \"visualization\": {\"preferredSeriesType\": \"bar_stacked\", \"layers\": [{\"layerId\": \"layer_0\", \"layerType\": \"data\", \"seriesType\": \"bar_stacked\", \"xAccessor\": \"x\", \"accessors\": [\"y\"], \"yConfig\": [{\"axisMode\": \"left\", \"forAccessor\": \"y\"}], \"splitAccessors\": [\"breakdown\"], \"colorMapping\": {\"colorMode\": {\"type\": \"categorical\"}, \"paletteId\": \"default\", \"assignments\": [{\"rules\": [], \"color\": {\"type\": \"colorCode\", \"colorCode\": \"#16C5C0\"}}, {\"rules\": [], \"color\": {\"type\": \"colorCode\", \"colorCode\": \"#61A2FF\"}}, {\"rules\": [], \"color\": {\"type\": \"colorCode\", \"colorCode\": \"#B386F9\"}}, {\"rules\": [], \"color\": {\"type\": \"colorCode\", \"colorCode\": \"#EE72A6\"}}, {\"rules\": [], \"color\": {\"type\": \"colorCode\", \"colorCode\": \"#6092C0\"}}, {\"rules\": [], \"color\": {\"type\": \"colorCode\", \"colorCode\": \"#9170B8\"}}, {\"rules\": [], \"color\": {\"type\": \"colorCode\", \"colorCode\": \"#D36086\"}}, {\"rules\": [], \"color\": {\"type\": \"colorCode\", \"colorCode\": \"#AA6556\"}}, {\"rules\": [], \"color\": {\"type\": \"colorCode\", \"colorCode\": \"#7B8794\"}}], \"specialAssignments\": [{\"rules\": [{\"type\": \"other\"}], \"color\": {\"type\": \"loop\"}}]}}], \"legend\": {\"isVisible\": true, \"position\": \"bottom\", \"layout\": \"list\"}, \"axisTitlesVisibilitySettings\": {\"x\": false, \"yLeft\": false, \"yRight\": true}}, \"adHocDataViews\": {\"logs-cisco_cucm.alert_log-*,logs-cisco_cucm.syslog-*-f5d7995667474b7c551ee8b3c777be5acebf14a2b14bc896ab3f65c4470ba06d\": {\"id\": \"logs-cisco_cucm.alert_log-*,logs-cisco_cucm.syslog-*-f5d7995667474b7c551ee8b3c777be5acebf14a2b14bc896ab3f65c4470ba06d\", \"title\": \"logs-cisco_cucm.alert_log-*,logs-cisco_cucm.syslog-*\", \"name\": \"logs-cisco_cucm.alert_log-*,logs-cisco_cucm.syslog-*\", \"sourceFilters\": [], \"allowNoIndex\": false, \"type\": \"esql\", \"timeFieldName\": \"@timestamp\"}}, \"query\": {\"esql\": \"FROM logs-cisco_cucm.alert_log-*, logs-cisco_cucm.syslog-*\\n| WHERE cisco_cucm.alert.display_name IS NOT NULL\\n| EVAL alert = COALESCE(cisco_cucm.alert.display_name, \\\"Unknown\\\")\\n| STATS alerts = COUNT(*) BY bucket = BUCKET(@timestamp, 75, ?_tstart, ?_tend), alert\\n| INLINE STATS series_total = SUM(alerts), first_bucket = MIN(bucket) BY alert\\n| EVAL rank_total = CASE(bucket == first_bucket, series_total)\\n| INLINE STATS ranked = TOP(rank_total, 10, \\\"desc\\\")\\n| EVAL alert = CASE(MV_COUNT(ranked) <= 9 OR series_total > MV_MIN(ranked), alert, \\\"Other\\\")\\n| STATS alerts = SUM(alerts) BY bucket, alert\\n| SORT bucket\\n| LIMIT 10000\"}, \"filters\": []}}, \"description\": \"Alert events per time bucket; the 9 most frequent alerts, the rest as Other. The Cluster filter hides syslog alerts.\"}, \"panelIndex\": \"alerts_over_time\", \"gridData\": {\"x\": 0, \"y\": 17, \"w\": 24, \"h\": 12, \"i\": \"alerts_over_time\"}}, {\"type\": \"vis\", \"embeddableConfig\": {\"title\": \"Most frequent alerts\", \"attributes\": {\"visualizationType\": \"lnsXY\", \"title\": \"\", \"references\": [], \"version\": 2, \"state\": {\"datasourceStates\": {\"textBased\": {\"layers\": {\"layer_0\": {\"index\": \"logs-cisco_cucm.alert_log-*,logs-cisco_cucm.syslog-*-cddcf734642defa3d9662ea242b23564c553855b6fef928eff378e03ab67c33a\", \"query\": {\"esql\": \"FROM logs-cisco_cucm.alert_log-*, logs-cisco_cucm.syslog-*\\n| WHERE cisco_cucm.alert.display_name IS NOT NULL\\n| STATS alerts = COUNT(*) BY alert = cisco_cucm.alert.display_name\\n| SORT alerts DESC, alert\\n| LIMIT 10\"}, \"columns\": [{\"columnId\": \"x\", \"fieldName\": \"alert\", \"meta\": {\"type\": \"string\"}}, {\"columnId\": \"y\", \"fieldName\": \"alerts\", \"meta\": {\"type\": \"number\"}}], \"ignoreGlobalFilters\": false, \"timeField\": \"@timestamp\"}}}}, \"internalReferences\": [{\"type\": \"index-pattern\", \"id\": \"logs-cisco_cucm.alert_log-*,logs-cisco_cucm.syslog-*-cddcf734642defa3d9662ea242b23564c553855b6fef928eff378e03ab67c33a\", \"name\": \"indexpattern-datasource-layer-layer_0\"}], \"visualization\": {\"preferredSeriesType\": \"bar_horizontal\", \"layers\": [{\"layerId\": \"layer_0\", \"layerType\": \"data\", \"seriesType\": \"bar_horizontal\", \"xAccessor\": \"x\", \"accessors\": [\"y\"], \"yConfig\": [{\"axisMode\": \"left\", \"forAccessor\": \"y\"}]}], \"legend\": {\"isVisible\": false, \"position\": \"bottom\", \"layout\": \"list\"}, \"axisTitlesVisibilitySettings\": {\"x\": false, \"yLeft\": false, \"yRight\": true}}, \"adHocDataViews\": {\"logs-cisco_cucm.alert_log-*,logs-cisco_cucm.syslog-*-cddcf734642defa3d9662ea242b23564c553855b6fef928eff378e03ab67c33a\": {\"id\": \"logs-cisco_cucm.alert_log-*,logs-cisco_cucm.syslog-*-cddcf734642defa3d9662ea242b23564c553855b6fef928eff378e03ab67c33a\", \"title\": \"logs-cisco_cucm.alert_log-*,logs-cisco_cucm.syslog-*\", \"name\": \"logs-cisco_cucm.alert_log-*,logs-cisco_cucm.syslog-*\", \"sourceFilters\": [], \"allowNoIndex\": false, \"type\": \"esql\", \"timeFieldName\": \"@timestamp\"}}, \"query\": {\"esql\": \"FROM logs-cisco_cucm.alert_log-*, logs-cisco_cucm.syslog-*\\n| WHERE cisco_cucm.alert.display_name IS NOT NULL\\n| STATS alerts = COUNT(*) BY alert = cisco_cucm.alert.display_name\\n| SORT alerts DESC, alert\\n| LIMIT 10\"}, \"filters\": []}}, \"description\": \"The 10 alerts with the most events in the time range. The Cluster filter hides syslog alerts.\"}, \"panelIndex\": \"alerts_frequent\", \"gridData\": {\"x\": 24, \"y\": 17, \"w\": 24, \"h\": 12, \"i\": \"alerts_frequent\"}}, {\"version\": \"9.6.0\", \"type\": \"search\", \"gridData\": {\"x\": 0, \"y\": 29, \"w\": 48, \"h\": 16, \"i\": \"alerts_list\"}, \"panelIndex\": \"alerts_list\", \"embeddableConfig\": {\"title\": \"Alerts\", \"description\": \"RTMT alerts of the alert log and of syslog in the time range, newest first; open a row for all fields. With a node selected, alerts without a known node are not shown.\"}, \"panelRefName\": \"panel_alerts_list\"}]",
+        "pinned_panels": {
+            "panels": {
+                "alerts_alert": {
+                    "config": {
+                        "dataViewRefName": "alerts_alert:optionsListDataView",
+                        "exclude": false,
+                        "exists_selected": false,
+                        "field_name": "cisco_cucm.alert.display_name",
+                        "ignore_validations": false,
+                        "run_past_timeout": false,
+                        "search_technique": "exact",
+                        "selected_options": [],
+                        "single_select": false,
+                        "sort": {
+                            "by": "_count",
+                            "direction": "desc"
+                        },
+                        "title": "Alert",
+                        "use_global_filters": true,
+                        "values_source": "field"
+                    },
+                    "grow": true,
+                    "order": 2,
+                    "type": "options_list_control",
+                    "width": "medium"
+                },
+                "alerts_cluster": {
+                    "config": {
+                        "dataViewRefName": "alerts_cluster:optionsListDataView",
+                        "exclude": false,
+                        "exists_selected": false,
+                        "field_name": "cisco_cucm.cluster",
+                        "ignore_validations": false,
+                        "run_past_timeout": false,
+                        "search_technique": "exact",
+                        "selected_options": [],
+                        "single_select": false,
+                        "sort": {
+                            "by": "_count",
+                            "direction": "desc"
+                        },
+                        "title": "Cluster",
+                        "use_global_filters": true,
+                        "values_source": "field"
+                    },
+                    "grow": true,
+                    "order": 0,
+                    "type": "options_list_control",
+                    "width": "medium"
+                },
+                "alerts_node": {
+                    "config": {
+                        "dataViewRefName": "alerts_node:optionsListDataView",
+                        "exclude": false,
+                        "exists_selected": false,
+                        "field_name": "cisco_cucm.node",
+                        "ignore_validations": false,
+                        "run_past_timeout": false,
+                        "search_technique": "exact",
+                        "selected_options": [],
+                        "single_select": false,
+                        "sort": {
+                            "by": "_count",
+                            "direction": "desc"
+                        },
+                        "title": "Node",
+                        "use_global_filters": true,
+                        "values_source": "field"
+                    },
+                    "grow": true,
+                    "order": 1,
+                    "type": "options_list_control",
+                    "width": "medium"
+                }
+            }
+        },
+        "timeRestore": false,
+        "title": "[Logs Cisco CUCM] Alerts"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "id": "cisco_cucm-alerts",
+    "references": [
+        {
+            "id": "cisco_cucm-alerts-list",
+            "name": "panel_alerts_list",
+            "type": "search"
+        },
+        {
+            "id": "cisco_cucm-logs-alerts",
+            "name": "alerts_cluster:optionsListDataView",
+            "type": "index-pattern"
+        },
+        {
+            "id": "cisco_cucm-logs-alerts",
+            "name": "alerts_node:optionsListDataView",
+            "type": "index-pattern"
+        },
+        {
+            "id": "cisco_cucm-logs-alerts",
+            "name": "alerts_alert:optionsListDataView",
+            "type": "index-pattern"
+        },
+        {
+            "id": "cisco_cucm-cluster",
+            "name": "links:link_cisco_cucm-cluster_dashboard",
+            "type": "dashboard"
+        },
+        {
+            "id": "cisco_cucm-alerts",
+            "name": "links:link_cisco_cucm-alerts_dashboard",
+            "type": "dashboard"
+        },
+        {
+            "id": "cisco_cucm-audit",
+            "name": "links:link_cisco_cucm-audit_dashboard",
+            "type": "dashboard"
+        },
+        {
+            "id": "cisco_cucm-calls",
+            "name": "links:link_cisco_cucm-calls_dashboard",
+            "type": "dashboard"
+        },
+        {
+            "id": "cisco_cucm-devices",
+            "name": "links:link_cisco_cucm-devices_dashboard",
+            "type": "dashboard"
+        }
+    ],
+    "type": "dashboard",
+    "typeMigrationVersion": "10.3.0"
+}

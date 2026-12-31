@@ -1,0 +1,64 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-10T09:29:00Z",
+            "cisco_cucm": {
+                "sdl": {
+                    "sequence": "00008000.003",
+                    "signal_number": 8000,
+                    "type": "AppInfo"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00008000.003 |09:29:00.000 |AppInfo  |case no_path"
+            },
+            "message": "case no_path",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-10T09:29:00Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "log_dir": "logs",
+                "node": "cucm1",
+                "sdl": {
+                    "sequence": "00008000.004",
+                    "signal_number": 8000,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoTomcat"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-10T09:30:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00008000.004 |09:29:00.000 |AppInfo  |case first_logs_folder_counts"
+            },
+            "file": {
+                "name": "catalina.out"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoTomcat/2026-11-10/logs/catalina.out"
+                }
+            },
+            "message": "case first_logs_folder_counts",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        }
+    ]
+}

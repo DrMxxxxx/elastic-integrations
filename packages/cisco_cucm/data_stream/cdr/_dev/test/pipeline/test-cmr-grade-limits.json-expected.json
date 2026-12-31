@@ -1,0 +1,1010 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 200,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 50,
+                    "globalCallID_callId": 200,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Good",
+                    "grade_rank": 0,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=4"
+                },
+                "cmr_vq": {
+                    "scs": 4.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000001.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,200,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=4,50",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 201,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 50,
+                    "globalCallID_callId": 201,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Acceptable",
+                    "grade_rank": 1,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=5"
+                },
+                "cmr_vq": {
+                    "scs": 5.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000002.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,201,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=5,50",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 202,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 50,
+                    "globalCallID_callId": 202,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Acceptable",
+                    "grade_rank": 1,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=10"
+                },
+                "cmr_vq": {
+                    "scs": 10.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000003.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,202,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=10,50",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 203,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 50,
+                    "globalCallID_callId": 203,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Poor",
+                    "grade_rank": 2,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=11"
+                },
+                "cmr_vq": {
+                    "scs": 11.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000004.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,203,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=11,50",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 204,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 10,
+                    "globalCallID_callId": 204,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Good",
+                    "grade_rank": 0,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=3"
+                },
+                "cmr_vq": {
+                    "scs": 3.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000005.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,204,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=3,10",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 205,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 10,
+                    "globalCallID_callId": 205,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Acceptable",
+                    "grade_rank": 1,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=4"
+                },
+                "cmr_vq": {
+                    "scs": 4.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000006.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,205,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=4,10",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 206,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 10,
+                    "globalCallID_callId": 206,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Acceptable",
+                    "grade_rank": 1,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=6"
+                },
+                "cmr_vq": {
+                    "scs": 6.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000007.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,206,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=6,10",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 207,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 10,
+                    "globalCallID_callId": 207,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Poor",
+                    "grade_rank": 2,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=7"
+                },
+                "cmr_vq": {
+                    "scs": 7.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000008.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,207,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=7,10",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 208,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 50,
+                    "globalCallID_callId": 208,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Acceptable",
+                    "grade_rank": 1,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=5"
+                },
+                "cmr_vq": {
+                    "scs": 5.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000009.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,208,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=5,50",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 209,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 100,
+                    "globalCallID_callId": 209,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Poor",
+                    "grade_rank": 2,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=8"
+                },
+                "cmr_vq": {
+                    "scs": 8.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000010.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,209,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=8,100",
+            "tags": [
+                "preserve_original_event",
+                "cucm_quality_config_invalid"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 210,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 100,
+                    "globalCallID_callId": 210,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Poor",
+                    "grade_rank": 2,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=8"
+                },
+                "cmr_vq": {
+                    "scs": 8.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000011.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,210,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=8,100",
+            "tags": [
+                "preserve_original_event",
+                "cucm_quality_config_invalid"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 211,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 100,
+                    "globalCallID_callId": 211,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Poor",
+                    "grade_rank": 2,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=8"
+                },
+                "cmr_vq": {
+                    "scs": 8.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000012.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,211,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=8,100",
+            "tags": [
+                "preserve_original_event",
+                "cucm_quality_config_invalid"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 212,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 100,
+                    "globalCallID_callId": 212,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Poor",
+                    "grade_rank": 2,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=8"
+                },
+                "cmr_vq": {
+                    "scs": 8.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000013.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,212,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=8,100",
+            "tags": [
+                "preserve_original_event",
+                "cucm_quality_config_invalid"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 213,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 100,
+                    "globalCallID_callId": 213,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Poor",
+                    "grade_rank": 2,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=8"
+                },
+                "cmr_vq": {
+                    "scs": 8.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000014.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,213,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=8,100",
+            "tags": [
+                "preserve_original_event",
+                "cucm_quality_config_invalid"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 214,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 100,
+                    "globalCallID_callId": 214,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Poor",
+                    "grade_rank": 2,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=8"
+                },
+                "cmr_vq": {
+                    "scs": 8.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000015.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,214,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=8,100",
+            "tags": [
+                "preserve_original_event",
+                "cucm_quality_config_invalid"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "global_call_id": 215,
+                    "global_call_manager_id": 1
+                },
+                "call_identifier": [
+                    6
+                ],
+                "cluster": "lab",
+                "cmr": {
+                    "callIdentifier": 6,
+                    "cdrRecordType": 2,
+                    "dateTimeStamp": "2026-11-06T12:01:00Z",
+                    "deviceName": "v18",
+                    "directoryNum": "v05",
+                    "directoryNumPartition": "v16",
+                    "duration": 100,
+                    "globalCallID_callId": 215,
+                    "globalCallID_callManagerId": 1,
+                    "globalCallId_ClusterID": "v17",
+                    "grade": "Poor",
+                    "grade_rank": 2,
+                    "jitter": 13,
+                    "latency": 14,
+                    "nodeId": 4,
+                    "numberOctetsReceived": 11,
+                    "numberOctetsSent": 9,
+                    "numberPacketsLost": 12,
+                    "numberPacketsReceived": 10,
+                    "numberPacketsSent": 8,
+                    "pkid": "v15",
+                    "varVQMetrics": "Ver=0.90;SCS=8"
+                },
+                "cmr_vq": {
+                    "scs": 8.0
+                },
+                "node": "cucm1",
+                "record": "cmr",
+                "sdl": {
+                    "sequence": "00000016.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CMR record 2,1,215,4,v05,6,1793966460,8,9,10,11,12,13,14,v15,v16,v17,v18,Ver=0.90;SCS=8,100",
+            "tags": [
+                "preserve_original_event",
+                "cucm_quality_config_invalid"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "call": {
+                    "cause": 0,
+                    "cause_text": "No error",
+                    "duration_class": 30,
+                    "duration_range": "30-60 s",
+                    "global_call_id": 300,
+                    "global_call_manager_id": 1,
+                    "local_hour": 12,
+                    "local_weekday": "5 Fri",
+                    "status": "Picked up"
+                },
+                "call_identifier": [
+                    300
+                ],
+                "cdr": {
+                    "callingPartyNumber": "5555100",
+                    "cdrRecordType": 1,
+                    "dateTimeConnect": "2026-11-06T12:00:10Z",
+                    "dateTimeDisconnect": "2026-11-06T12:01:00Z",
+                    "dateTimeOrigination": "2026-11-06T12:00:00Z",
+                    "destDeviceName": "SEP000000000002",
+                    "duration": 50,
+                    "finalCalledPartyNumber": "5555200",
+                    "globalCallID_callId": 300,
+                    "globalCallID_callManagerId": 1,
+                    "lastRedirectRedirectReason": 5,
+                    "origDeviceName": "SEP000000000001",
+                    "origLegCallIdentifier": 300,
+                    "originalCalledPartyNumber": "5555200"
+                },
+                "cluster": "lab",
+                "node": "cucm1",
+                "record": "cdr",
+                "sdl": {
+                    "sequence": "00000099.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "EnvProcessCdr::write CDR record (cdr)1,1,300,300,1793966400,,,,\"5555100\",,,,,,,,,,,,,,,,,,,,,\"5555200\",\"5555200\",,,,,,,,,,,,,,,,,1793966410,1793966460,,,,,,,50,\"SEP000000000001\",\"SEP000000000002\",,,,,,5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

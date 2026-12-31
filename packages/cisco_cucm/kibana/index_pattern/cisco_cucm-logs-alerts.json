@@ -1,0 +1,18 @@
+{
+    "attributes": {
+        "allowHidden": false,
+        "fieldAttrs": "{\"@timestamp\":{\"customLabel\":\"Time\"},\"cisco_cucm.alert.display_name\":{\"customLabel\":\"Alert\"},\"cisco_cucm.alert.name\":{\"customLabel\":\"Alert name\"},\"cisco_cucm.node\":{\"customLabel\":\"Node\"},\"cisco_cucm.alert.description\":{\"customLabel\":\"Description\"}}",
+        "fieldFormatMap": "{}",
+        "fields": "[]",
+        "name": "CUCM alerts",
+        "runtimeFieldMap": "{}",
+        "sourceFilters": "[]",
+        "timeFieldName": "@timestamp",
+        "title": "logs-cisco_cucm.alert_log-*,logs-cisco_cucm.syslog-*"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "id": "cisco_cucm-logs-alerts",
+    "references": [],
+    "type": "index-pattern",
+    "typeMigrationVersion": "8.0.0"
+}

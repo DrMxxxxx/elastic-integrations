@@ -1,0 +1,31 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "node-na",
+                "service": {
+                    "collected_at": "2026-11-06T21:20:00Z",
+                    "name": "Café combining",
+                    "running": 0,
+                    "status": "Stopped"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "cucm_invalid_utf8"
+            ]
+        }
+    ]
+}

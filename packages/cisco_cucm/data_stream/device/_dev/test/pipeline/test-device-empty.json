@@ -1,0 +1,86 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "ALL_EMPTY",
+                        "node": "node-a",
+                        "class": "",
+                        "model": "",
+                        "model_id": "",
+                        "status": "",
+                        "status_reason": "",
+                        "status_time": "",
+                        "ip": "",
+                        "firmware": "",
+                        "user": ""
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "ONLY_NAME",
+                        "node": "node-a"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "EMPTY_FIRMWARE_USER_IP",
+                        "node": "node-a",
+                        "class": "1",
+                        "status": "1",
+                        "ip": "",
+                        "firmware": "",
+                        "user": ""
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "device": {
+                        "name": "NO_NODE",
+                        "node": ""
+                    }
+                }
+            }
+        }
+    ]
+}

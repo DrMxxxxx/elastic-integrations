@@ -1,0 +1,18 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                }
+            },
+            "error": {
+                "code": "6"
+            }
+        }
+    ]
+}

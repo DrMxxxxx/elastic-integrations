@@ -1,0 +1,41 @@
+title: System metrics
+type: metrics
+dataset: cisco_cucm.system
+elasticsearch:
+  index_mode: time_series
+streams:
+  - input: cel
+    title: System metrics
+    description: Read the system counters of every node from one PerfMon session on the publisher, by default every 30 seconds.
+    template_path: cel.yml.hbs
+    vars:
+      - name: interval
+        type: text
+        title: Interval
+        description: Time between two polls, at least 30s and at most 5m (a value outside this range is rejected with a configuration error). The default is 30s, the refresh time of CUCM. The latest status of a node is dropped after 15 minutes without a poll, so a longer interval would empty the system panels.
+        multi: false
+        required: true
+        show_user: true
+        default: 30s
+      - name: tags
+        type: text
+        title: Tags
+        description: Tags that the Agent adds to every event of this stream. The tag forwarded makes the Agent leave out the host.name of its own host.
+        multi: true
+        required: false
+        show_user: false
+      - name: processors
+        type: yaml
+        title: Processors
+        description: Agent processors for this stream, a YAML list. They run on the Agent after the processors of the integration and before the ingest pipeline.
+        multi: false
+        required: false
+        show_user: false
+      - name: enable_request_tracer
+        type: bool
+        title: Enable request tracing
+        description: Write every request and reply of this stream to files on the Agent host. For debugging only, because the files can grow large and hold the data of CUCM.
+        multi: false
+        required: false
+        show_user: false
+        default: false

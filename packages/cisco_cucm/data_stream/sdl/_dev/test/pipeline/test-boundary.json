@@ -1,0 +1,59 @@
+{
+    "events": [
+        {
+            "message": "00001234.001 |11:00:00.500 |AppInfo  |case boundary_3600000_tag_same_date",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h20260305T120000500+0000.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.002 |11:00:00.499 |AppInfo  |case boundary_3600001_next_day",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h20260305T120000500+0000.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.003 |12:00:00.499 |AppInfo  |case boundary_1_tag",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h20260305T120000500+0000.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.004 |12:00:00.500 |AppInfo  |case boundary_0_equal_no_tag",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h20260305T120000500+0000.gz"
+                }
+            }
+        },
+        {
+            "message": "00001234.005 |12:00:00.501 |AppInfo  |case boundary_minus1_no_tag",
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt~h20260305T120000500+0000.gz"
+                }
+            }
+        }
+    ]
+}

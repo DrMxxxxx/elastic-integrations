@@ -1,0 +1,184 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-18T12:00:00.000Z",
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-Test: %[Reason=a %[Foo=b]]: d",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "hostname": "cucm1.example.com",
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-Test: %[Reason=a %[Foo=b]]: d",
+            "tags": [
+                "preserve_original_event",
+                "cucm_syslog_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T12:00:00.000Z",
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-Test: %[Reason=13][Foo=x %[y]]: d",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "hostname": "cucm1.example.com",
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-Test: %[Reason=13][Foo=x %[y]]: d",
+            "tags": [
+                "preserve_original_event",
+                "cucm_syslog_layout_unknown"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "node": "cucm1",
+                "syslog": {
+                    "sequence": 25
+                },
+                "uc": {
+                    "description": "quoted %[Foo=b] text",
+                    "facility": "UC_CALLMANAGER",
+                    "mnemonic": "Test",
+                    "node_id": "cucm1",
+                    "params": {
+                        "Reason": "13"
+                    },
+                    "severity": 3
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-Test: %[Reason=13][NodeID=cucm1]: quoted %[Foo=b] text",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "hostname": "cucm1.example.com",
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-Test: %[Reason=13][NodeID=cucm1]: quoted %[Foo=b] text",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-18T10:15:30.123Z",
+            "cisco_cucm": {
+                "node": "cucm1",
+                "syslog": {
+                    "sequence": 25
+                },
+                "uc": {
+                    "description": "d",
+                    "facility": "UC_CALLMANAGER",
+                    "mnemonic": "Test",
+                    "node_id": "cucm1",
+                    "params": {
+                        "Reason": "50%"
+                    },
+                    "severity": 3
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "category": [
+                    "host"
+                ],
+                "created": "2026-11-18T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-Test: %[Reason=50%][NodeID=cucm1]: d",
+                "timezone": "+00:00",
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "facility": {
+                        "code": 23,
+                        "name": "local7"
+                    },
+                    "hostname": "cucm1.example.com",
+                    "priority": 187,
+                    "severity": {
+                        "code": 3,
+                        "name": "error"
+                    }
+                }
+            },
+            "message": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-Test: %[Reason=50%][NodeID=cucm1]: d",
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

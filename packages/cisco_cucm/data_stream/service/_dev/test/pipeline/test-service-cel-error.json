@@ -1,0 +1,31 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-a",
+                "ast": {
+                    "server": "publisher"
+                }
+            },
+            "error": {
+                "code": "6"
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:05:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-a"
+            },
+            "error": {
+                "code": "http_status_503"
+            }
+        }
+    ]
+}

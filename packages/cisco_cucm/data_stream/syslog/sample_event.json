@@ -1,0 +1,82 @@
+{
+    "@timestamp": "2026-01-15T10:15:30.123Z",
+    "agent": {
+        "ephemeral_id": "048bbd36-993b-4c37-a3fb-b673b4a9782d",
+        "id": "e9a1d5bb-4160-4cae-9c78-d07c681de4f2",
+        "name": "elastic-agent-35216",
+        "type": "filebeat",
+        "version": "9.6.0"
+    },
+    "cisco_cucm": {
+        "node": "cucm-pub",
+        "syslog": {
+            "sequence": 25
+        },
+        "uc": {
+            "app_id": "Cisco CallManager",
+            "cluster_id": "StandAloneCluster",
+            "description": "Device unregistered",
+            "facility": "UC_CALLMANAGER",
+            "mnemonic": "DeviceUnregistered",
+            "node_id": "cucm-pub",
+            "params": {
+                "DeviceName": "SEP0011223344AA",
+                "IPAddress": "192.0.2.20",
+                "Protocol": "SIP",
+                "Reason": "13"
+            },
+            "severity": 3
+        }
+    },
+    "data_stream": {
+        "dataset": "cisco_cucm.syslog",
+        "namespace": "67893",
+        "type": "logs"
+    },
+    "ecs": {
+        "version": "9.3.0"
+    },
+    "elastic_agent": {
+        "id": "e9a1d5bb-4160-4cae-9c78-d07c681de4f2",
+        "snapshot": false,
+        "version": "9.6.0"
+    },
+    "event": {
+        "agent_id_status": "verified",
+        "category": [
+            "host"
+        ],
+        "dataset": "cisco_cucm.syslog",
+        "ingested": "2026-12-23T10:36:03Z",
+        "kind": "event",
+        "module": "cisco_cucm",
+        "timezone": "+00:00",
+        "type": [
+            "info"
+        ]
+    },
+    "input": {
+        "type": "udp"
+    },
+    "log": {
+        "source": {
+            "address": "192.0.2.50:36991"
+        },
+        "syslog": {
+            "facility": {
+                "code": 23,
+                "name": "local7"
+            },
+            "hostname": "cucm-pub.example.com",
+            "priority": 187,
+            "severity": {
+                "code": 3,
+                "name": "error"
+            }
+        }
+    },
+    "message": "<187>25: cucm-pub.example.com: Jan 15 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm-pub]: Device unregistered",
+    "tags": [
+        "forwarded"
+    ]
+}

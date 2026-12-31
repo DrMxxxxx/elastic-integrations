@@ -1,0 +1,79 @@
+{
+    "@timestamp": "2026-12-23T10:27:36.624Z",
+    "agent": {
+        "ephemeral_id": "bf17c544-5ec3-4d88-b004-dba27514b7ad",
+        "id": "0bac0eda-cb34-4922-909d-a7454483d1e8",
+        "name": "elastic-agent-45541",
+        "type": "filebeat",
+        "version": "9.6.0"
+    },
+    "cisco_cucm": {
+        "ast": {
+            "server": "publisher"
+        },
+        "cluster": "example-cluster",
+        "device": {
+            "class": "Phone",
+            "firmware": "LOAD-B",
+            "ip": "192.0.2.12",
+            "key": "example-cluster|SEP0000000000A2",
+            "model": "Example Phone 100",
+            "name": "SEP0000000000A2",
+            "status": "Unregistered",
+            "status_reason": 13,
+            "status_time": "2023-11-14T22:15:00.000Z"
+        },
+        "node": "cucm-ast-mock"
+    },
+    "data_stream": {
+        "dataset": "cisco_cucm.device",
+        "namespace": "27327",
+        "type": "metrics"
+    },
+    "ecs": {
+        "version": "9.3.0"
+    },
+    "elastic_agent": {
+        "id": "0bac0eda-cb34-4922-909d-a7454483d1e8",
+        "snapshot": false,
+        "version": "9.6.0"
+    },
+    "event": {
+        "agent_id_status": "verified",
+        "created": "2026-12-23T10:27:36.624Z",
+        "dataset": "cisco_cucm.device",
+        "ingested": "2026-12-23T10:27:40Z",
+        "kind": "metric",
+        "module": "cisco_cucm"
+    },
+    "host": {
+        "architecture": "x86_64",
+        "containerized": false,
+        "hostname": "elastic-agent-45541",
+        "ip": [
+            "192.0.2.101",
+            "192.0.2.102"
+        ],
+        "mac": [
+            "00-00-5E-00-53-01",
+            "00-00-5E-00-53-02"
+        ],
+        "name": "elastic-agent-45541",
+        "os": {
+            "family": "",
+            "kernel": "6.18.58.1-microsoft-standard-WSL2",
+            "name": "Wolfi",
+            "platform": "wolfi",
+            "type": "linux",
+            "version": "20230201"
+        }
+    },
+    "input": {
+        "type": "cel"
+    },
+    "related": {
+        "ip": [
+            "192.0.2.12"
+        ]
+    }
+}

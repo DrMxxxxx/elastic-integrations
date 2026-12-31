@@ -1,0 +1,64 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-07T13:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 359,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00001234.001",
+                    "signal_number": 1234,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00001234.001 |13:00:01.123 |AppInfo  |case ingested reference without stamp"
+            },
+            "file": {
+                "name": "SDL001_100_000359.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000359.txt.gz"
+                }
+            },
+            "message": "case ingested reference without stamp",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T13:00:01.123Z",
+            "cisco_cucm": {
+                "sdl": {
+                    "sequence": "00001234.002",
+                    "signal_number": 1234,
+                    "type": "AppInfo"
+                }
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "00001234.002 |13:00:01.123 |AppInfo  |case ingested reference without path and with a tag"
+            },
+            "message": "case ingested reference without path and with a tag",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        }
+    ]
+}

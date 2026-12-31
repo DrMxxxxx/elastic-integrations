@@ -1,0 +1,88 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "dna": {
+                    "match_mode": "numeric",
+                    "record": "mode"
+                },
+                "node": "cucm1",
+                "sdl": {
+                    "sequence": "40000030.005",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "Digit Analysis: star_DaReq: Matching Legacy Numeric, digits=5550100",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "dna": {
+                    "match_mode": "sip_url",
+                    "record": "mode"
+                },
+                "node": "cucm1",
+                "sdl": {
+                    "sequence": "40000031.005",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "Digit Analysis: star_DaReq: Matching SIP URL, Numeric User, user=+15550100",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "dna": {
+                    "match_mode": "other",
+                    "record": "mode"
+                },
+                "node": "cucm1",
+                "sdl": {
+                    "sequence": "40000032.005",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "type": [
+                    "info"
+                ]
+            },
+            "message": "Digit Analysis: star_DaReq: Matching Something New digits=5550100",
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

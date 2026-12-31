@@ -1,0 +1,34 @@
+{
+    "events": [
+        {
+            "message": "<187>25: : ccm: 7: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>25: : : 7: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>25: : ccm: 007: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>25: : ccm: 0: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>25: : ccm: 99999999999999999999: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-DeviceUnregistered: %[DeviceName=SEP0011223344AA][IPAddress=192.0.2.20][Protocol=SIP][Reason=13][AppID=Cisco CallManager][ClusterID=StandAloneCluster][NodeID=cucm1]: Device unregistered",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        }
+    ]
+}

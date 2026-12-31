@@ -1,0 +1,49 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "tags": [
+                "cucm_invalid_utf8"
+            ],
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "Cafe",
+                        "timestamp": "1700000420782",
+                        "severity": "2",
+                        "node": "cucm-pub",
+                        "description": " Caf� phone "
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "tags": [
+                "cucm_invalid_utf8"
+            ],
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert_log": {
+                        "name": "CafeBad",
+                        "timestamp": "soon",
+                        "severity": "x",
+                        "node": "cucm-pub"
+                    }
+                }
+            }
+        }
+    ]
+}

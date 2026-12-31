@@ -1,0 +1,172 @@
+{
+    "events": [
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/f.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/AuditApp/f.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/a/b/c/d/f.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/archive/logs/lab/cucm1/CiscoCallManager/2026-11-14/f.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/logs/cucm1/CiscoCallManager/2026-11-14/f.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/live/logs/lab/cucm1/CiscoCallManager/2026-11-14/f.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/logs/sub/f.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoTomcat/2026-11-14/logs/lab/n/s/2026-01-02/f.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/logs/lab/cucm1/CiscoCallManager/2026-11-14/f.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-14/live/lab/n/s/f~g20261120T101500Z.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/live/lab/cucm1/CiscoCallManager/calllogs_00000001~g20261120T101500Z.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/live/lab/cucm1/CiscoTomcat/axl-tomcat/catalina~g20261120T020512Z.out"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/live/lab/cucm1/CiscoTomcat/a/b/c/d/catalina~g20261120T020512Z.out"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/logs/live/lab/cucm1/CiscoTomcat/catalina~g20261120T020512Z.out"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/live/logs/c/n/s/bad/f~g20261120T101500Z.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/live/lab/cucm1/CiscoTomcat/console~g20261120T020512Z"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/live/lab/cucm1/CiscoCallManager/a~g20261120T101500Z~g20261121T111500Z.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/live/lab/cucm1/CiscoCallManager/a~g20261120T101500Z~gbad.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/live/lab/cucm1/CiscoCallManager/f~g20261120T101500Zjunk"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/live/c/n/s/live/a/b/c/f~g20261124T201923Z.txt"
+                }
+            }
+        },
+        {
+            "message": "2026/11/14 13:00:00.001|CC|RELEASE|1001|1002|*|*|16",
+            "log": {
+                "file": {
+                    "path": "/data/live/c/n/s/live/a/f~g20261124T201923Z.txt"
+                }
+            }
+        }
+    ]
+}

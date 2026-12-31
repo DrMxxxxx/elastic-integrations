@@ -1,0 +1,32 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "device": {
+                    "firmware": "LOAD-ß",
+                    "key": "example-cluster|SEP-Büro-Ü1",
+                    "name": "SEP-Büro-Ü1",
+                    "status": "Registered",
+                    "user": "Jörg Müller"
+                },
+                "node": "knoten-ä"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

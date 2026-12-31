@@ -1,0 +1,42 @@
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: cluster
+      type: keyword
+      description: Cluster name, set in the policy.
+    - name: node
+      type: keyword
+      description: Node name. Set from cisco_cucm.alert.node, so that alerts from the alert log and from the syslog share one field.
+    - name: ast
+      type: group
+      fields:
+        - name: server
+          type: keyword
+          description: The server that answered the CUCM metrics request, publisher or fallback.
+    - name: alert
+      type: group
+      fields:
+        - name: name
+          type: keyword
+          description: Name of the alert (Name of the entry).
+        - name: display_name
+          type: keyword
+          description: Name of the alert as shown to users, shared by all alert sources. Copy of cisco_cucm.alert.name.
+        - name: node
+          type: keyword
+          description: Node on which the alert was raised. The Node of the entry, or else the first NodeID named in the text, as written (FQDN).
+        - name: severity
+          type: long
+          description: Severity of the alert as the number that CUCM reports.
+        - name: description
+          type: match_only_text
+          description: Text of the alert, without leading and trailing white space.
+        - name: group_id
+          type: keyword
+          description: Group of the alert (AlertGroupID).
+        - name: sent_to
+          type: keyword
+          description: Recipients of the alert (AlertSentTo). Not set if empty.
+    - name: unconverted_fields
+      type: keyword
+      description: Fields whose value could not be converted to the mapped type. The value was removed, and the record has the tag cucm_value_not_converted.

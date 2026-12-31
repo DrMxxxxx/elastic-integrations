@@ -1,0 +1,23 @@
+{
+    "policy": {
+        "_meta": {
+            "description": "Default retention of the cisco_cucm snapshot streams: 7 days, like the latest transforms. Override it in the component template metrics-cisco_cucm.<stream>@custom."
+        },
+        "phases": {
+            "hot": {
+                "actions": {
+                    "rollover": {
+                        "max_age": "1d",
+                        "max_primary_shard_size": "50gb"
+                    }
+                }
+            },
+            "delete": {
+                "min_age": "7d",
+                "actions": {
+                    "delete": {}
+                }
+            }
+        }
+    }
+}

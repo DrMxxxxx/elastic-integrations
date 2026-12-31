@@ -1,0 +1,655 @@
+{
+    "events": [
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:+1:00,TraceVer: 3.0",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:0100",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:01:00",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:+01:00x",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:+01:0٣",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:+01:00,FileNumber: abc",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:+01:00,FileNumber: -1",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:+01:00,FileNumber: 1.5",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:+01:00,FileNumber:",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:+01:00,FileNumber: ٣",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:+01:00,FileNumber: 9223372036854775808",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:+01:00,AppVersion: memlog=abc",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:+01:00,AppVersion: x memlog=",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:+01:00,AppVersion: memlog=9223372036854775808",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:+01:00,AppVersion: memlog=x memlog=2",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:bad,FileNumber: x,TraceVer: 3.0,AppVersion: memlog=y,AppStartTime: 2026/11/07 08:00:00",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-07T12:00:00Z",
+            "message": "UTC:bad",
+            "ecs": {
+                "version": "9.0.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "timezone": "+01:00"
+            },
+            "file": {
+                "name": "SDL001_100_000001.txt.gz"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "file_header": {
+                    "kind": "sdl"
+                },
+                "sdl": {
+                    "file_number": 1,
+                    "node_id": 1,
+                    "process_id": 100,
+                    "sequence": "00000001.000",
+                    "type": "FileHead"
+                }
+            },
+            "tags": [
+                "forwarded"
+            ]
+        }
+    ]
+}

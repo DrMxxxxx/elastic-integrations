@@ -1,0 +1,1768 @@
+---
+description: Parses SIP messages from SDL records.
+processors:
+  - script:
+      tag: parse_sip_message
+      lang: painless
+      source: |
+        // Painless has no shared code, so this function is repeated in the other scripts that convert.
+        // A value that cannot be converted is removed by the caller, and the record is tagged.
+        void reject(Map record, String name) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains('cucm_value_not_converted') == false) {
+            record.get('tags').add('cucm_value_not_converted');
+          }
+          Map cisco_cucm = record.get('cisco_cucm');
+          if (cisco_cucm.get('unconverted_fields') == null) {
+            cisco_cucm.put('unconverted_fields', new ArrayList());
+          }
+          cisco_cucm.get('unconverted_fields').add(name);
+        }
+
+        boolean isAsciiDigit(char c) {
+          return c >= (char) '0' && c <= (char) '9';
+        }
+
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean isHex(char c) {
+          return isAsciiDigit(c) || (c >= (char) 'a' && c <= (char) 'f') || (c >= (char) 'A' && c <= (char) 'F');
+        }
+
+        // The display name of a From or To value, RFC 3261: quoted (backslash-quote and backslash-backslash are escapes) or the text
+        // before '<'. Returns null if there is none. Throws if a quote is not closed or not followed by
+        // '<'. Only the ASCII characters ", backslash and < are looked at, so any script passes through unchanged.
+        String displayName(String header) {
+          String value = header.trim();
+          if (value.startsWith('"') == false) {
+            int open = value.indexOf('<');
+            return open <= 0 ? null : value.substring(0, open).trim();
+          }
+          StringBuilder name = new StringBuilder();
+          int i = 1;
+          while (i < value.length() && value.charAt(i) != (char) '"') {
+            char c = value.charAt(i);
+            if (c == (char) '\\' && i + 1 < value.length()) {
+              char next = value.charAt(i + 1);
+              if (next != (char) '"' && next != (char) '\\') {
+                name.append(c);
+              }
+              name.append(next);
+              i += 2;
+            } else {
+              name.append(c);
+              i++;
+            }
+          }
+          if (i >= value.length() || value.substring(i + 1).trim().startsWith('<') == false) {
+            throw new IllegalArgumentException('display name');
+          }
+          return name.length() == 0 ? null : name.toString();
+        }
+
+        // CUCM ends its own tags with the Call Identifier: <digits>~<uuid>-<digits>. Returns the last
+        // digits, or null for a tag of any other shape, which is not an error (other systems write
+        // other tags). The tag is searched after the last '>' so that a ;tag= inside the URI or in a
+        // display name does not count. The UUID has 36 characters with hyphens at 8, 13, 18 and 23.
+        String callIdentifier(String header) {
+          int UUID_LENGTH = 36;
+          String rest = addr(header).get('params');
+          int at = rest.indexOf(';tag=');
+          if (at < 0) {
+            return null;
+          }
+          String tag = rest.substring(at + 5);
+          int end = 0;
+          while (end < tag.length() && tag.charAt(end) != (char) ';' && tag.charAt(end) != (char) ' ') {
+            end++;
+          }
+          tag = tag.substring(0, end);
+          int tilde = 0;
+          while (tilde < tag.length() && isAsciiDigit(tag.charAt(tilde))) {
+            tilde++;
+          }
+          int uuidAt = tilde + 1;
+          int lastAt = uuidAt + UUID_LENGTH;
+          if (tilde == 0 || tag.length() < lastAt + 2 || tag.charAt(tilde) != (char) '~' || tag.charAt(lastAt) != (char) '-') {
+            return null;
+          }
+          for (int i = 0; i < UUID_LENGTH; i++) {
+            char c = tag.charAt(uuidAt + i);
+            boolean hyphen = i == 8 || i == 13 || i == 18 || i == 23;
+            if (hyphen ? c != (char) '-' : isHex(c) == false) {
+              return null;
+            }
+          }
+          for (int i = lastAt + 1; i < tag.length(); i++) {
+            if (isAsciiDigit(tag.charAt(i)) == false) {
+              return null;
+            }
+          }
+          return tag.substring(lastAt + 1);
+        }
+
+        // Index of the first '<' outside a quoted display name, or -1.
+        int addrStart(String value) {
+          boolean quoted = false;
+          for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (quoted) {
+              if (c == (char) '\\') {
+                i++;
+              } else if (c == (char) '"') {
+                quoted = false;
+              }
+            } else if (c == (char) '"') {
+              quoted = true;
+            } else if (c == (char) '<') {
+              return i;
+            }
+          }
+          return -1;
+        }
+
+        // Splits a From, To or Contact value (RFC 3261 section 25.1) into the URI and the header parameters, which
+        // start with ';'. Without '<' the URI ends at the first ';'. The URI is null if '<' has no '>'. The parameters start
+        // after the '>' that closes the URI, because a quoted parameter value can hold '<' and '>'.
+        Map addr(String header) {
+          String value = header.trim();
+          Map result = new HashMap();
+          int open = addrStart(value);
+          if (open >= 0) {
+            int close = value.indexOf('>', open);
+            result.put('uri', close < 0 ? null : value.substring(open + 1, close));
+            result.put('params', close < 0 ? '' : value.substring(close + 1));
+          } else {
+            int semi = value.indexOf(';');
+            result.put('uri', semi < 0 ? value : value.substring(0, semi).trim());
+            result.put('params', semi < 0 ? '' : value.substring(semi));
+          }
+          return result;
+        }
+
+        // Index of the first character of chars in text from from, or the length of the text.
+        int firstOf(String text, String chars, int from) {
+          for (int i = from; i < text.length(); i++) {
+            if (chars.indexOf(Character.toString(text.charAt(i))) >= 0) {
+              return i;
+            }
+          }
+          return text.length();
+        }
+
+        void putText(Map target, String name, String value) {
+          if (value != null && value.isEmpty() == false) {
+            target.put(name, value);
+          }
+        }
+
+        // user, host, port (text) and params (text from the first ';') of a sip, sips or tel URI (RFC 3261
+        // section 19.1.1, RFC 3966). Other schemes give an empty map. Nothing is percent-decoded.
+        Map parseUri(String uri) {
+          Map result = new HashMap();
+          int colon = uri == null ? -1 : uri.indexOf(':');
+          if (colon < 1) {
+            return result;
+          }
+          String scheme = uri.substring(0, colon).toLowerCase(Locale.ROOT);
+          String rest = uri.substring(colon + 1);
+          if (scheme == 'tel') {
+            putText(result, 'user', rest.substring(0, firstOf(rest, ';', 0)));
+            return result;
+          }
+          if (scheme != 'sip' && scheme != 'sips') {
+            return result;
+          }
+          int at = rest.indexOf('@');
+          int query = rest.indexOf('?');
+          if (query >= 0 && query < at) {
+            at = -1;
+          }
+          if (at >= 0) {
+            String userinfo = rest.substring(0, at);
+            putText(result, 'user', userinfo.substring(0, firstOf(userinfo, ':', 0)));
+          }
+          String hostPart = rest.substring(at + 1);
+          String after;
+          if (hostPart.startsWith('[')) {
+            int end = hostPart.indexOf(']');
+            if (end < 0) {
+              return result;
+            }
+            putText(result, 'host', hostPart.substring(1, end));
+            result.put('bracket', true);
+            after = hostPart.substring(end + 1);
+          } else {
+            int end = firstOf(hostPart, ':;?>', 0);
+            putText(result, 'host', hostPart.substring(0, end));
+            after = hostPart.substring(end);
+          }
+          if (after.startsWith(':')) {
+            putText(result, 'port', after.substring(1, firstOf(after, ';?', 1)));
+          }
+          int semi = after.indexOf(';');
+          if (semi >= 0) {
+            result.put('params', after.substring(semi));
+          }
+          return result;
+        }
+
+        // The value of a ;name=value parameter in text, name compared case-insensitively. Returns null if there is
+        // none. The value ends at ';' or whitespace.
+        // The parts of a parameter list, split at ';' outside double quoted strings (backslash escapes a character).
+        List splitParams(String text) {
+          List parts = new ArrayList();
+          boolean quoted = false;
+          int start = 0;
+          for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (quoted) {
+              if (c == (char) '\\') {
+                i++;
+              } else if (c == (char) '"') {
+                quoted = false;
+              }
+            } else if (c == (char) '"') {
+              quoted = true;
+            } else if (c == (char) ';') {
+              parts.add(text.substring(start, i));
+              start = i + 1;
+            }
+          }
+          parts.add(text.substring(start));
+          return parts;
+        }
+
+        String paramValue(String text, String name) {
+          for (String part : splitParams(text)) {
+            String piece = part.trim();
+            int equal = piece.indexOf('=');
+            if (equal > 0 && piece.substring(0, equal).trim().equalsIgnoreCase(name)) {
+              String value = piece.substring(equal + 1).trim();
+              return value.substring(0, firstOf(value, ' ' + Character.toString((char) 9), 0));
+            }
+          }
+          return null;
+        }
+
+        // The first line of the SDL wrapper gives the direction, the peer address and the port text.
+        Map parsePeer(String first) {
+          boolean incoming = first.contains('Incoming SIP ');
+          int at = first.indexOf(incoming ? ' from ' : ' to ');
+          if (at < 0) {
+            throw new IllegalArgumentException('SIP record without peer');
+          }
+          String peerText = first.substring(at + (incoming ? 6 : 4));
+          boolean bracket = peerText.contains(':[');
+          int ipEnd = peerText.indexOf(bracket ? ':[' : ' on port ');
+          if (ipEnd < 0) {
+            throw new IllegalArgumentException('SIP record without port');
+          }
+          String portText = peerText.substring(ipEnd + (bracket ? 2 : 9));
+          int portEnd = 0;
+          while (portEnd < portText.length() && isAsciiDigit(portText.charAt(portEnd))) {
+            portEnd++;
+          }
+          return ['incoming': incoming, 'ip': peerText.substring(0, ipEnd), 'port': portText.substring(0, portEnd), 'udp': first.contains(' UDP ')];
+        }
+
+        void putPeer(Map record, Map peer) {
+          boolean incoming = peer.get('incoming');
+          String side = incoming ? 'source' : 'destination';
+          Map entry = ['ip': peer.get('ip')];
+          try {
+            entry.port = Long.parseLong(peer.get('port'));
+          } catch (NumberFormatException e) {
+            reject(record, side + '.port');
+          }
+          record.put(side, entry);
+          record.put('network', ['direction': incoming ? 'ingress' : 'egress', 'transport': peer.get('udp') ? 'udp' : 'tcp']);
+        }
+
+        // The headers by lower-case full name, each with the list of its values.
+        Map readHeaders(Map record, String[] lines) {
+          Map headers = new HashMap();
+          boolean nulKey = false;
+          // Compact header names of RFC 3261 section 7.3.3 and the extensions that CUCM can send, as full names.
+          Map COMPACT = ['i': 'call-id', 'f': 'from', 't': 'to', 'm': 'contact', 'v': 'via', 'l': 'content-length', 'c': 'content-type',
+              'k': 'supported', 's': 'subject', 'e': 'content-encoding', 'o': 'event', 'r': 'refer-to', 'b': 'referred-by',
+              'x': 'session-expires', 'u': 'allow-events'];
+          String lastKey = null;
+          for (int i = 1; i < lines.length; i++) {
+            // A line that starts with a space or a tab continues the previous header (RFC 3261 section 7.3.1).
+            if (lines[i].length() > 0 && (lines[i].charAt(0) == (char) ' ' || lines[i].charAt(0) == (char) 9)) {
+              if (lastKey != null) {
+                List previous = headers.get(lastKey);
+                previous.set(previous.size() - 1, (previous.get(previous.size() - 1) + ' ' + lines[i].trim()).trim());
+              }
+              continue;
+            }
+            lastKey = null;
+            int colon = lines[i].indexOf(':');
+            if (colon < 1) {
+              continue;
+            }
+            // Locale.ROOT: the default locale turns I into a dotless i in Turkish.
+            String key = lines[i].substring(0, colon).trim().toLowerCase(Locale.ROOT);
+            // Elasticsearch refuses a flattened key with NUL, which would lose the whole document.
+            if (key.contains(Character.toString((char) 0))) {
+              if (nulKey == false) {
+                // The entry names the parse source; cisco_cucm.sip.headers itself is no longer stored.
+                reject(record, 'cisco_cucm.sip.headers');
+              }
+              nulKey = true;
+              continue;
+            }
+            key = COMPACT.containsKey(key) ? COMPACT.get(key) : key;
+            if (headers.containsKey(key) == false) {
+              headers.put(key, new ArrayList());
+            }
+            headers.get(key).add(lines[i].substring(colon + 1).trim());
+            lastKey = key;
+          }
+          return headers;
+        }
+
+        void putStartLine(Map record, Map sip, String start) {
+          if (start.startsWith('SIP/2.0 ')) {
+            // The code ends at the next space, so no fixed width can cut inside a character of the phrase.
+            int codeEnd = start.indexOf(' ', 8) < 0 ? start.length() : start.indexOf(' ', 8);
+            try {
+              sip.status_code = Long.parseLong(start.substring(8, codeEnd));
+            } catch (NumberFormatException e) {
+              reject(record, 'cisco_cucm.sip.status_code');
+            }
+            sip.status_phrase = start.substring(codeEnd).trim();
+            return;
+          }
+          int methodEnd = start.indexOf(' ');
+          int last = start.lastIndexOf(' ');
+          if (methodEnd < 0 || last <= methodEnd) {
+            reject(record, 'cisco_cucm.sip.method');
+          } else {
+            sip.method = start.substring(0, methodEnd);
+            sip.request_uri = start.substring(methodEnd + 1, last);
+          }
+        }
+
+        // Display name, tag, user and host of a From or To value. name is from or to.
+        void putAddress(Map record, Map sip, String name, String header) {
+          try {
+            String display = displayName(header);
+            if (display != null) {
+              sip.put(name + '_display_name', display);
+            }
+          } catch (IllegalArgumentException e) {
+            reject(record, 'cisco_cucm.sip.' + name + '_display_name');
+          }
+          // RFC 3261 section 20.20: the tag is a header parameter, so it is searched after the URI.
+          Map address = addr(header);
+          putText(sip, name + '_tag', paramValue(address.get('params'), 'tag'));
+          Map uri = parseUri(address.get('uri'));
+          putText(sip, name + '_user', uri.get('user'));
+          putText(sip, name + '_host', uri.get('host'));
+        }
+
+        // The Call Identifier at the end of the CUCM tag. The identifiers also go to cisco_cucm.call_identifier, as in the CDR.
+        void putTagIdentifier(Map record, Map sip, List identifiers, String name, String header) {
+          String digits = callIdentifier(header);
+          if (digits == null) {
+            return;
+          }
+          try {
+            long identifier = Long.parseLong(digits);
+            sip.put(name + '_call_identifier', identifier);
+            // 0 is left out of the list as in the CDR: it would link unrelated records.
+            if (identifier != 0 && identifiers.contains(identifier) == false) {
+              identifiers.add(identifier);
+            }
+          } catch (NumberFormatException e) {
+            reject(record, 'cisco_cucm.sip.' + name + '_call_identifier');
+          }
+        }
+
+        void putCseq(Map record, Map sip, Map headers) {
+          if (headers.containsKey('cseq') == false) {
+            return;
+          }
+          String cseq = headers.get('cseq').get(0);
+          int space = cseq.indexOf(' ');
+          if (space > 0) {
+            try {
+              sip.cseq_number = Long.parseLong(cseq.substring(0, space));
+            } catch (NumberFormatException e) {
+              reject(record, 'cisco_cucm.sip.cseq_number');
+            }
+            sip.cseq_method = cseq.substring(space + 1).trim();
+          }
+        }
+
+        void putPacketStats(Map record, Map headers) {
+          if (headers.containsKey('p-rtp-stat') == false) {
+            return;
+          }
+          Map names = ['PS': 'packets_sent', 'OS': 'octets_sent', 'PR': 'packets_received', 'OR': 'octets_received', 'PL': 'packets_lost', 'JI': 'jitter', 'LA': 'latency', 'DU': 'duration'];
+          Map rtp = new HashMap();
+          for (String pair : headers.get('p-rtp-stat').get(0).splitOnToken(',')) {
+            int equal = pair.indexOf('=');
+            String code = equal > 0 ? pair.substring(0, equal).trim() : '';
+            if (names.containsKey(code)) {
+              try {
+                rtp[names.get(code)] = Long.parseLong(pair.substring(equal + 1).trim());
+              } catch (NumberFormatException e) {
+                reject(record, 'cisco_cucm.rtp.' + names.get(code));
+              }
+            }
+          }
+          record.cisco_cucm.rtp = rtp;
+        }
+
+        String nl = Character.toString((char) 10);
+        String all = ctx.message.replace(Character.toString((char) 13), '');
+        int lineEnd = all.indexOf(nl);
+        int markerEnd = lineEnd < 0 ? -1 : all.indexOf(nl, lineEnd + 1);
+        if (markerEnd < 0) {
+          throw new IllegalArgumentException('SIP record without message');
+        }
+        Map peer = parsePeer(all.substring(0, lineEnd));
+        String text = all.substring(markerEnd + 1);
+        int split = text.indexOf(nl + nl);
+        String head = split < 0 ? text : text.substring(0, split);
+        String body = split < 0 ? '' : text.substring(split + 2).trim();
+        String[] lines = head.splitOnToken(nl);
+        Map headers = readHeaders(ctx, lines);
+        Map sip = new HashMap();
+        sip.headers = headers;
+        putStartLine(ctx, sip, lines[0].trim());
+        for (entry in ['call-id': 'call_id', 'session-id': 'session_id', 'reason': 'reason', 'cisco-guid': 'cisco_guid', 'content-type': 'content_type'].entrySet()) {
+          if (headers.containsKey(entry.getKey())) {
+            sip[entry.getValue()] = headers.get(entry.getKey()).get(0);
+          }
+        }
+        List identifiers = new ArrayList();
+        for (String name : ['from', 'to']) {
+          if (headers.containsKey(name)) {
+            putAddress(ctx, sip, name, headers.get(name).get(0));
+            putTagIdentifier(ctx, sip, identifiers, name, headers.get(name).get(0));
+          }
+        }
+        putCseq(ctx, sip, headers);
+        if (body.length() > 0) {
+          sip.body = body;
+        }
+        ctx.cisco_cucm.sip = sip;
+        if (identifiers.isEmpty() == false) {
+          ctx.cisco_cucm.call_identifier = identifiers;
+        }
+        if (headers.containsKey('user-agent')) {
+          ctx.user_agent = ['original': headers.get('user-agent').get(0)];
+        }
+        putPacketStats(ctx, headers);
+        putPeer(ctx, peer);
+  - script:
+      tag: parse_contact
+      description: >-
+        Splits the first Contact value (RFC 3261 section 20.10) into URI user, host, port, transport, the Cisco device name
+        and the feature tags. The address goes to cisco_cucm.sip.contact_ip only if the host is an address literal.
+      lang: painless
+      if: ctx.cisco_cucm?.sip?.headers?.get('contact') instanceof List
+      source: |
+        // Painless has no shared code, so these functions are repeated in the other scripts that need them.
+        void reject(Map record, String name) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains('cucm_value_not_converted') == false) {
+            record.get('tags').add('cucm_value_not_converted');
+          }
+          Map cisco_cucm = record.get('cisco_cucm');
+          if (cisco_cucm.get('unconverted_fields') == null) {
+            cisco_cucm.put('unconverted_fields', new ArrayList());
+          }
+          cisco_cucm.get('unconverted_fields').add(name);
+        }
+
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean onlyDigits(String text) {
+          if (text.isEmpty()) {
+            return false;
+          }
+          for (int i = 0; i < text.length(); i++) {
+            if (text.charAt(i) < (char) '0' || text.charAt(i) > (char) '9') {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        boolean onlyDigitsAndDots(String text) {
+          for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if ((c < (char) '0' || c > (char) '9') && c != (char) '.') {
+              return false;
+            }
+          }
+          return text.isEmpty() == false;
+        }
+
+        // Returns -1 for a value that is not ASCII digits only or does not fit a long.
+        long parseDigits(String text) {
+          if (onlyDigits(text) == false) {
+            return -1L;
+          }
+          try {
+            return Long.parseLong(text);
+          } catch (NumberFormatException e) {
+            return -1L;
+          }
+        }
+
+        // Splits at one of the separators that is outside double quotes and outside <...>.
+        List splitOutside(String text, String separators) {
+          List result = new ArrayList();
+          boolean quoted = false;
+          int angle = 0;
+          int start = 0;
+          for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (quoted) {
+              if (c == (char) '\\') {
+                i++;
+              } else if (c == (char) '"') {
+                quoted = false;
+              }
+            } else if (c == (char) '"') {
+              quoted = true;
+            } else if (c == (char) '<') {
+              angle++;
+            } else if (c == (char) '>' && angle > 0) {
+              angle--;
+            } else if (angle == 0 && separators.indexOf(Character.toString(c)) >= 0) {
+              result.add(text.substring(start, i).trim());
+              start = i + 1;
+            }
+          }
+          result.add(text.substring(start).trim());
+          return result;
+        }
+
+        // The helpers up to paramValue are the same text as in parse_sip_message, because Painless has no shared code.
+        // Index of the first '<' outside a quoted display name, or -1.
+        int addrStart(String value) {
+          boolean quoted = false;
+          for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (quoted) {
+              if (c == (char) '\\') {
+                i++;
+              } else if (c == (char) '"') {
+                quoted = false;
+              }
+            } else if (c == (char) '"') {
+              quoted = true;
+            } else if (c == (char) '<') {
+              return i;
+            }
+          }
+          return -1;
+        }
+
+        // Splits a From, To or Contact value (RFC 3261 section 25.1) into the URI and the header parameters, which
+        // start with ';'. Without '<' the URI ends at the first ';'. The URI is null if '<' has no '>'. The parameters start
+        // after the '>' that closes the URI, because a quoted parameter value can hold '<' and '>'.
+        Map addr(String header) {
+          String value = header.trim();
+          Map result = new HashMap();
+          int open = addrStart(value);
+          if (open >= 0) {
+            int close = value.indexOf('>', open);
+            result.put('uri', close < 0 ? null : value.substring(open + 1, close));
+            result.put('params', close < 0 ? '' : value.substring(close + 1));
+          } else {
+            int semi = value.indexOf(';');
+            result.put('uri', semi < 0 ? value : value.substring(0, semi).trim());
+            result.put('params', semi < 0 ? '' : value.substring(semi));
+          }
+          return result;
+        }
+
+        // Index of the first character of chars in text from from, or the length of the text.
+        int firstOf(String text, String chars, int from) {
+          for (int i = from; i < text.length(); i++) {
+            if (chars.indexOf(Character.toString(text.charAt(i))) >= 0) {
+              return i;
+            }
+          }
+          return text.length();
+        }
+
+        void putText(Map target, String name, String value) {
+          if (value != null && value.isEmpty() == false) {
+            target.put(name, value);
+          }
+        }
+
+        // user, host, port (text) and params (text from the first ';') of a sip, sips or tel URI (RFC 3261
+        // section 19.1.1, RFC 3966). Other schemes give an empty map. Nothing is percent-decoded.
+        Map parseUri(String uri) {
+          Map result = new HashMap();
+          int colon = uri == null ? -1 : uri.indexOf(':');
+          if (colon < 1) {
+            return result;
+          }
+          String scheme = uri.substring(0, colon).toLowerCase(Locale.ROOT);
+          String rest = uri.substring(colon + 1);
+          if (scheme == 'tel') {
+            putText(result, 'user', rest.substring(0, firstOf(rest, ';', 0)));
+            return result;
+          }
+          if (scheme != 'sip' && scheme != 'sips') {
+            return result;
+          }
+          int at = rest.indexOf('@');
+          int query = rest.indexOf('?');
+          if (query >= 0 && query < at) {
+            at = -1;
+          }
+          if (at >= 0) {
+            String userinfo = rest.substring(0, at);
+            putText(result, 'user', userinfo.substring(0, firstOf(userinfo, ':', 0)));
+          }
+          String hostPart = rest.substring(at + 1);
+          String after;
+          if (hostPart.startsWith('[')) {
+            int end = hostPart.indexOf(']');
+            if (end < 0) {
+              return result;
+            }
+            putText(result, 'host', hostPart.substring(1, end));
+            result.put('bracket', true);
+            after = hostPart.substring(end + 1);
+          } else {
+            int end = firstOf(hostPart, ':;?>', 0);
+            putText(result, 'host', hostPart.substring(0, end));
+            after = hostPart.substring(end);
+          }
+          if (after.startsWith(':')) {
+            putText(result, 'port', after.substring(1, firstOf(after, ';?', 1)));
+          }
+          int semi = after.indexOf(';');
+          if (semi >= 0) {
+            result.put('params', after.substring(semi));
+          }
+          return result;
+        }
+
+        // The value of a ;name=value parameter in text, name compared case-insensitively. Returns null if there is
+        // none. The value ends at ';' or whitespace.
+        // The parts of a parameter list, split at ';' outside double quoted strings (backslash escapes a character).
+        List splitParams(String text) {
+          List parts = new ArrayList();
+          boolean quoted = false;
+          int start = 0;
+          for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (quoted) {
+              if (c == (char) '\\') {
+                i++;
+              } else if (c == (char) '"') {
+                quoted = false;
+              }
+            } else if (c == (char) '"') {
+              quoted = true;
+            } else if (c == (char) ';') {
+              parts.add(text.substring(start, i));
+              start = i + 1;
+            }
+          }
+          parts.add(text.substring(start));
+          return parts;
+        }
+
+        String paramValue(String text, String name) {
+          for (String part : splitParams(text)) {
+            String piece = part.trim();
+            int equal = piece.indexOf('=');
+            if (equal > 0 && piece.substring(0, equal).trim().equalsIgnoreCase(name)) {
+              String value = piece.substring(equal + 1).trim();
+              return value.substring(0, firstOf(value, ' ' + Character.toString((char) 9), 0));
+            }
+          }
+          return null;
+        }
+
+        String unquote(String value) {
+          if (value.length() >= 2 && value.startsWith('"') && value.endsWith('"')) {
+            return value.substring(1, value.length() - 1);
+          }
+          return value;
+        }
+
+        // The device name parameter that CUCM adds to the Contact of its endpoints.
+        String DEVICE_NAME = '+u.sip!devicename.ccm.cisco.com';
+        String header = ctx.cisco_cucm.sip.headers.get('contact').get(0);
+        String value = splitOutside(header, ',').get(0);
+        if (value.isEmpty() == false && value != '*') {
+          Map sip = ctx.cisco_cucm.sip;
+          Map address = addr(value);
+          Map uri = parseUri(address.get('uri'));
+          putText(sip, 'contact_user', uri.get('user'));
+          putText(sip, 'contact_host', uri.get('host'));
+          String portText = uri.get('port');
+          if (portText != null) {
+            long port = parseDigits(portText);
+            if (port < 0 || port > 65535) {
+              reject(ctx, 'cisco_cucm.sip.contact_port');
+            } else {
+              sip.contact_port = port;
+            }
+          }
+          if (uri.containsKey('params')) {
+            putText(sip, 'contact_transport', paramValue(uri.get('params'), 'transport'));
+          }
+          String host = uri.get('host');
+          if (host != null && (uri.containsKey('bracket') || onlyDigitsAndDots(host))) {
+            sip.contact_ip = host;
+          }
+          List features = new ArrayList();
+          for (String piece : splitOutside(address.get('params'), ';')) {
+            int equal = piece.indexOf('=');
+            String name = equal < 0 ? piece : piece.substring(0, equal).trim();
+            String lower = name.toLowerCase(Locale.ROOT);
+            if (name.isEmpty() || lower == 'q' || lower == 'expires') {
+              continue;
+            }
+            if (lower == DEVICE_NAME && equal >= 0) {
+              putText(sip, 'contact_device_name', unquote(piece.substring(equal + 1).trim()));
+            }
+            features.add(name);
+          }
+          if (features.isEmpty() == false) {
+            sip.contact_feature_tags = features;
+          }
+        }
+  - script:
+      tag: parse_session_id
+      description: >-
+        Splits the Session-ID header (RFC 7989) into the local and the remote UUID and lists both in cisco_cucm.session_id.
+        A UUID of only zeros is left out.
+      lang: painless
+      if: ctx.cisco_cucm?.sip?.headers?.get('session-id') instanceof List
+      source: |
+        // A value of only zeros is the null UUID of RFC 7989; it would link unrelated calls.
+        String uuid(String value) {
+          return value == null || value.replace('0', '').isEmpty() ? null : value;
+        }
+
+        String raw = ctx.cisco_cucm.sip.headers.get('session-id').get(0);
+        int semi = raw.indexOf(';');
+        String local = uuid((semi < 0 ? raw : raw.substring(0, semi)).trim());
+        String remote = null;
+        if (semi >= 0) {
+          for (String piece : raw.substring(semi + 1).splitOnToken(';')) {
+            int equal = piece.indexOf('=');
+            if (equal > 0 && piece.substring(0, equal).trim().equalsIgnoreCase('remote')) {
+              remote = uuid(piece.substring(equal + 1).trim());
+            }
+          }
+        }
+        List sessions = new ArrayList();
+        if (local != null) {
+          ctx.cisco_cucm.sip.session_local_uuid = local;
+          sessions.add(local);
+        }
+        if (remote != null) {
+          ctx.cisco_cucm.sip.session_remote_uuid = remote;
+          if (sessions.contains(remote) == false) {
+            sessions.add(remote);
+          }
+        }
+        if (sessions.isEmpty() == false) {
+          ctx.cisco_cucm.session_id = sessions;
+        }
+  - script:
+      tag: parse_reason
+      description: >-
+        Reads the Reason headers (RFC 3326). The first Q.850 and the first SIP value give cause and text. A SIP text that
+        starts with cisco-alarm: is split into code, device name, loads and last reason.
+      lang: painless
+      if: ctx.cisco_cucm?.sip?.headers?.get('reason') instanceof List
+      source: |
+        void reject(Map record, String name) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains('cucm_value_not_converted') == false) {
+            record.get('tags').add('cucm_value_not_converted');
+          }
+          Map cisco_cucm = record.get('cisco_cucm');
+          if (cisco_cucm.get('unconverted_fields') == null) {
+            cisco_cucm.put('unconverted_fields', new ArrayList());
+          }
+          cisco_cucm.get('unconverted_fields').add(name);
+        }
+
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean onlyDigits(String text) {
+          if (text.isEmpty()) {
+            return false;
+          }
+          for (int i = 0; i < text.length(); i++) {
+            if (text.charAt(i) < (char) '0' || text.charAt(i) > (char) '9') {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        long parseDigits(String text) {
+          if (onlyDigits(text) == false) {
+            return -1L;
+          }
+          try {
+            return Long.parseLong(text);
+          } catch (NumberFormatException e) {
+            return -1L;
+          }
+        }
+
+        List splitOutside(String text, String separators) {
+          List result = new ArrayList();
+          boolean quoted = false;
+          int angle = 0;
+          int start = 0;
+          for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (quoted) {
+              if (c == (char) '\\') {
+                i++;
+              } else if (c == (char) '"') {
+                quoted = false;
+              }
+            } else if (c == (char) '"') {
+              quoted = true;
+            } else if (c == (char) '<') {
+              angle++;
+            } else if (c == (char) '>' && angle > 0) {
+              angle--;
+            } else if (angle == 0 && separators.indexOf(Character.toString(c)) >= 0) {
+              result.add(text.substring(start, i).trim());
+              start = i + 1;
+            }
+          }
+          result.add(text.substring(start).trim());
+          return result;
+        }
+
+        void putText(Map target, String name, String value) {
+          if (value != null && value.isEmpty() == false) {
+            target.put(name, value);
+          }
+        }
+
+        // Removes the quotes and resolves the escapes backslash-quote and backslash-backslash, as for display names.
+        String unquote(String value) {
+          if (value.startsWith('"') == false) {
+            return value;
+          }
+          StringBuilder text = new StringBuilder();
+          int i = 1;
+          while (i < value.length() && value.charAt(i) != (char) '"') {
+            char c = value.charAt(i);
+            if (c == (char) '\\' && i + 1 < value.length()) {
+              char next = value.charAt(i + 1);
+              if (next != (char) '"' && next != (char) '\\') {
+                text.append(c);
+              }
+              text.append(next);
+              i += 2;
+            } else {
+              text.append(c);
+              i++;
+            }
+          }
+          return text.toString();
+        }
+
+        // The index of the space in front of the next Key= at or after from, or the text length.
+        int nextKey(String text, int from) {
+          for (int p = from; p < text.length(); p++) {
+            if (text.charAt(p) == (char) ' ') {
+              int q = p + 1;
+              while (q < text.length() && ((text.charAt(q) >= (char) 'A' && text.charAt(q) <= (char) 'Z') || (text.charAt(q) >= (char) 'a' && text.charAt(q) <= (char) 'z'))) {
+                q++;
+              }
+              if (q > p + 1 && q < text.length() && text.charAt(q) == (char) '=') {
+                return p;
+              }
+            }
+          }
+          return text.length();
+        }
+
+        // cisco-alarm:<code> Name=<device> ActiveLoad=<load> InactiveLoad=<load> Last=<reason>. Last runs to the end.
+        void parseAlarm(Map sip, String text) {
+          String PREFIX = 'cisco-alarm:';
+          Map keys = ['Name': 'device_name', 'ActiveLoad': 'active_load', 'InactiveLoad': 'inactive_load', 'Last': 'last'];
+          Map alarm = new HashMap();
+          String rest = text.substring(PREFIX.length());
+          int space = rest.indexOf(' ');
+          putText(alarm, 'code', space < 0 ? rest : rest.substring(0, space));
+          String tail = space < 0 ? '' : rest.substring(space + 1);
+          int at = 0;
+          while (at < tail.length()) {
+            int equal = tail.indexOf('=', at);
+            String key = equal < 0 ? '' : tail.substring(at, equal);
+            if (key.isEmpty() || key.indexOf(' ') >= 0) {
+              break;
+            }
+            int end = key == 'Last' ? tail.length() : nextKey(tail, equal + 1);
+            if (keys.containsKey(key)) {
+              putText(alarm, keys.get(key), tail.substring(equal + 1, end));
+            }
+            at = end + 1;
+          }
+          if (alarm.isEmpty() == false) {
+            sip.cisco_alarm = alarm;
+          }
+        }
+
+        Map sip = ctx.cisco_cucm.sip;
+        Set done = new HashSet();
+        for (String header : ctx.cisco_cucm.sip.headers.get('reason')) {
+          for (String value : splitOutside(header, ',')) {
+            List parts = splitOutside(value, ';');
+            String protocol = parts.get(0).toLowerCase(Locale.ROOT);
+            String prefix = protocol == 'sip' ? 'reason_sip' : (protocol == 'q.850' ? 'reason_q850' : null);
+            if (prefix == null || done.add(prefix) == false) {
+              continue;
+            }
+            for (int i = 1; i < parts.size(); i++) {
+              String piece = parts.get(i);
+              int equal = piece.indexOf('=');
+              String name = equal < 0 ? '' : piece.substring(0, equal).trim().toLowerCase(Locale.ROOT);
+              String argument = equal < 0 ? '' : piece.substring(equal + 1).trim();
+              if (name == 'cause' && sip.containsKey(prefix + '_cause') == false) {
+                long cause = parseDigits(argument);
+                if (cause < 0) {
+                  reject(ctx, 'cisco_cucm.sip.' + prefix + '_cause');
+                } else {
+                  sip.put(prefix + '_cause', cause);
+                }
+              } else if (name == 'text' && sip.containsKey(prefix + '_text') == false) {
+                putText(sip, prefix + '_text', unquote(argument));
+              }
+            }
+          }
+        }
+        String alarm = sip.get('reason_sip_text');
+        if (alarm != null && alarm.startsWith('cisco-alarm:')) {
+          parseAlarm(sip, alarm);
+        }
+  - script:
+      tag: parse_rtp_stats
+      description: >-
+        Reads the Cisco headers RTP-RxStat, RTP-TxStat, RTP-VideoRxStat and RTP-VideoTxStat into cisco_cucm.rtp.rx, tx, video.rx
+        and video.tx. Keys that are not known are ignored.
+      lang: painless
+      if: >-
+        ctx.cisco_cucm?.sip?.headers instanceof Map && (ctx.cisco_cucm.sip.headers.containsKey('rtp-rxstat') || ctx.cisco_cucm.sip.headers.containsKey('rtp-txstat')
+        || ctx.cisco_cucm.sip.headers.containsKey('rtp-videorxstat') || ctx.cisco_cucm.sip.headers.containsKey('rtp-videotxstat'))
+      source: |
+        void reject(Map record, String name) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains('cucm_value_not_converted') == false) {
+            record.get('tags').add('cucm_value_not_converted');
+          }
+          Map cisco_cucm = record.get('cisco_cucm');
+          if (cisco_cucm.get('unconverted_fields') == null) {
+            cisco_cucm.put('unconverted_fields', new ArrayList());
+          }
+          cisco_cucm.get('unconverted_fields').add(name);
+        }
+
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean isAsciiDigit(char c) {
+          return c >= (char) '0' && c <= (char) '9';
+        }
+
+        boolean validLong(String text) {
+          if (text.isEmpty()) {
+            return false;
+          }
+          for (int i = 0; i < text.length(); i++) {
+            if (isAsciiDigit(text.charAt(i)) == false) {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        // ASCII digits with at most one '.', at least one digit; no sign, no exponent, no NaN.
+        boolean validDouble(String text) {
+          int dots = 0;
+          int digits = 0;
+          for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c == (char) '.') {
+              dots++;
+            } else if (isAsciiDigit(c)) {
+              digits++;
+            } else {
+              return false;
+            }
+          }
+          return dots <= 1 && digits > 0;
+        }
+
+        List splitOutside(String text, String separators) {
+          List result = new ArrayList();
+          boolean quoted = false;
+          int start = 0;
+          for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (quoted) {
+              if (c == (char) '\\') {
+                i++;
+              } else if (c == (char) '"') {
+                quoted = false;
+              }
+            } else if (c == (char) '"') {
+              quoted = true;
+            } else if (separators.indexOf(Character.toString(c)) >= 0) {
+              result.add(text.substring(start, i).trim());
+              start = i + 1;
+            }
+          }
+          result.add(text.substring(start).trim());
+          return result;
+        }
+
+        // Key=Value pairs. A quoted value, such as VqMetrics="CS=1;SCS=2", is split again at ';'.
+        List pairs(String text, String separators) {
+          List result = new ArrayList();
+          for (String piece : splitOutside(text, separators)) {
+            int equal = piece.indexOf('=');
+            if (equal < 1) {
+              continue;
+            }
+            String key = piece.substring(0, equal).trim();
+            String value = piece.substring(equal + 1).trim();
+            if (value.length() >= 2 && value.startsWith('"') && value.endsWith('"')) {
+              result.addAll(pairs(value.substring(1, value.length() - 1), ';'));
+            } else {
+              result.add([key, value]);
+            }
+          }
+          return result;
+        }
+
+        Map headers = ctx.cisco_cucm.sip.headers;
+        Map groups = ['rtp-rxstat': ['rx'], 'rtp-txstat': ['tx'], 'rtp-videorxstat': ['video', 'rx'], 'rtp-videotxstat': ['video', 'tx']];
+        // Key -> [field, kind]. The units are what CUCM reports.
+        Map keys = ['Dur': ['duration', 'long'], 'Pkt': ['packets', 'long'], 'Oct': ['octets', 'long'], 'LostPkt': ['lost_packets', 'long'],
+            'AvgJit': ['jitter_average', 'double'], 'RTT': ['round_trip_time', 'double'], 'CS': ['concealed_seconds', 'long'],
+            'SCS': ['severely_concealed_seconds', 'long']];
+        for (entry in groups.entrySet()) {
+          if (headers.containsKey(entry.getKey()) == false) {
+            continue;
+          }
+          String path = 'cisco_cucm.rtp.' + String.join('.', entry.getValue()) + '.';
+          Map stats = new HashMap();
+          for (List pair : pairs(headers.get(entry.getKey()).get(0), ',;')) {
+            List field = keys.get(pair.get(0));
+            if (field == null || stats.containsKey(field.get(0))) {
+              continue;
+            }
+            String text = pair.get(1);
+            boolean whole = field.get(1) == 'long';
+            if ((whole ? validLong(text) : validDouble(text)) == false) {
+              reject(ctx, path + field.get(0));
+              continue;
+            }
+            try {
+              if (whole) {
+                stats.put(field.get(0), Long.parseLong(text));
+              } else if (Double.isInfinite(Double.parseDouble(text))) {
+                reject(ctx, path + field.get(0));
+              } else {
+                stats.put(field.get(0), Double.parseDouble(text));
+              }
+            } catch (NumberFormatException e) {
+              reject(ctx, path + field.get(0));
+            }
+          }
+          if (stats.isEmpty()) {
+            continue;
+          }
+          if (ctx.cisco_cucm.rtp == null) {
+            ctx.cisco_cucm.rtp = new HashMap();
+          }
+          Map target = ctx.cisco_cucm.rtp;
+          for (String name : entry.getValue()) {
+            if (target.get(name) == null) {
+              target.put(name, new HashMap());
+            }
+            target = target.get(name);
+          }
+          target.putAll(stats);
+        }
+  - script:
+      tag: parse_sdp
+      description: >-
+        Finds the SDP in application/sdp or in a multipart body (RFC 2046) and parses it (RFC 8866) into cisco_cucm.sdp. Media
+        sections go to the nested list cisco_cucm.sdp.media; the first audio and video section are copied to cisco_cucm.sdp.audio
+        and cisco_cucm.sdp.video. Key material of a=crypto is never stored. A line that does not parse is tagged, not an error.
+      lang: painless
+      if: ctx.cisco_cucm?.sip?.body instanceof String && ctx.cisco_cucm.sip.content_type instanceof String
+      source: |
+        void reject(Map record, String name) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains('cucm_value_not_converted') == false) {
+            record.get('tags').add('cucm_value_not_converted');
+          }
+          Map cisco_cucm = record.get('cisco_cucm');
+          if (cisco_cucm.get('unconverted_fields') == null) {
+            cisco_cucm.put('unconverted_fields', new ArrayList());
+          }
+          cisco_cucm.get('unconverted_fields').add(name);
+        }
+
+        // Each name is listed at most once per record.
+        void flag(Map record, Set seen, String name) {
+          if (seen.add(name)) {
+            reject(record, name);
+          }
+        }
+
+        // ASCII only: Character.isDigit accepts digits of other scripts.
+        boolean isAsciiDigit(char c) {
+          return c >= (char) '0' && c <= (char) '9';
+        }
+
+        boolean isAsciiLetter(char c) {
+          return (c >= (char) 'a' && c <= (char) 'z') || (c >= (char) 'A' && c <= (char) 'Z');
+        }
+
+        // Returns -1 for a value that is not ASCII digits only or does not fit a long.
+        long parseDigits(String text) {
+          if (text.isEmpty()) {
+            return -1L;
+          }
+          for (int i = 0; i < text.length(); i++) {
+            if (isAsciiDigit(text.charAt(i)) == false) {
+              return -1L;
+            }
+          }
+          try {
+            return Long.parseLong(text);
+          } catch (NumberFormatException e) {
+            return -1L;
+          }
+        }
+
+        int firstOf(String text, String chars, int from) {
+          for (int i = from; i < text.length(); i++) {
+            if (chars.indexOf(Character.toString(text.charAt(i))) >= 0) {
+              return i;
+            }
+          }
+          return text.length();
+        }
+
+        void putText(Map target, String name, String value) {
+          if (value != null && value.isEmpty() == false) {
+            target.put(name, value);
+          }
+        }
+
+        // The non-empty tokens of a text, split at spaces.
+        List tokens(String text) {
+          List result = new ArrayList();
+          for (String token : text.splitOnToken(' ')) {
+            if (token.isEmpty() == false) {
+              result.add(token);
+            }
+          }
+          return result;
+        }
+
+        String unquote(String value) {
+          if (value.length() >= 2 && value.startsWith('"') && value.endsWith('"')) {
+            return value.substring(1, value.length() - 1);
+          }
+          return value;
+        }
+
+        String mediaType(String contentType) {
+          return contentType.substring(0, firstOf(contentType, ';', 0)).trim().toLowerCase(Locale.ROOT);
+        }
+
+        // The boundary parameter of a multipart Content-Type, quotes removed, or null.
+        String boundary(String contentType) {
+          int semi = contentType.indexOf(';');
+          while (semi >= 0) {
+            int next = contentType.indexOf(';', semi + 1);
+            String piece = (next < 0 ? contentType.substring(semi + 1) : contentType.substring(semi + 1, next)).trim();
+            int equal = piece.indexOf('=');
+            if (equal > 0 && piece.substring(0, equal).trim().equalsIgnoreCase('boundary')) {
+              return unquote(piece.substring(equal + 1).trim());
+            }
+            semi = next;
+          }
+          return null;
+        }
+
+        // The body of a part (RFC 2046 section 5.1) if its Content-Type is application/sdp, else null. The headers end
+        // at the first empty line.
+        String sdpOfPart(List part, String nl) {
+          int empty = -1;
+          boolean sdp = false;
+          for (int i = 0; i < part.size() && empty < 0; i++) {
+            String line = part.get(i);
+            if (line.isEmpty()) {
+              empty = i;
+            } else if (line.toLowerCase(Locale.ROOT).startsWith('content-type:')) {
+              sdp = mediaType(line.substring(13)) == 'application/sdp';
+            }
+          }
+          if (sdp == false || empty < 0) {
+            return null;
+          }
+          StringBuilder text = new StringBuilder();
+          for (int i = empty + 1; i < part.size(); i++) {
+            text.append(part.get(i)).append(nl);
+          }
+          return text.toString();
+        }
+
+        String findSdp(String contentType, String body, String nl) {
+          String type = mediaType(contentType);
+          if (type == 'application/sdp') {
+            return body;
+          }
+          String marker = type.startsWith('multipart/') ? boundary(contentType) : null;
+          if (marker == null || marker.isEmpty()) {
+            return null;
+          }
+          String delimiter = '--' + marker;
+          List part = null;
+          for (String line : body.splitOnToken(nl)) {
+            String candidate = line.trim();
+            if (candidate == delimiter || candidate == delimiter + '--') {
+              String found = part == null ? null : sdpOfPart(part, nl);
+              if (found != null) {
+                return found;
+              }
+              part = candidate == delimiter ? new ArrayList() : null;
+            } else if (part != null) {
+              part.add(line);
+            }
+          }
+          return part == null ? null : sdpOfPart(part, nl);
+        }
+
+        // The address of a c= line, "IN IP4 192.0.2.1/127" gives 192.0.2.1. Null if the line has no address.
+        String connectionAddress(String value) {
+          List parts = tokens(value);
+          if (parts.size() < 3) {
+            return null;
+          }
+          String address = parts.get(2);
+          String bare = address.substring(0, firstOf(address, '/', 0));
+          return bare.isEmpty() ? null : bare;
+        }
+
+        boolean isDirection(String name) {
+          List DIRECTIONS = ['sendrecv', 'sendonly', 'recvonly', 'inactive'];
+          return DIRECTIONS.contains(name);
+        }
+
+        // Sets a media attribute (a=name:value) on the raw section.
+        void readAttribute(Map section, String name, String argument) {
+          if (isDirection(name)) {
+            if (section.containsKey('direction') == false) {
+              section.put('direction', name);
+            }
+          } else if (name == 'rtpmap') {
+            // <payload type> <encoding name>/<clock rate>[/<channels>]
+            List parts = tokens(argument);
+            if (parts.size() >= 2) {
+              List fields = new ArrayList();
+              for (String field : parts.get(1).splitOnToken('/')) {
+                fields.add(field);
+              }
+              section.get('rtpmaps').put(parts.get(0), fields);
+            }
+          } else if (name == 'fmtp') {
+            section.get('fmtp').add(argument);
+          } else if (name == 'crypto') {
+            // a=crypto:<tag> <suite> <key method>:<key params>. The suite is kept only in this exact layout and only as a plain
+            // name, so that a line without a tag or of another layout can never put key text into a field.
+            section.put('crypto', true);
+            List parts = tokens(argument);
+            if (parts.size() >= 3 && isNumber(parts.get(0)) && isSuiteName(parts.get(1)) && parts.get(2).indexOf(':') > 0) {
+              section.get('crypto_suites').add(parts.get(1));
+            }
+          } else if (name == 'rtcp') {
+            List parts = tokens(argument);
+            if (parts.isEmpty() == false) {
+              section.put('rtcp', parts.get(0));
+            }
+          } else if (name == 'floorid') {
+            section.get('floorids').add(argument);
+          } else if (name == 'ptime' || name == 'maxptime' || name == 'label' || name == 'content' || name == 'floorctrl'
+              || name == 'confid' || name == 'userid') {
+            section.put(name, argument);
+          }
+        }
+
+        boolean isNumber(String text) {
+          return text.isEmpty() == false && parseDigits(text) >= 0;
+        }
+
+        // Letters, digits and underscore only: no ':', '=', '/', '|' or '^' of key parameters.
+        boolean isSuiteName(String text) {
+          for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (isAsciiLetter(c) == false && isAsciiDigit(c) == false && c != (char) '_') {
+              return false;
+            }
+          }
+          return text.isEmpty() == false;
+        }
+
+        // Returns a section or null if the m= line is malformed.
+        Map newSection(String value) {
+          List parts = tokens(value);
+          if (parts.size() < 4) {
+            return null;
+          }
+          String portText = parts.get(1);
+          long port = parseDigits(portText.substring(0, firstOf(portText, '/', 0)));
+          if (port < 0) {
+            return null;
+          }
+          Map section = new HashMap();
+          section.put('type', parts.get(0));
+          section.put('port', port);
+          section.put('protocol', parts.get(2));
+          section.put('payload_types', parts.subList(3, parts.size()));
+          section.put('rtpmaps', new HashMap());
+          section.put('fmtp', new ArrayList());
+          section.put('crypto_suites', new ArrayList());
+          section.put('floorids', new ArrayList());
+          return section;
+        }
+
+        void putNumber(Map record, Set seen, Map target, String name, String text) {
+          long number = parseDigits(text);
+          if (number < 0) {
+            flag(record, seen, 'cisco_cucm.sdp.media.' + name);
+          } else {
+            target.put(name, number);
+          }
+        }
+
+        // codec and clock_rate come from the rtpmap of the first payload type, codecs from all rtpmap lines in order.
+        void putCodecs(Map record, Set seen, Map result, Map section, List types) {
+          Map rtpmaps = section.get('rtpmaps');
+          List codecs = new ArrayList();
+          for (String payload : types) {
+            if (rtpmaps.containsKey(payload)) {
+              codecs.add(rtpmaps.get(payload).get(0));
+            }
+          }
+          if (codecs.isEmpty() == false) {
+            result.put('codecs', codecs);
+          }
+          List first = rtpmaps.get(types.get(0));
+          if (first != null) {
+            result.put('codec', first.get(0));
+          }
+          if (first != null && first.size() >= 2) {
+            putNumber(record, seen, result, 'clock_rate', first.get(1));
+          }
+        }
+
+        // The number attributes of a section. A value that is not ASCII digits is tagged, not stored.
+        void putAttributeNumbers(Map record, Set seen, Map result, Map section) {
+          for (String name : ['ptime', 'maxptime']) {
+            if (section.containsKey(name)) {
+              putNumber(record, seen, result, name, section.get(name));
+            }
+          }
+          if (section.containsKey('rtcp')) {
+            putNumber(record, seen, result, 'rtcp_port', section.get('rtcp'));
+          }
+        }
+
+        void putSecurity(Map result, Map section) {
+          result.put('srtp', section.get('protocol').contains('SAVP'));
+          result.put('crypto', section.containsKey('crypto'));
+          if (section.get('crypto_suites').isEmpty() == false) {
+            result.put('crypto_suites', section.get('crypto_suites'));
+          }
+        }
+
+        void putBfcp(Map result, Map section) {
+          putText(result, 'bfcp_floor_control', section.get('floorctrl'));
+          putText(result, 'bfcp_conference_id', section.get('confid'));
+          putText(result, 'bfcp_user_id', section.get('userid'));
+          if (section.get('floorids').isEmpty() == false) {
+            result.put('bfcp_floor_ids', section.get('floorids'));
+          }
+        }
+
+        // The element of cisco_cucm.sdp.media for one raw section. Session values apply where the section has none.
+        Map element(Map record, Set seen, Map section, Map session) {
+          Map result = new HashMap();
+          List types = section.get('payload_types');
+          result.put('type', section.get('type'));
+          result.put('port', section.get('port'));
+          result.put('protocol', section.get('protocol'));
+          result.put('payload_types', new ArrayList(types));
+          putText(result, 'ip', section.containsKey('connection') ? section.get('connection') : session.get('connection'));
+          putText(result, 'direction', section.containsKey('direction') ? section.get('direction') : session.get('direction'));
+          putCodecs(record, seen, result, section, types);
+          if (section.get('fmtp').isEmpty() == false) {
+            result.put('fmtp', section.get('fmtp'));
+          }
+          putAttributeNumbers(record, seen, result, section);
+          putSecurity(result, section);
+          putText(result, 'label', section.get('label'));
+          putText(result, 'content', section.get('content'));
+          putBfcp(result, section);
+          return result;
+        }
+
+        // Session-level line. Returns nothing; values go to sdp and session.
+        void readSessionLine(Map record, Set seen, Map sdp, Map session, char kind, String value) {
+          if (kind == (char) 'o') {
+            List parts = tokens(value);
+            if (parts.size() != 6) {
+              flag(record, seen, 'cisco_cucm.sdp.origin');
+              return;
+            }
+            sdp.put('origin_username', parts.get(0));
+            sdp.put('origin_session_id', parts.get(1));
+            sdp.put('origin_session_version', parts.get(2));
+            sdp.put('origin_address', parts.get(5));
+          } else if (kind == (char) 's') {
+            putText(sdp, 'session_name', value.trim());
+          } else if (kind == (char) 't') {
+            if (sdp.containsKey('timing') == false) {
+              putText(sdp, 'timing', value.trim());
+            }
+          } else if (kind == (char) 'c') {
+            String address = connectionAddress(value);
+            if (address == null) {
+              flag(record, seen, 'cisco_cucm.sdp.connection_ip');
+            } else {
+              session.put('connection', address);
+              sdp.put('connection_ip', address);
+            }
+          } else if (kind == (char) 'a') {
+            if (isDirection(value) && session.containsKey('direction') == false) {
+              session.put('direction', value);
+              sdp.put('direction', value);
+            }
+          }
+        }
+
+        // Reads every line. Before the first m= line the lines are session level.
+        void readSdpLines(Map record, Set seen, Map sdp, Map session, List sections, String text, String nl) {
+          Map current = null;
+          boolean inMedia = false;
+          for (String raw : text.splitOnToken(nl)) {
+            String line = raw.trim();
+            if (line.isEmpty()) {
+              continue;
+            }
+            if (line.length() < 2 || line.charAt(1) != (char) '=' || isAsciiLetter(line.charAt(0)) == false) {
+              flag(record, seen, 'cisco_cucm.sdp');
+              continue;
+            }
+            char kind = line.charAt(0);
+            String value = line.substring(2);
+            if (kind == (char) 'm') {
+              inMedia = true;
+              current = newSection(value);
+              if (current == null) {
+                flag(record, seen, 'cisco_cucm.sdp.media');
+              } else {
+                sections.add(current);
+              }
+            } else if (inMedia == false) {
+              readSessionLine(record, seen, sdp, session, kind, value);
+            } else if (current != null && kind == (char) 'c') {
+              String address = connectionAddress(value);
+              if (address == null) {
+                flag(record, seen, 'cisco_cucm.sdp.media.ip');
+              } else {
+                current.put('connection', address);
+              }
+            } else if (current != null && kind == (char) 'a') {
+              int colon = value.indexOf(':');
+              readAttribute(current, colon < 0 ? value : value.substring(0, colon), colon < 0 ? '' : value.substring(colon + 1));
+            }
+          }
+        }
+
+        // Media list, media types and the first audio and video section as plain objects.
+        void putMedia(Map record, Set seen, Map sdp, Map session, List sections) {
+          List media = new ArrayList();
+          List types = new ArrayList();
+          for (Map section : sections) {
+            Map item = element(record, seen, section, session);
+            media.add(item);
+            types.add(item.get('type'));
+            if (item.get('type') == 'audio' && sdp.containsKey('audio') == false) {
+              sdp.put('audio', new HashMap(item));
+            } else if (item.get('type') == 'video' && sdp.containsKey('video') == false) {
+              sdp.put('video', new HashMap(item));
+            }
+          }
+          if (media.isEmpty() == false) {
+            sdp.put('media', media);
+            sdp.put('media_types', types);
+          }
+        }
+
+        void parseSdp(Map record, String text, String nl) {
+          Set seen = new HashSet();
+          Map sdp = new HashMap();
+          Map session = new HashMap();
+          List sections = new ArrayList();
+          readSdpLines(record, seen, sdp, session, sections, text, nl);
+          putMedia(record, seen, sdp, session, sections);
+          if (sdp.isEmpty() == false) {
+            record.get('cisco_cucm').put('sdp', sdp);
+          }
+        }
+
+        String nl = Character.toString((char) 10);
+        String sdpText = findSdp(ctx.cisco_cucm.sip.content_type, ctx.cisco_cucm.sip.body, nl);
+        if (sdpText != null) {
+          parseSdp(ctx, sdpText, nl);
+        }
+  - convert:
+      tag: validate_cucm.sip.contact_ip
+      field: cisco_cucm.sip.contact_ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - remove:
+            tag: validate_cucm_sip_contact_ip_remove_sip_contact_ip
+            field: cisco_cucm.sip.contact_ip
+            ignore_missing: true
+        - append:
+            tag: validate_cucm_sip_contact_ip_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: validate_cucm_sip_contact_ip_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: cisco_cucm.sip.contact_ip
+  - convert:
+      tag: validate_cucm.sdp.connection_ip
+      field: cisco_cucm.sdp.connection_ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - remove:
+            tag: validate_cucm_sdp_connection_ip_remove_sdp_connection_ip
+            field: cisco_cucm.sdp.connection_ip
+            ignore_missing: true
+        - append:
+            tag: validate_cucm_sdp_connection_ip_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: validate_cucm_sdp_connection_ip_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: cisco_cucm.sdp.connection_ip
+  - convert:
+      tag: validate_cucm.sdp.audio.ip
+      field: cisco_cucm.sdp.audio.ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - remove:
+            tag: validate_cucm_sdp_audio_ip_remove_sdp_audio_ip
+            field: cisco_cucm.sdp.audio.ip
+            ignore_missing: true
+        - append:
+            tag: validate_cucm_sdp_audio_ip_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: validate_cucm_sdp_audio_ip_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: cisco_cucm.sdp.audio.ip
+  - convert:
+      tag: validate_cucm.sdp.video.ip
+      field: cisco_cucm.sdp.video.ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - remove:
+            tag: validate_cucm_sdp_video_ip_remove_sdp_video_ip
+            field: cisco_cucm.sdp.video.ip
+            ignore_missing: true
+        - append:
+            tag: validate_cucm_sdp_video_ip_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: validate_cucm_sdp_video_ip_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: cisco_cucm.sdp.video.ip
+  - foreach:
+      tag: validate_sdp_media_ip
+      field: cisco_cucm.sdp.media
+      ignore_missing: true
+      processor:
+        convert:
+          tag: validate_sdp_media_ip_convert_ip
+          field: _ingest._value.ip
+          type: ip
+          ignore_missing: true
+          on_failure:
+            - remove:
+                tag: validate_sdp_media_ip_convert_ip_remove_value_ip
+                field: _ingest._value.ip
+                ignore_missing: true
+            - append:
+                tag: validate_sdp_media_ip_convert_ip_append_tags
+                field: tags
+                value: cucm_value_not_converted
+                allow_duplicates: false
+            - append:
+                tag: validate_sdp_media_ip_convert_ip_append_unconverted_fields
+                field: cisco_cucm.unconverted_fields
+                value: cisco_cucm.sdp.media.ip
+                allow_duplicates: false
+  - convert:
+      tag: validate_source.ip
+      field: source.ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - remove:
+            tag: validate_source_ip_remove_source_ip
+            field: source.ip
+            ignore_missing: true
+        - append:
+            tag: validate_source_ip_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: validate_source_ip_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: source.ip
+  - convert:
+      tag: validate_destination.ip
+      field: destination.ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - remove:
+            tag: validate_destination_ip_remove_destination_ip
+            field: destination.ip
+            ignore_missing: true
+        - append:
+            tag: validate_destination_ip_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: validate_destination_ip_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: destination.ip
+  - append:
+      tag: append_related_ip_sip_contact_ip
+      field: related.ip
+      value: "{{{cisco_cucm.sip.contact_ip}}}"
+      allow_duplicates: false
+      if: ctx.cisco_cucm?.sip?.contact_ip != null
+  - append:
+      tag: append_related_ip_sdp_connection_ip
+      field: related.ip
+      value: "{{{cisco_cucm.sdp.connection_ip}}}"
+      allow_duplicates: false
+      if: ctx.cisco_cucm?.sdp?.connection_ip != null
+  - append:
+      tag: append_related_ip_sdp_audio_ip
+      field: related.ip
+      value: "{{{cisco_cucm.sdp.audio.ip}}}"
+      allow_duplicates: false
+      if: ctx.cisco_cucm?.sdp?.audio?.ip != null
+  - append:
+      tag: append_related_ip_sdp_video_ip
+      field: related.ip
+      value: "{{{cisco_cucm.sdp.video.ip}}}"
+      allow_duplicates: false
+      if: ctx.cisco_cucm?.sdp?.video?.ip != null
+  - append:
+      tag: append_related_ip_source_ip
+      field: related.ip
+      value: "{{{source.ip}}}"
+      allow_duplicates: false
+      if: ctx.source?.ip != null
+  - append:
+      tag: append_related_ip_destination_ip
+      field: related.ip
+      value: "{{{destination.ip}}}"
+      allow_duplicates: false
+      if: ctx.destination?.ip != null
+  - append:
+      tag: append_event_category
+      field: event.category
+      value: network
+      allow_duplicates: false
+  - append:
+      tag: append_event_type
+      field: event.type
+      value: protocol
+      allow_duplicates: false
+  - remove:
+      tag: remove_raw_sip_copies
+      field:
+        - cisco_cucm.sip.headers
+        - cisco_cucm.sip.body
+      ignore_missing: true
+on_failure:
+  - append:
+      tag: append_pipeline_error_message
+      field: error.message
+      value: >-
+        Processor '{{{ _ingest.on_failure_processor_type }}}'
+        {{{#_ingest.on_failure_processor_tag}}}with tag '{{{ _ingest.on_failure_processor_tag }}}'
+        {{{/_ingest.on_failure_processor_tag}}}in pipeline '{{{ _ingest.pipeline }}}'
+        failed with message '{{{ _ingest.on_failure_message }}}'
+  - set:
+      tag: set_pipeline_error_to_event_kind
+      field: event.kind
+      value: pipeline_error
+  - append:
+      tag: append_preserve_original_event_on_failure
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false
+  - remove:
+      tag: remove_raw_sip_copies_on_failure
+      field:
+        - cisco_cucm.sip.headers
+        - cisco_cucm.sip.body
+      ignore_missing: true

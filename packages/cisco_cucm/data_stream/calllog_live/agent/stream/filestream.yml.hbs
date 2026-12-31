@@ -1,0 +1,39 @@
+paths:
+{{#each paths}}
+  - {{this}}
+{{/each}}
+# The path identifies a file. A live name carries the creation time of its generation and is never reused, so the path
+# cannot confuse a new generation with an old one, as the default fingerprint of the first 1024 bytes can.
+file_identity.path: ~
+# Elastic Agent 9.0 to 9.5 compares files by the fingerprint of their first 1024 bytes unless this is off, and then skips
+# one of two files that start with the same bytes, as two generations of one call log can. From Agent 9.6 the scanner
+# follows file_identity and this setting is deprecated and ignored. A 9.6 Fleet can still run an older Agent, so it stays.
+prospector.scanner.fingerprint.enabled: false
+# The producer removes a live file after live_max_age; clean_removed drops its state then.
+close.on_state_change.inactive: 5m
+clean_removed: true
+# Stated on purpose. Each byte that is not valid UTF-8 becomes U+FFFD and the record stays.
+encoding: utf-8
+{{#if preserve_original_event}}
+tags:
+  - preserve_original_event
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{else}}
+{{#if tags}}
+tags:
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{/if}}
+{{/if}}
+# Call log lines carry no time zone; the ingest pipeline of the call log stream reads it from event.timezone.
+processors:
+- add_fields:
+    target: event
+    fields:
+      timezone: "{{timezone}}"
+{{#if processors}}
+{{processors}}
+{{/if}}

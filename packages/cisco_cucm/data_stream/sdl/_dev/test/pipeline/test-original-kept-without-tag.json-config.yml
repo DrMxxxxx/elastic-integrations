@@ -1,0 +1,8 @@
+# The switch Preserve original event is off: the tag preserve_original_event is missing, and so are two tags that only look
+# like it (another case, a longer name). The pipeline does not read the tag, so event.original is kept all the same; Elastic's
+# final pipeline, which these tests do not run, drops it. The tag forwarded stays on the document.
+fields:
+  tags:
+    - forwarded
+    - Preserve_Original_Event
+    - preserve_original_event_x

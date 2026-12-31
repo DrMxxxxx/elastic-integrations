@@ -1,0 +1,94 @@
+{
+    "@timestamp": "2026-01-15T09:30:00.100Z",
+    "agent": {
+        "ephemeral_id": "41c083a9-0d41-4075-8888-c8726539ddd4",
+        "id": "8cd9c0f3-54ec-45a6-b0e6-8e5204c83cf9",
+        "name": "elastic-agent-60325",
+        "type": "filebeat",
+        "version": "9.6.0"
+    },
+    "cisco_cucm": {
+        "call_identifier": 1001,
+        "calllog": {
+            "called_party_number": "+15550101",
+            "calling_party_number": "+15550100",
+            "class": "CC",
+            "dest_call_identifier": 1001,
+            "final_called_party_number": "+15550101",
+            "local_session_id": "0123456789abcdef0123456789abcdef",
+            "orig_call_identifier": 1001,
+            "remote_session_id": "fedcba9876543210fedcba9876543210",
+            "type": "SETUP"
+        },
+        "cluster": "cluster1",
+        "node": "cucm-pub",
+        "service": "CiscoCallManager",
+        "session_id": [
+            "0123456789abcdef0123456789abcdef",
+            "fedcba9876543210fedcba9876543210"
+        ]
+    },
+    "data_stream": {
+        "dataset": "cisco_cucm.calllog",
+        "namespace": "35364",
+        "type": "logs"
+    },
+    "ecs": {
+        "version": "9.3.0"
+    },
+    "elastic_agent": {
+        "id": "8cd9c0f3-54ec-45a6-b0e6-8e5204c83cf9",
+        "snapshot": false,
+        "version": "9.6.0"
+    },
+    "event": {
+        "agent_id_status": "verified",
+        "category": [
+            "network"
+        ],
+        "dataset": "cisco_cucm.calllog",
+        "ingested": "2026-12-23T10:37:18Z",
+        "kind": "event",
+        "module": "cisco_cucm",
+        "timezone": "UTC",
+        "type": [
+            "info"
+        ]
+    },
+    "file": {
+        "name": "calllogs_00000005.txt"
+    },
+    "host": {
+        "architecture": "x86_64",
+        "containerized": false,
+        "hostname": "elastic-agent-60325",
+        "ip": [
+            "192.0.2.101",
+            "192.0.2.102"
+        ],
+        "mac": [
+            "00-00-5E-00-53-01",
+            "00-00-5E-00-53-02"
+        ],
+        "name": "elastic-agent-60325",
+        "os": {
+            "family": "",
+            "kernel": "6.18.58.1-microsoft-standard-WSL2",
+            "name": "Wolfi",
+            "platform": "wolfi",
+            "type": "linux",
+            "version": "20230201"
+        }
+    },
+    "input": {
+        "type": "filestream"
+    },
+    "log": {
+        "file": {
+            "device_id": "51",
+            "inode": "1125899906927899",
+            "path": "/tmp/service_logs/logs/cluster1/cucm-pub/CiscoCallManager/2026-01-15/calllogs_00000005.txt"
+        },
+        "offset": 0
+    }
+}

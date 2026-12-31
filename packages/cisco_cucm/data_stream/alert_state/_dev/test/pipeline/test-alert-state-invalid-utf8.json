@@ -1,0 +1,46 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "tags": [
+                "cucm_invalid_utf8"
+            ],
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "ExampleAlert",
+                        "display_name": "Caf� phone",
+                        "group": "System",
+                        "triggered": "1"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "tags": [
+                "cucm_invalid_utf8"
+            ],
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "ExampleAlert2",
+                        "triggered": "soon"
+                    }
+                }
+            }
+        }
+    ]
+}

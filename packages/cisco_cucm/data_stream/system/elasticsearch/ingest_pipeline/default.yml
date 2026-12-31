@@ -1,0 +1,153 @@
+---
+description: Converts the PerfMon counters of one object and instance into metric fields.
+processors:
+  - set:
+      tag: set_ecs_version
+      field: ecs.version
+      value: "9.3.0"
+  - date:
+      tag: poll_time_to_timestamp
+      description: >-
+        One time for all documents of a poll. The program sends it in event.created, because
+        the Agent publishes its own timestamp, which differs a little per event. A missing or
+        malformed value keeps the Agent time, adds the tag cucm_value_not_converted and the field
+        name to cisco_cucm.unconverted_fields.
+      field: event.created
+      formats:
+        - ISO8601
+      target_field: '@timestamp'
+      on_failure:
+        - append:
+            tag: poll_time_to_timestamp_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: poll_time_to_timestamp_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: event.created
+            allow_duplicates: false
+  - set:
+      tag: set_event_module
+      field: event.module
+      value: cisco_cucm
+  - set:
+      tag: set_event_kind
+      field: event.kind
+      value: metric
+  - set:
+      tag: set_system_object
+      field: cisco_cucm.system.object
+      copy_from: cisco_cucm.raw.system.object
+      if: ctx.cisco_cucm?.raw?.system?.object != null
+  - rename:
+      tag: rename_system_instance
+      field: cisco_cucm.raw.system.instance
+      target_field: cisco_cucm.system.instance
+      if: ctx.cisco_cucm?.raw?.system != null && ctx.cisco_cucm.raw.system.instance != null && ctx.cisco_cucm.raw.system.instance != ''
+  - script:
+      tag: convert_counters
+      description: >-
+        The counter list is a fixed constant, so that the field names and types are known in advance: the pair of object and counter name gives the
+        field and its type. A percentage (0 to 100) becomes a ratio (0 to 1). A value that is not an
+        integer is not stored, and a pair that is not in the list is not stored; both give the tag
+        cucm_value_not_converted and a name in cisco_cucm.unconverted_fields, because Elasticsearch would
+        reject the whole document for a wrong type.
+      lang: painless
+      if: ctx.cisco_cucm?.raw?.system?.counters != null
+      params:
+        max_digits: 18
+        fields:
+          'Processor|% CPU Time': ['cpu.pct', 'percent']
+          'Memory|% Mem Used': ['memory.used.pct', 'percent']
+          'Memory|% VM Used': ['memory.vm_used.pct', 'percent']
+          'Partition|% Used': ['partition.used.pct', 'percent']
+          'Cisco CallManager|CallsActive': ['call.active', 'long']
+          'Cisco CallManager|CallsAttempted': ['call.attempted', 'long']
+          'Cisco CallManager|CallsCompleted': ['call.completed', 'long']
+          'Cisco CallManager|RegisteredHardwarePhones': ['device.registered_phones', 'long']
+          'Cisco CallManager|RegisteredOtherStationDevices': ['device.registered_other', 'long']
+          'Cisco SIP|CallsActive': ['trunk.calls_active', 'long']
+          'Number of Replicates Created and State of Replication|Replicate_State': ['db.replicate_state', 'long']
+      source: |
+        void unconverted(Map ctx, String name) {
+          if (ctx.tags == null) {
+            ctx.tags = new ArrayList();
+          }
+          if (!ctx.tags.contains('cucm_value_not_converted')) {
+            ctx.tags.add('cucm_value_not_converted');
+          }
+          if (ctx.cisco_cucm.unconverted_fields == null) {
+            ctx.cisco_cucm.unconverted_fields = new ArrayList();
+          }
+          if (!ctx.cisco_cucm.unconverted_fields.contains(name)) {
+            ctx.cisco_cucm.unconverted_fields.add(name);
+          }
+        }
+
+        boolean isInteger(def value, int maxDigits) {
+          if (!(value instanceof String) || value.length() == 0) {
+            return false;
+          }
+          int start = value.charAt(0) == (char) '-' ? 1 : 0;
+          if (value.length() == start || value.length() - start > maxDigits) {
+            return false;
+          }
+          for (int i = start; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (c < (char) '0' || c > (char) '9') {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        void put(Map ctx, String path, def value) {
+          String[] parts = path.splitOnToken('.');
+          Map current = ctx.cisco_cucm.system;
+          for (int i = 0; i < parts.length - 1; i++) {
+            if (current.get(parts[i]) == null) {
+              current.put(parts[i], new HashMap());
+            }
+            current = current.get(parts[i]);
+          }
+          current.put(parts[parts.length - 1], value);
+        }
+
+        String object = ctx.cisco_cucm.raw.system.object;
+        for (def counter : ctx.cisco_cucm.raw.system.counters) {
+          String key = object + '|' + counter.name;
+          def spec = params.fields.get(key);
+          if (spec == null) {
+            unconverted(ctx, 'cisco_cucm.system.' + object + '.' + counter.name);
+            continue;
+          }
+          if (!isInteger(counter.value, params.max_digits)) {
+            unconverted(ctx, 'cisco_cucm.system.' + spec[0]);
+            continue;
+          }
+          long number = Long.parseLong(counter.value);
+          put(ctx, spec[0], spec[1] == 'percent' ? number / 100.0 : number);
+        }
+  - remove:
+      tag: remove_raw
+      field: cisco_cucm.raw
+      ignore_missing: true
+on_failure:
+  - append:
+      tag: append_pipeline_error_message
+      field: error.message
+      value: >-
+        Processor '{{{ _ingest.on_failure_processor_type }}}'
+        {{{#_ingest.on_failure_processor_tag}}}with tag '{{{ _ingest.on_failure_processor_tag }}}'
+        {{{/_ingest.on_failure_processor_tag}}}in pipeline '{{{ _ingest.pipeline }}}'
+        failed with message '{{{ _ingest.on_failure_message }}}'
+  - set:
+      tag: set_pipeline_error_to_event_kind
+      field: event.kind
+      value: pipeline_error
+  - append:
+      tag: append_preserve_original_event_on_failure
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false

@@ -1,0 +1,941 @@
+---
+description: Parses CDR and CMR records from SDL records.
+processors:
+  - script:
+      tag: cut_csv
+      description: The CSV row starts after the last space before the first comma. A leading marker in parentheses is dropped.
+      lang: painless
+      source: |
+        String text = ctx.message;
+        int comma = text.indexOf(',');
+        int rowStart = text.lastIndexOf(' ', comma) + 1;
+        String row = text.substring(rowStart).trim();
+        // A marker like "(cdr)" in front of the first column is dropped if present. Real lines are not
+        // confirmed to carry it, but the first column is a number and would otherwise not convert.
+        int mark = row.indexOf(')');
+        if (row.startsWith('(') && mark > 0 && mark < row.indexOf(',')) {
+          row = row.substring(mark + 1);
+        }
+        ctx._tmp = ['row': row];
+        // Only the text before the row decides: a name in the row can contain ' CMR '.
+        ctx.cisco_cucm.record = text.substring(0, rowStart).contains(' CMR ') ? 'cmr' : 'cdr';
+  - csv:
+      tag: parse_cdr
+      if: ctx.cisco_cucm.record == 'cdr'
+      field: _tmp.row
+      trim: true
+      target_fields:
+        - cisco_cucm.cdr.cdrRecordType
+        - cisco_cucm.cdr.globalCallID_callManagerId
+        - cisco_cucm.cdr.globalCallID_callId
+        - cisco_cucm.cdr.origLegCallIdentifier
+        - cisco_cucm.cdr.dateTimeOrigination
+        - cisco_cucm.cdr.origNodeId
+        - cisco_cucm.cdr.origSpan
+        - cisco_cucm.cdr.origIpAddr
+        - cisco_cucm.cdr.callingPartyNumber
+        - cisco_cucm.cdr.callingPartyUnicodeLoginUserID
+        - cisco_cucm.cdr.origCause_location
+        - cisco_cucm.cdr.origCause_value
+        - cisco_cucm.cdr.origPrecedenceLevel
+        - cisco_cucm.cdr.origMediaTransportAddress_IP
+        - cisco_cucm.cdr.origMediaTransportAddress_Port
+        - cisco_cucm.cdr.origMediaCap_payloadCapability
+        - cisco_cucm.cdr.origMediaCap_maxFramesPerPacket
+        - cisco_cucm.cdr.origMediaCap_g723BitRate
+        - cisco_cucm.cdr.origVideoCap_Codec
+        - cisco_cucm.cdr.origVideoCap_Bandwidth
+        - cisco_cucm.cdr.origVideoCap_Resolution
+        - cisco_cucm.cdr.origVideoTransportAddress_IP
+        - cisco_cucm.cdr.origVideoTransportAddress_Port
+        - cisco_cucm.cdr.origRSVPAudioStat
+        - cisco_cucm.cdr.origRSVPVideoStat
+        - cisco_cucm.cdr.destLegIdentifier
+        - cisco_cucm.cdr.destNodeId
+        - cisco_cucm.cdr.destSpan
+        - cisco_cucm.cdr.destIpAddr
+        - cisco_cucm.cdr.originalCalledPartyNumber
+        - cisco_cucm.cdr.finalCalledPartyNumber
+        - cisco_cucm.cdr.finalCalledPartyUnicodeLoginUserID
+        - cisco_cucm.cdr.destCause_location
+        - cisco_cucm.cdr.destCause_value
+        - cisco_cucm.cdr.destPrecedenceLevel
+        - cisco_cucm.cdr.destMediaTransportAddress_IP
+        - cisco_cucm.cdr.destMediaTransportAddress_Port
+        - cisco_cucm.cdr.destMediaCap_payloadCapability
+        - cisco_cucm.cdr.destMediaCap_maxFramesPerPacket
+        - cisco_cucm.cdr.destMediaCap_g723BitRate
+        - cisco_cucm.cdr.destVideoCap_Codec
+        - cisco_cucm.cdr.destVideoCap_Bandwidth
+        - cisco_cucm.cdr.destVideoCap_Resolution
+        - cisco_cucm.cdr.destVideoTransportAddress_IP
+        - cisco_cucm.cdr.destVideoTransportAddress_Port
+        - cisco_cucm.cdr.destRSVPAudioStat
+        - cisco_cucm.cdr.destRSVPVideoStat
+        - cisco_cucm.cdr.dateTimeConnect
+        - cisco_cucm.cdr.dateTimeDisconnect
+        - cisco_cucm.cdr.lastRedirectDn
+        - cisco_cucm.cdr.pkid
+        - cisco_cucm.cdr.originalCalledPartyNumberPartition
+        - cisco_cucm.cdr.callingPartyNumberPartition
+        - cisco_cucm.cdr.finalCalledPartyNumberPartition
+        - cisco_cucm.cdr.lastRedirectDnPartition
+        - cisco_cucm.cdr.duration
+        - cisco_cucm.cdr.origDeviceName
+        - cisco_cucm.cdr.destDeviceName
+        - cisco_cucm.cdr.origCallTerminationOnBehalfOf
+        - cisco_cucm.cdr.destCallTerminationOnBehalfOf
+        - cisco_cucm.cdr.origCalledPartyRedirectOnBehalfOf
+        - cisco_cucm.cdr.lastRedirectRedirectOnBehalfOf
+        - cisco_cucm.cdr.origCalledPartyRedirectReason
+        - cisco_cucm.cdr.lastRedirectRedirectReason
+        - cisco_cucm.cdr.destConversationID
+        - cisco_cucm.cdr.globalCallId_ClusterId
+        - cisco_cucm.cdr.joinOnBehalfOf
+        - cisco_cucm.cdr.comment
+        - cisco_cucm.cdr.authCodeDescription
+        - cisco_cucm.cdr.authorizationLevel
+        - cisco_cucm.cdr.clientMatterCode
+        - cisco_cucm.cdr.origDTMFMethod
+        - cisco_cucm.cdr.destDTMFMethod
+        - cisco_cucm.cdr.callSecuredStatus
+        - cisco_cucm.cdr.origConversationID
+        - cisco_cucm.cdr.origMediaCap_Bandwidth
+        - cisco_cucm.cdr.destMediaCap_Bandwidth
+        - cisco_cucm.cdr.authorizationCodeValue
+        - cisco_cucm.cdr.outpulsedCallingPartyNumber
+        - cisco_cucm.cdr.outpulsedCalledPartyNumber
+        - cisco_cucm.cdr.origIpv4v6Addr
+        - cisco_cucm.cdr.destIpv4v6Addr
+        - cisco_cucm.cdr.origVideoCap_Codec_Channel2
+        - cisco_cucm.cdr.origVideoCap_Bandwidth_Channel2
+        - cisco_cucm.cdr.origVideoCap_Resolution_Channel2
+        - cisco_cucm.cdr.origVideoTransportAddress_IP_Channel2
+        - cisco_cucm.cdr.origVideoTransportAddress_Port_Channel2
+        - cisco_cucm.cdr.origVideoChannel_Role_Channel2
+        - cisco_cucm.cdr.destVideoCap_Codec_Channel2
+        - cisco_cucm.cdr.destVideoCap_Bandwidth_Channel2
+        - cisco_cucm.cdr.destVideoCap_Resolution_Channel2
+        - cisco_cucm.cdr.destVideoTransportAddress_IP_Channel2
+        - cisco_cucm.cdr.destVideoTransportAddress_Port_Channel2
+        - cisco_cucm.cdr.destVideoChannel_Role_Channel2
+        - cisco_cucm.cdr.incomingProtocolID
+        - cisco_cucm.cdr.incomingProtocolCallRef
+        - cisco_cucm.cdr.outgoingProtocolID
+        - cisco_cucm.cdr.outgoingProtocolCallRef
+        - cisco_cucm.cdr.currentRoutingReason
+        - cisco_cucm.cdr.origRoutingReason
+        - cisco_cucm.cdr.lastRedirectingRoutingReason
+        - cisco_cucm.cdr.huntPilotPartition
+        - cisco_cucm.cdr.huntPilotDN
+        - cisco_cucm.cdr.calledPartyPatternUsage
+        - cisco_cucm.cdr.incomingICID
+        - cisco_cucm.cdr.incomingOrigIOI
+        - cisco_cucm.cdr.incomingTermIOI
+        - cisco_cucm.cdr.outgoingICID
+        - cisco_cucm.cdr.outgoingOrigIOI
+        - cisco_cucm.cdr.outgoingTermIOI
+        - cisco_cucm.cdr.outpulsedOriginalCalledPartyNumber
+        - cisco_cucm.cdr.outpulsedLastRedirectingNumber
+        - cisco_cucm.cdr.wasCallQueued
+        - cisco_cucm.cdr.totalWaitTimeInQueue
+        - cisco_cucm.cdr.callingPartyNumber_uri
+        - cisco_cucm.cdr.originalCalledPartyNumber_uri
+        - cisco_cucm.cdr.finalCalledPartyNumber_uri
+        - cisco_cucm.cdr.lastRedirectDn_uri
+        - cisco_cucm.cdr.mobileCallingPartyNumber
+        - cisco_cucm.cdr.finalMobileCalledPartyNumber
+        - cisco_cucm.cdr.origMobileDeviceName
+        - cisco_cucm.cdr.destMobileDeviceName
+        - cisco_cucm.cdr.origMobileCallDuration
+        - cisco_cucm.cdr.destMobileCallDuration
+        - cisco_cucm.cdr.mobileCallType
+        - cisco_cucm.cdr.originalCalledPartyPattern
+        - cisco_cucm.cdr.finalCalledPartyPattern
+        - cisco_cucm.cdr.lastRedirectingPartyPattern
+        - cisco_cucm.cdr.huntPilotPattern
+        - cisco_cucm.cdr.origDeviceType
+        - cisco_cucm.cdr.destDeviceType
+        - cisco_cucm.cdr.origDeviceSessionID
+        - cisco_cucm.cdr.destDeviceSessionID
+      # The csv processor leaves the columns before the fault in place. They would not match their names.
+      on_failure:
+        - remove:
+            tag: parse_cdr_remove_cdr
+            field: cisco_cucm.cdr
+            ignore_missing: true
+        - append:
+            tag: parse_cdr_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: parse_cdr_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: cisco_cucm.cdr
+  - csv:
+      tag: parse_cmr
+      if: ctx.cisco_cucm.record == 'cmr'
+      field: _tmp.row
+      trim: true
+      target_fields:
+        - cisco_cucm.cmr.cdrRecordType
+        - cisco_cucm.cmr.globalCallID_callManagerId
+        - cisco_cucm.cmr.globalCallID_callId
+        - cisco_cucm.cmr.nodeId
+        - cisco_cucm.cmr.directoryNum
+        - cisco_cucm.cmr.callIdentifier
+        - cisco_cucm.cmr.dateTimeStamp
+        - cisco_cucm.cmr.numberPacketsSent
+        - cisco_cucm.cmr.numberOctetsSent
+        - cisco_cucm.cmr.numberPacketsReceived
+        - cisco_cucm.cmr.numberOctetsReceived
+        - cisco_cucm.cmr.numberPacketsLost
+        - cisco_cucm.cmr.jitter
+        - cisco_cucm.cmr.latency
+        - cisco_cucm.cmr.pkid
+        - cisco_cucm.cmr.directoryNumPartition
+        - cisco_cucm.cmr.globalCallId_ClusterID
+        - cisco_cucm.cmr.deviceName
+        - cisco_cucm.cmr.varVQMetrics
+        - cisco_cucm.cmr.duration
+        - cisco_cucm.cmr.videoContentType
+        - cisco_cucm.cmr.videoDuration
+        - cisco_cucm.cmr.numberVideoPacketsSent
+        - cisco_cucm.cmr.numberVideoOctetsSent
+        - cisco_cucm.cmr.numberVideoPacketsReceived
+        - cisco_cucm.cmr.numberVideoOctetsReceived
+        - cisco_cucm.cmr.numberVideoPacketsLost
+        - cisco_cucm.cmr.videoAverageJitter
+        - cisco_cucm.cmr.videoRoundTripTime
+        - cisco_cucm.cmr.videoOneWayDelay
+        - cisco_cucm.cmr.videoReceptionMetrics
+        - cisco_cucm.cmr.videoTransmissionMetrics
+        - cisco_cucm.cmr.videoContentType_channel2
+        - cisco_cucm.cmr.videoDuration_channel2
+        - cisco_cucm.cmr.numberVideoPacketsSent_channel2
+        - cisco_cucm.cmr.numberVideoOctetsSent_channel2
+        - cisco_cucm.cmr.numberVideoPacketsReceived_channel2
+        - cisco_cucm.cmr.numberVideoOctetsReceived_channel2
+        - cisco_cucm.cmr.numberVideoPacketsLost_channel2
+        - cisco_cucm.cmr.videoAverageJitter_channel2
+        - cisco_cucm.cmr.videoRoundTripTime_channel2
+        - cisco_cucm.cmr.videoOneWayDelay_channel2
+        - cisco_cucm.cmr.videoReceptionMetrics_channel2
+        - cisco_cucm.cmr.videoTransmissionMetrics_channel2
+      # The csv processor leaves the columns before the fault in place. They would not match their names.
+      on_failure:
+        - remove:
+            tag: parse_cmr_remove_cmr
+            field: cisco_cucm.cmr
+            ignore_missing: true
+        - append:
+            tag: parse_cmr_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: parse_cmr_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: cisco_cucm.cmr
+  - script:
+      tag: convert_columns
+      description: >-
+        Converts the numeric and date columns to the types of the mapping. An empty value is
+        removed. A date of 0 and an address of 0 mean empty and are removed. A value that cannot be
+        converted is removed, the record gets the tag cucm_value_not_converted, and the field name
+        is added to cisco_cucm.unconverted_fields, because Elasticsearch would reject the whole document
+        for a wrong type. The row stays complete in message.
+      lang: painless
+      if: ctx.cisco_cucm?.cdr != null || ctx.cisco_cucm?.cmr != null
+      source: |
+        // Painless functions cannot see ctx, so the record is passed in. Painless has no shared
+        // code, so reject() is repeated in parse_vq_metrics.
+        void reject(Map record, String name) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains('cucm_value_not_converted') == false) {
+            record.get('tags').add('cucm_value_not_converted');
+          }
+          Map cisco_cucm = record.get('cisco_cucm');
+          if (cisco_cucm.get('unconverted_fields') == null) {
+            cisco_cucm.put('unconverted_fields', new ArrayList());
+          }
+          cisco_cucm.get('unconverted_fields').add(name);
+        }
+
+        // kind is 'long', 'zero_empty' (long where 0 means empty) or 'date' (epoch seconds, 0 means empty).
+        void convertColumns(Map record, Map group, String prefix, List names, String kind) {
+          for (String name : names) {
+            def value = group.get(name);
+            if (value == null) {
+              continue;
+            }
+            String text = value.toString().trim();
+            if (text.isEmpty()) {
+              group.remove(name);
+              continue;
+            }
+            try {
+              long number = Long.parseLong(text);
+              if (number == 0 && kind != 'long') {
+                group.remove(name);
+              } else if (kind == 'date') {
+                group.put(name, Instant.ofEpochSecond(number).toString());
+              } else {
+                group.put(name, number);
+              }
+            } catch (Exception e) {
+              group.remove(name);
+              reject(record, prefix + name);
+            }
+          }
+        }
+
+        Map cdr = ctx.cisco_cucm.get('cdr');
+        if (cdr != null) {
+          convertColumns(ctx, cdr, 'cisco_cucm.cdr.', ['cdrRecordType', 'globalCallID_callManagerId', 'globalCallID_callId', 'origLegCallIdentifier', 'origNodeId', 'origSpan', 'origCause_location', 'origCause_value', 'origPrecedenceLevel', 'origMediaTransportAddress_Port', 'origMediaCap_payloadCapability', 'origMediaCap_maxFramesPerPacket', 'origMediaCap_g723BitRate', 'origVideoCap_Codec', 'origVideoCap_Bandwidth', 'origVideoCap_Resolution', 'origVideoTransportAddress_Port', 'destLegIdentifier', 'destNodeId', 'destSpan', 'destCause_location', 'destCause_value', 'destPrecedenceLevel', 'destMediaTransportAddress_Port', 'destMediaCap_payloadCapability', 'destMediaCap_maxFramesPerPacket', 'destMediaCap_g723BitRate', 'destVideoCap_Codec', 'destVideoCap_Bandwidth', 'destVideoCap_Resolution', 'destVideoTransportAddress_Port', 'duration', 'origCallTerminationOnBehalfOf', 'destCallTerminationOnBehalfOf', 'origCalledPartyRedirectOnBehalfOf', 'lastRedirectRedirectOnBehalfOf', 'origCalledPartyRedirectReason', 'lastRedirectRedirectReason', 'destConversationID', 'joinOnBehalfOf', 'authorizationLevel', 'origDTMFMethod', 'destDTMFMethod', 'callSecuredStatus', 'origConversationID', 'origMediaCap_Bandwidth', 'destMediaCap_Bandwidth', 'origVideoCap_Codec_Channel2', 'origVideoCap_Bandwidth_Channel2', 'origVideoCap_Resolution_Channel2', 'origVideoTransportAddress_Port_Channel2', 'origVideoChannel_Role_Channel2', 'destVideoCap_Codec_Channel2', 'destVideoCap_Bandwidth_Channel2', 'destVideoCap_Resolution_Channel2', 'destVideoTransportAddress_Port_Channel2', 'destVideoChannel_Role_Channel2', 'incomingProtocolID', 'outgoingProtocolID', 'currentRoutingReason', 'origRoutingReason', 'lastRedirectingRoutingReason', 'calledPartyPatternUsage', 'wasCallQueued', 'totalWaitTimeInQueue', 'origMobileCallDuration', 'destMobileCallDuration', 'mobileCallType'], 'long');
+          convertColumns(ctx, cdr, 'cisco_cucm.cdr.', ['origIpAddr', 'destIpAddr', 'origMediaTransportAddress_IP', 'destMediaTransportAddress_IP', 'origVideoTransportAddress_IP', 'destVideoTransportAddress_IP', 'origVideoTransportAddress_IP_Channel2', 'destVideoTransportAddress_IP_Channel2'], 'zero_empty');
+          convertColumns(ctx, cdr, 'cisco_cucm.cdr.', ['dateTimeOrigination', 'dateTimeConnect', 'dateTimeDisconnect'], 'date');
+        }
+        Map cmr = ctx.cisco_cucm.get('cmr');
+        if (cmr != null) {
+          convertColumns(ctx, cmr, 'cisco_cucm.cmr.', ['cdrRecordType', 'globalCallID_callManagerId', 'globalCallID_callId', 'nodeId', 'callIdentifier', 'numberPacketsSent', 'numberOctetsSent', 'numberPacketsReceived', 'numberOctetsReceived', 'numberPacketsLost', 'jitter', 'latency', 'duration', 'videoDuration', 'numberVideoPacketsSent', 'numberVideoOctetsSent', 'numberVideoPacketsReceived', 'numberVideoOctetsReceived', 'numberVideoPacketsLost', 'videoAverageJitter', 'videoRoundTripTime', 'videoOneWayDelay', 'videoDuration_channel2', 'numberVideoPacketsSent_channel2', 'numberVideoOctetsSent_channel2', 'numberVideoPacketsReceived_channel2', 'numberVideoOctetsReceived_channel2', 'numberVideoPacketsLost_channel2', 'videoAverageJitter_channel2', 'videoRoundTripTime_channel2', 'videoOneWayDelay_channel2'], 'long');
+          convertColumns(ctx, cmr, 'cisco_cucm.cmr.', ['dateTimeStamp'], 'date');
+        }
+  - script:
+      tag: set_call_identifier
+      description: >-
+        Collects the Call Identifier in cisco_cucm.call_identifier, as the SIP stream does for the tags of
+        From and To. A CDR gives the Call Identifier of both legs, a CMR gives callIdentifier. A value
+        that is not set or is 0 (the leg did not exist) is left out, because 0 would link unrelated
+        records. The list has no duplicates.
+      lang: painless
+      if: ctx.cisco_cucm?.cdr != null || ctx.cisco_cucm?.cmr != null
+      source: |
+        Map group = ctx.cisco_cucm.cdr != null ? ctx.cisco_cucm.cdr : ctx.cisco_cucm.cmr;
+        List identifiers = new ArrayList();
+        for (String name : ['origLegCallIdentifier', 'destLegIdentifier', 'callIdentifier']) {
+          def value = group.get(name);
+          if (value != null && value != 0 && identifiers.contains(value) == false) {
+            identifiers.add(value);
+          }
+        }
+        if (identifiers.isEmpty() == false) {
+          ctx.cisco_cucm.call_identifier = identifiers;
+        }
+  - script:
+      tag: set_call_cause
+      description: >-
+        Sets cisco_cucm.call.cause and cisco_cucm.call.cause_text for CDR records (not CMR). The cause is
+        destCause_value if it is not 0, else origCause_value (0 if both are missing). set_call_status
+        reads the cause from here, so the rule exists once. The text comes from the tables of the
+        Cisco Call Reporting and Billing Administration Guide for Cisco Unified Communications
+        Manager, Release 15 and SUs, chapter CDR Field Descriptions, section Cisco Call Detail Records
+        Codes, Table 4 (Call Termination Cause Codes) and Table 5 (Cisco-specific causes, SIP
+        causes, values above the 32-bit range). A cause that is not in the tables gets the text
+        "Cause <n>", so cause_text is always set.
+      lang: painless
+      if: ctx.cisco_cucm?.cdr != null
+      params:
+        cause_texts:
+          '0': 'No error'
+          '1': 'Unallocated (unassigned) number'
+          '2': 'No route to specified transit network'
+          '3': 'No route to destination'
+          '4': 'Send special information tone'
+          '5': 'Misdialed trunk prefix'
+          '6': 'Channel unacceptable'
+          '7': 'Call awarded and delivered in established channel'
+          '8': 'Preemption'
+          '9': 'Preemption, circuit reserved for reuse'
+          '16': 'Normal call clearing'
+          '17': 'User busy'
+          '18': 'No user responding'
+          '19': 'No answer from user (user alerted)'
+          '20': 'Subscriber absent'
+          '21': 'Call rejected'
+          '22': 'Number changed'
+          '25': 'Exchange routing error'
+          '26': 'Non-selected user clearing'
+          '27': 'Destination out of order'
+          '28': 'Invalid number format (address incomplete)'
+          '29': 'Facility rejected'
+          '30': 'Response to status enquiry'
+          '31': 'Normal, unspecified'
+          '34': 'No circuit/channel available'
+          '38': 'Network out of order'
+          '39': 'Permanent frame mode connection out of service'
+          '40': 'Permanent frame mode connection operational'
+          '41': 'Temporary failure'
+          '42': 'Switching equipment congestion'
+          '43': 'Access information discarded'
+          '44': 'Requested circuit/channel not available'
+          '46': 'Precedence call blocked'
+          '47': 'Resource unavailable, unspecified'
+          '49': 'Quality of service not available'
+          '50': 'Requested facility not subscribed'
+          '53': 'Service operation violated'
+          '54': 'Incoming calls barred'
+          '55': 'Incoming calls barred within closed user group'
+          '57': 'Bearer capability not authorized'
+          '58': 'Bearer capability not presently available'
+          '62': 'Inconsistency in outgoing access information and subscriber class'
+          '63': 'Service or option not available, unspecified'
+          '65': 'Bearer capability not implemented'
+          '66': 'Channel type not implemented'
+          '69': 'Requested facility not implemented'
+          '70': 'Only restricted digital information bearer capability is available'
+          '79': 'Service or option not implemented, unspecified'
+          '81': 'Invalid call reference value'
+          '82': 'Identified channel does not exist'
+          '83': 'A suspended call exists, but this call identity does not'
+          '84': 'Call identity in use'
+          '85': 'No call suspended'
+          '86': 'Call having the requested call identity has been cleared'
+          '87': 'User not member of closed user group'
+          '88': 'Incompatible destination'
+          '90': 'Destination number missing and DC not subscribed'
+          '91': 'Invalid transit network selection'
+          '95': 'Invalid message, unspecified'
+          '96': 'Mandatory information element is missing'
+          '97': 'Message type nonexistent or not implemented'
+          '98': 'Message not compatible with call state or message type nonexistent or not implemented'
+          '99': 'Information element or parameter nonexistent or not implemented'
+          '100': 'Invalid information element contents'
+          '101': 'Message not compatible with call state'
+          '102': 'Call terminated when timer expired, recovery routine executed'
+          '103': 'Parameter nonexistent or not implemented, passed on'
+          '110': 'Message with unrecognized parameter discarded'
+          '111': 'Protocol error, unspecified'
+          '122': 'Precedence level exceeded'
+          '123': 'Device not preemptable'
+          '125': 'Out of bandwidth (Cisco specific)'
+          '126': 'Call split (Cisco specific)'
+          '127': 'Interworking, unspecified'
+          '129': 'Precedence out of bandwidth'
+          '130': 'Natural isolated code'
+          '131': 'Call Control Discovery PSTN failover (Cisco specific)'
+          '132': 'IME QoS fallback (Cisco specific)'
+          '133': 'PSTN fallback locate call error (Cisco specific)'
+          '134': 'PSTN fallback wait for DTMF timeout (Cisco specific)'
+          '135': 'IME failed connection timed out (Cisco specific)'
+          '136': 'IME failed not enrolled (Cisco specific)'
+          '137': 'IME failed socket error (Cisco specific)'
+          '138': 'IME failed domain blacklisted (Cisco specific)'
+          '139': 'IME failed prefix blacklisted (Cisco specific)'
+          '140': 'IME failed expired ticket (Cisco specific)'
+          '141': 'IME failed remote no matching route (Cisco specific)'
+          '142': 'IME failed remote unregistered (Cisco specific)'
+          '143': 'IME failed remote IME disabled (Cisco specific)'
+          '144': 'IME failed remote invalid IME trunk URI (Cisco specific)'
+          '145': 'IME failed remote URI not E164 (Cisco specific)'
+          '146': 'IME failed remote called number not available (Cisco specific)'
+          '147': 'IME failed invalid ticket (Cisco specific)'
+          '148': 'IME failed unknown (Cisco specific)'
+          '155': 'DCC allowed percentage exceeded'
+          '262144': 'Conference full'
+          '393216': 'Call split'
+          '458752': 'Conference drop any party / drop last party'
+          '655360': 'CTI_REQUEST_INVALID_PRIMARY_CALL_STATE'
+          '851976': 'PREEMPTION_NON_IP'
+          '917512': 'PREEMPTION_NETWORK'
+          '16777257': 'SIP 400 Bad Request'
+          '33554453': 'SIP 401 Unauthorized'
+          '50331669': 'SIP 402 Payment Required'
+          '67108885': 'SIP 403 Forbidden'
+          '83886081': 'SIP 404 Not Found'
+          '100663359': 'SIP 405 Method Not Allowed'
+          '117440591': 'SIP 406 Not Acceptable'
+          '134217749': 'SIP 407 Proxy Authentication Required'
+          '150995046': 'SIP 408 Request Timeout'
+          '184549398': 'SIP 410 Gone'
+          '201326719': 'SIP 411 Length Required'
+          '234881151': 'SIP 413 Request Entity Too Long'
+          '251658367': 'SIP 414 Request-URI Too Long'
+          '268435535': 'SIP 415 Unsupported Media Type'
+          '285212799': 'SIP 416 Unsupported URI Scheme'
+          '301989951': 'SIP 417 Resource Priority'
+          '352321663': 'SIP 420 Bad Extension'
+          '369098879': 'SIP 421 Extension Required'
+          '402653311': 'SIP 423 Interval Too Brief'
+          '419430421': 'SIP 424 Bad Location Info'
+          '503316501': 'SIP 429 Provide Referrer Identity'
+          '570425365': 'SIP 433 Anonymity Disallowed'
+          '1073741842': 'SIP 480 Temporarily Unavailable'
+          '1090519081': 'SIP 481 Call Leg Does Not Exist'
+          '1107296281': 'SIP 482 Loop Detected'
+          '1124073497': 'SIP 483 Too Many Hops'
+          '1140850716': 'SIP 484 Address Incomplete'
+          '1157627905': 'SIP 485 Ambiguous'
+          '1174405137': 'SIP 486 Busy Here'
+          '1191182367': 'SIP 487 Request Terminated'
+          '1207959583': 'SIP 488 Not Acceptable Here'
+          '1258291217': 'SIP 491 Request Pending'
+          '1291845649': 'SIP 493 Undecipherable'
+          '1409286185': 'SIP 500 Server Internal Error'
+          '1442840614': 'SIP 502 Bad Gateway'
+          '1459617833': 'SIP 503 Service Unavailable'
+          '2801795135': 'SIP 503 Service Unavailable (service option not available)'
+          '1476395110': 'SIP 504 Server Time-out'
+          '1493172351': 'SIP 505 SIP Version Not Supported'
+          '1509949567': 'SIP 513 Message Too Large'
+          '2701131793': 'SIP 600 Busy Everywhere'
+          '2717909013': 'SIP 603 Decline'
+          '2734686209': 'SIP 604 Does Not Exist Anywhere'
+          '2751463455': 'SIP 606 Not Acceptable'
+      source: |
+        // https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/callReportingBillingAdmin/15/cucm_b_reporting-billing-administration-guide-15/cucm_b_reporting-and-billing-administration-guide_chapter_01010.html
+        // The keys of params.cause_texts are strings because a long key would not match a number.
+        Map cdr = ctx.cisco_cucm.get('cdr');
+        long cause = cdr.get('destCause_value') != null ? cdr.get('destCause_value') : 0L;
+        if (cause == 0L) {
+          cause = cdr.get('origCause_value') != null ? cdr.get('origCause_value') : 0L;
+        }
+        Map call = new HashMap();
+        call.put('cause', cause);
+        String text = params.cause_texts.get(Long.toString(cause));
+        call.put('cause_text', text != null ? text : 'Cause ' + cause);
+        ctx.cisco_cucm.call = call;
+  - script:
+      tag: set_call_status
+      description: >-
+        Sets cisco_cucm.call.status for CDR records (not CMR). A date of 0 was removed by convert_columns,
+        so connected means that dateTimeConnect is set. Connected calls: the redirect reason R is
+        lastRedirectRedirectReason if it is above 0, else origCalledPartyRedirectReason if it is
+        above 0, else 0. R 0 is Completed. R 4 (Call Transfer) and 34 (Blind Transfer) are
+        Transferred, 7 (Call Park), 8 (Call Park Pickup) and 11 (Call Park Reversion) Parked, 5
+        (Call Pickup) Picked up, 98 (Conference) Conferenced, 130 (Refer) and 146 (Replaces)
+        Referred, any other R above 0 (for example 114 Barge, 354 Recording, 370 Monitoring) Forwarded.
+        The codes are matched exactly, without bit decoding. Calls that were not connected: the
+        release cause (cisco_cucm.call.cause, see set_call_cause) decides. Busy (17, SIP 486 Busy Here
+        1174405137, SIP 600 Busy Everywhere 2701131793), No answer (19), Rejected (21, SIP 603
+        Decline 2717909013), Not answered (16, 0, 31, SIP 487 Request Terminated 1191182367),
+        Failed for any other value (also 18 and SIP 480 Temporarily Unavailable 1073741842). The
+        reason is cisco_cucm.call.cause_text. Redirect reason codes: Cisco Call Reporting and Billing Administration
+        Guide for Cisco Unified Communications Manager, Release 15 and SUs, chapter CDR Field
+        Descriptions, Redirect Reason Codes.
+      lang: painless
+      if: ctx.cisco_cucm?.cdr != null
+      params:
+        connected_status:
+          '4': 'Transferred'
+          '34': 'Transferred'
+          '7': 'Parked'
+          '8': 'Parked'
+          '11': 'Parked'
+          '5': 'Picked up'
+          '98': 'Conferenced'
+          '130': 'Referred'
+          '146': 'Referred'
+      source: |
+        // https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/callReportingBillingAdmin/15/cucm_b_reporting-billing-administration-guide-15/cucm_b_reporting-and-billing-administration-guide_chapter_01010.html
+        // The keys of params.connected_status are strings because they come from YAML, so the long is converted with Long.toString.
+        Map cdr = ctx.cisco_cucm.cdr;
+        long redirectReason = cdr.get('lastRedirectRedirectReason') != null ? cdr.get('lastRedirectRedirectReason') : 0L;
+        if (redirectReason <= 0L) {
+          redirectReason = cdr.get('origCalledPartyRedirectReason') != null ? cdr.get('origCalledPartyRedirectReason') : 0L;
+        }
+        String status;
+        if (cdr.get('dateTimeConnect') != null) {
+          String mapped = params.connected_status.get(Long.toString(redirectReason));
+          if (mapped != null) {
+            status = mapped;
+          } else {
+            status = redirectReason > 0L ? 'Forwarded' : 'Completed';
+          }
+        } else {
+          long cause = ctx.cisco_cucm.call.get('cause');
+          if (cause == 17L || cause == 1174405137L || cause == 2701131793L) {
+            status = 'Busy';
+          } else if (cause == 19L) {
+            status = 'No answer';
+          } else if (cause == 21L || cause == 2717909013L) {
+            status = 'Rejected';
+          } else if (cause == 16L || cause == 0L || cause == 31L || cause == 1191182367L) {
+            status = 'Not answered';
+          } else {
+            status = 'Failed';
+          }
+        }
+        ctx.cisco_cucm.call.put('status', status);
+  - script:
+      tag: set_call_details
+      description: >-
+        Sets for CDR records (not CMR): cisco_cucm.call.security from callSecuredStatus (0 Non-secured,
+        1 Authenticated, 2 Encrypted, any other value code_<n>), cisco_cucm.call.orig_codec and
+        cisco_cucm.call.dest_codec from the payload capability (0 or a code that is not in the table is
+        left out), cisco_cucm.call.orig_media_ip and cisco_cucm.call.dest_media_ip from the media transport
+        address. The address is a signed 32-bit integer with the first octet in the lowest byte
+        (little-endian, checked on lab calls against origIpv4v6Addr); 0 was removed by
+        convert_columns. Tables: same Cisco guide as set_call_cause, Table 3 (codec) and the
+        callSecuredStatus field description. Also sets cisco_cucm.call.codec (dest_codec, else
+        orig_codec), cisco_cucm.call.local_hour (hour 0 to 23 of dateTimeOrigination at the offset
+        [-+]HH:MM of event.timezone, UTC without a readable offset; not set without
+        dateTimeOrigination), cisco_cucm.call.local_weekday (1 Mon to 7 Sun, ISO number prefix, same local time and
+        condition as local_hour), cisco_cucm.call.duration_class (largest bound of
+        params.duration_class_bounds that is at most the duration, only for a call with
+        dateTimeConnect and duration) and cisco_cucm.call.duration_range (the label of that bound from
+        params.duration_range_labels, set exactly when duration_class is set).
+      lang: painless
+      if: ctx.cisco_cucm?.cdr != null
+      params:
+        duration_class_bounds: [0, 10, 30, 60, 180, 300, 600, 1800, 3600]
+        duration_range_labels: ['0-10 s', '10-30 s', '30-60 s', '1-3 min', '3-5 min', '5-10 min', '10-30 min', '30-60 min', '1 h or more']
+        weekday_names: ['1 Mon', '2 Tue', '3 Wed', '4 Thu', '5 Fri', '6 Sat', '7 Sun']
+        security_texts:
+          '0': Non-secured
+          '1': Authenticated
+          '2': Encrypted
+        codec_names:
+          '1': 'NonStandard'
+          '2': 'G711Alaw 64k'
+          '3': 'G711Alaw 56k'
+          '4': 'G711mu-law 64k'
+          '5': 'G711mu-law 56k'
+          '6': 'G722 64k'
+          '7': 'G722 56k'
+          '8': 'G722 48k'
+          '9': 'G7231'
+          '10': 'G728'
+          '11': 'G729'
+          '12': 'G729AnnexA'
+          '13': 'Is11172AudioCap'
+          '14': 'Is13818AudioCap'
+          '15': 'G.729AnnexB'
+          '16': 'G.729 Annex AwAnnexB'
+          '18': 'GSM Full Rate'
+          '19': 'GSM Half Rate'
+          '20': 'GSM Enhanced Full Rate'
+          '25': 'Wideband 256K'
+          '32': 'Data 64k'
+          '33': 'Data 56k'
+          '40': 'G7221 32K'
+          '41': 'G7221 24K'
+          '42': 'AAC'
+          '43': 'MP4ALATM_128'
+          '44': 'MP4ALATM_64'
+          '45': 'MP4ALATM_56'
+          '46': 'MP4ALATM_48'
+          '47': 'MP4ALATM_32'
+          '48': 'MP4ALATM_24'
+          '49': 'MP4ALATM_NA'
+          '80': 'GSM'
+          '81': 'ActiveVoice'
+          '82': 'G726 32K'
+          '83': 'G726 24K'
+          '84': 'G726 16K'
+          '86': 'iLBC'
+          '89': 'iSAC'
+          '90': 'OPUS'
+          '100': 'H261'
+          '101': 'H263'
+          '102': 'Video'
+          '103': 'H264'
+          '104': 'H264_SVC'
+          '105': 'T120'
+          '106': 'H224'
+          '107': 'T38Fax'
+          '108': 'TOTE'
+          '109': 'H265'
+          '110': 'H264_UC'
+          '111': 'XV150_MR_711U'
+          '112': 'NSE_VBD_711U'
+          '113': 'XV150_MR_729A'
+          '114': 'NSE_VBD_729A'
+          '115': 'H264_FEC'
+          '120': 'Clear_Chan'
+          '222': 'Universal_Xcoder'
+          '257': 'RFC2833_DynPayload'
+          '258': 'PassThrough'
+          '259': 'Dynamic_Payload_PassThru'
+          '260': 'DTMF_OOB'
+          '261': 'Inband_DTMF_RFC2833'
+          '299': 'NoAudio'
+          '300': 'v150_LC_ModemRelay'
+          '301': 'v150_LC_SPRT'
+          '302': 'v150_LC_SSE'
+          '303': 'T38 fax'
+      source: |
+        // https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/callReportingBillingAdmin/15/cucm_b_reporting-billing-administration-guide-15/cucm_b_reporting-and-billing-administration-guide_chapter_01010.html
+        Map cdr = ctx.cisco_cucm.get('cdr');
+        Map call = ctx.cisco_cucm.get('call');
+        def secured = cdr.get('callSecuredStatus');
+        if (secured != null) {
+          String text = params.security_texts.get(secured.toString());
+          call.put('security', text != null ? text : 'code_' + secured);
+        }
+        for (String side : ['orig', 'dest']) {
+          def payload = cdr.get(side + 'MediaCap_payloadCapability');
+          if (payload != null) {
+            String codec = params.codec_names.get(payload.toString());
+            if (codec != null) {
+              call.put(side + '_codec', codec);
+            }
+          }
+          def address = cdr.get(side + 'MediaTransportAddress_IP');
+          if (address != null) {
+            long number = address;
+            call.put(side + '_media_ip', (number & 255L) + '.' + ((number >> 8) & 255L) + '.' + ((number >> 16) & 255L) + '.' + ((number >> 24) & 255L));
+          }
+        }
+        String codec = call.get('dest_codec') != null ? call.get('dest_codec') : call.get('orig_codec');
+        if (codec != null) {
+          call.put('codec', codec);
+        }
+        // The offset is [-+]HH:MM; any other text counts as UTC. Digits are checked by hand, because regex is not enabled in Painless.
+        long offsetMinutes = 0L;
+        def zone = ctx.event?.timezone;
+        if (zone instanceof String && zone.length() == 6 && (zone.startsWith('+') || zone.startsWith('-')) && zone.substring(3, 4) == ':'
+            && zone.charAt(1) >= (char) '0' && zone.charAt(1) <= (char) '9' && zone.charAt(2) >= (char) '0' && zone.charAt(2) <= (char) '9' && zone.charAt(4) >= (char) '0' && zone.charAt(4) <= (char) '9' && zone.charAt(5) >= (char) '0' && zone.charAt(5) <= (char) '9') {
+          long minutes = Long.parseLong(zone.substring(1, 3)) * 60L + Long.parseLong(zone.substring(4, 6));
+          offsetMinutes = zone.startsWith('-') ? -minutes : minutes;
+        }
+        def origination = cdr.get('dateTimeOrigination');
+        if (origination != null) {
+          long localMinutes = ZonedDateTime.parse(origination.toString()).toEpochSecond() / 60L + offsetMinutes;
+          long minuteOfDay = ((localMinutes % 1440L) + 1440L) % 1440L;
+          call.put('local_hour', minuteOfDay / 60L);
+          // 1970-01-01 was a Thursday, which is index 3 with Monday as 0.
+          call.put('local_weekday', params.weekday_names.get((int) ((((localMinutes - minuteOfDay) / 1440L + 3L) % 7L + 7L) % 7L)));
+        }
+        def duration = cdr.get('duration');
+        if (duration != null && cdr.get('dateTimeConnect') != null) {
+          def durationClass = null;
+          def durationRange = null;
+          for (int i = 0; i < params.duration_class_bounds.size(); i++) {
+            if (params.duration_class_bounds.get(i) <= duration) {
+              durationClass = (long) params.duration_class_bounds.get(i);
+              durationRange = params.duration_range_labels.get(i);
+            }
+          }
+          if (durationClass != null) {
+            call.put('duration_class', durationClass);
+            call.put('duration_range', durationRange);
+          }
+        }
+  - script:
+      tag: set_call_key
+      description: >-
+        Sets cisco_cucm.call.global_call_manager_id and cisco_cucm.call.global_call_id for CDR and CMR records
+        from the columns globalCallID_callManagerId and globalCallID_callId. A CDR and the CMRs of its
+        call have the same two values, and they are the one key that the call_summary transform
+        groups both record kinds by (the two columns are stored under cisco_cucm.cdr and cisco_cucm.cmr).
+        A column that is not set is left out.
+      lang: painless
+      if: ctx.cisco_cucm?.cdr != null || ctx.cisco_cucm?.cmr != null
+      source: |
+        Map group = ctx.cisco_cucm.cdr != null ? ctx.cisco_cucm.cdr : ctx.cisco_cucm.cmr;
+        def managerId = group.get('globalCallID_callManagerId');
+        def callId = group.get('globalCallID_callId');
+        if (managerId == null && callId == null) {
+          return;
+        }
+        if (ctx.cisco_cucm.call == null) {
+          ctx.cisco_cucm.call = new HashMap();
+        }
+        if (managerId != null) {
+          ctx.cisco_cucm.call.put('global_call_manager_id', managerId);
+        }
+        if (callId != null) {
+          ctx.cisco_cucm.call.put('global_call_id', callId);
+        }
+  - convert:
+      tag: validate_origIpv4v6Addr
+      field: cisco_cucm.cdr.origIpv4v6Addr
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - remove:
+            tag: validate_origipv4v6addr_remove_cdr_origipv4v6addr
+            field: cisco_cucm.cdr.origIpv4v6Addr
+            ignore_missing: true
+        - append:
+            tag: validate_origipv4v6addr_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: validate_origipv4v6addr_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: cisco_cucm.cdr.origIpv4v6Addr
+  - convert:
+      tag: validate_destIpv4v6Addr
+      field: cisco_cucm.cdr.destIpv4v6Addr
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - remove:
+            tag: validate_destipv4v6addr_remove_cdr_destipv4v6addr
+            field: cisco_cucm.cdr.destIpv4v6Addr
+            ignore_missing: true
+        - append:
+            tag: validate_destipv4v6addr_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: validate_destipv4v6addr_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: cisco_cucm.cdr.destIpv4v6Addr
+  - append:
+      tag: append_related_ip_call_orig_media_ip
+      field: related.ip
+      value: "{{{cisco_cucm.call.orig_media_ip}}}"
+      allow_duplicates: false
+      if: ctx.cisco_cucm?.call?.orig_media_ip != null
+  - append:
+      tag: append_related_ip_call_dest_media_ip
+      field: related.ip
+      value: "{{{cisco_cucm.call.dest_media_ip}}}"
+      allow_duplicates: false
+      if: ctx.cisco_cucm?.call?.dest_media_ip != null
+  - append:
+      tag: append_related_ip_cdr_orig_ipv4v6addr
+      field: related.ip
+      value: "{{{cisco_cucm.cdr.origIpv4v6Addr}}}"
+      allow_duplicates: false
+      if: ctx.cisco_cucm?.cdr?.origIpv4v6Addr != null
+  - append:
+      tag: append_related_ip_cdr_dest_ipv4v6addr
+      field: related.ip
+      value: "{{{cisco_cucm.cdr.destIpv4v6Addr}}}"
+      allow_duplicates: false
+      if: ctx.cisco_cucm?.cdr?.destIpv4v6Addr != null
+  - append:
+      tag: append_event_category
+      field: event.category
+      value: network
+      allow_duplicates: false
+  - append:
+      tag: append_event_type
+      field: event.type
+      value: info
+      allow_duplicates: false
+  - script:
+      tag: parse_vq_metrics
+      if: ctx.cisco_cucm?.cmr?.varVQMetrics != null
+      lang: painless
+      source: |
+        // Same function as in convert_columns: Painless has no shared code.
+        void reject(Map record, String name) {
+          if (record.get('tags') == null) {
+            record.put('tags', new ArrayList());
+          }
+          if (record.get('tags').contains('cucm_value_not_converted') == false) {
+            record.get('tags').add('cucm_value_not_converted');
+          }
+          Map cisco_cucm = record.get('cisco_cucm');
+          if (cisco_cucm.get('unconverted_fields') == null) {
+            cisco_cucm.put('unconverted_fields', new ArrayList());
+          }
+          cisco_cucm.get('unconverted_fields').add(name);
+        }
+
+        Map metrics = new HashMap();
+        for (String pair : ctx.cisco_cucm.cmr.varVQMetrics.splitOnToken(';')) {
+          int equal = pair.indexOf('=');
+          if (equal > 0) {
+            String key = pair.substring(0, equal).trim().toLowerCase(Locale.ROOT);
+            if (['mlqk', 'mlqkav', 'mlqkmn', 'mlqkmx', 'icr', 'icrmx', 'ccr', 'cs', 'scs'].contains(key)) {
+              try {
+                double number = Double.parseDouble(pair.substring(equal + 1).trim());
+                if (Double.isNaN(number) || Double.isInfinite(number)) {
+                  throw new NumberFormatException('not finite');
+                }
+                metrics[key] = number;
+              } catch (NumberFormatException e) {
+                reject(ctx, 'cisco_cucm.cmr_vq.' + key);
+              }
+            }
+          }
+        }
+        ctx.cisco_cucm.cmr_vq = metrics;
+  - script:
+      tag: set_cmr_grade
+      description: >-
+        Sets cisco_cucm.cmr.grade_rank (0 Good, 1 Acceptable, 2 Poor) and cisco_cucm.cmr.grade for CMR records from
+        the severely concealed seconds (cisco_cucm.cmr_vq.scs) and the duration of the media (cisco_cucm.cmr.duration).
+        The ratio scs * 100 / duration is compared with the limits of long calls (duration at least
+        long_call_seconds) or short calls: below good_below is Good, up to and including poor_above is
+        Acceptable, above is Poor. The comparison is multiplied out by the duration, so it divides
+        nothing. Without scs or with a duration of 0 or less there is no grade. The limits are the
+        Cisco values unless the Agent set all five under cisco_cucm._quality (stream settings of the log
+        policy; the sdl pipeline expands the flat key the Agent sends into this object); a set that
+        is not valid (not finite numbers, long_call_seconds not above 0,
+        0 <= good_below <= poor_above not true for long or short calls) is ignored, the Cisco values
+        apply and the record gets the tag cucm_quality_config_invalid.
+      lang: painless
+      if: ctx.cisco_cucm?.cmr != null
+      source: |
+        // The defaults are the Cisco values: long_call_seconds, long good below / poor above, short good below / poor above.
+        double[] limits = new double[] {20.0, 3.0, 7.0, 20.0, 30.0};
+        String[] names = new String[] {'long_call_seconds', 'long_good_below', 'long_poor_above', 'short_good_below', 'short_poor_above'};
+        def quality = ctx.cisco_cucm.get('_quality');
+        if (quality instanceof Map) {
+          double[] given = new double[names.length];
+          boolean valid = true;
+          for (int index = 0; index < names.length && valid; index++) {
+            def text = quality.get(names[index]);
+            try {
+              given[index] = Double.parseDouble(text.toString().trim());
+            } catch (Exception e) {
+              // Not a number, or not set: the whole set is invalid.
+              valid = false;
+            }
+            valid = valid && given[index] - given[index] == 0.0;
+          }
+          valid = valid && given[0] > 0.0 && 0.0 <= given[1] && given[1] <= given[2] && 0.0 <= given[3] && given[3] <= given[4];
+          if (valid) {
+            limits = given;
+          } else {
+            if (ctx.tags == null) {
+              ctx.tags = new ArrayList();
+            }
+            if (ctx.tags.contains('cucm_quality_config_invalid') == false) {
+              ctx.tags.add('cucm_quality_config_invalid');
+            }
+          }
+        }
+        def duration = ctx.cisco_cucm.cmr.get('duration');
+        def scs = ctx.cisco_cucm.get('cmr_vq') != null ? ctx.cisco_cucm.cmr_vq.get('scs') : null;
+        if (duration != null && scs != null && duration > 0) {
+          boolean longCall = duration >= limits[0];
+          double goodBelow = longCall ? limits[1] : limits[3];
+          double poorAbove = longCall ? limits[2] : limits[4];
+          double scaled = scs * 100.0;
+          int rank = scaled < goodBelow * duration ? 0 : (scaled <= poorAbove * duration ? 1 : 2);
+          ctx.cisco_cucm.cmr.put('grade_rank', rank);
+          ctx.cisco_cucm.cmr.put('grade', ['Good', 'Acceptable', 'Poor'][rank]);
+        }
+  - remove:
+      tag: remove_quality_limits
+      field: cisco_cucm._quality
+      ignore_missing: true
+  - remove:
+      tag: remove_tmp
+      field: _tmp
+      ignore_missing: true
+on_failure:
+  - append:
+      tag: append_pipeline_error_message
+      field: error.message
+      value: >-
+        Processor '{{{ _ingest.on_failure_processor_type }}}'
+        {{{#_ingest.on_failure_processor_tag}}}with tag '{{{ _ingest.on_failure_processor_tag }}}'
+        {{{/_ingest.on_failure_processor_tag}}}in pipeline '{{{ _ingest.pipeline }}}'
+        failed with message '{{{ _ingest.on_failure_message }}}'
+  - set:
+      tag: set_pipeline_error_to_event_kind
+      field: event.kind
+      value: pipeline_error
+  - append:
+      tag: append_preserve_original_event_on_failure
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false
+  - remove:
+      tag: remove_quality_on_failure
+      field: cisco_cucm._quality
+      ignore_missing: true

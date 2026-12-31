@@ -1,0 +1,18 @@
+# The fields of the source that the latest transform copies and that elastic-package checks in the preview of the
+# system test. They are mapped in the lookup index like the same fields of service_latest and system_latest. The device
+# contract itself is fields.yml.
+- name: input.type
+  type: keyword
+  description: Type of the Agent input that collected the document.
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: ast
+      type: group
+      fields:
+        - name: server
+          type: keyword
+          description: The server that answered the AST request, publisher or fallback.
+- name: related.ip
+  type: ip
+  description: All IP addresses related to the event, here the address of the device.

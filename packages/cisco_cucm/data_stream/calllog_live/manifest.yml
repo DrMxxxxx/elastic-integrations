@@ -1,0 +1,52 @@
+title: Call logs (live preview)
+type: logs
+dataset: cisco_cucm.calllog_live
+elasticsearch:
+  dynamic_dataset: true
+  dynamic_namespace: true
+streams:
+  - input: filestream
+    title: Call log files in live/ (preview, nothing is deleted)
+    description: Preview. Read the growing CallManager call log files in the live/ folder, so that calls show up before CUCM closes the file. The stream never deletes a file. live/ stays empty unless the tool that fills the folder writes it. Every record is routed to the call log stream (cisco_cucm.calllog), which parses it. The closed copy of the same call log in logs/ repeats the lines of the live copy.
+    template_path: filestream.yml.hbs
+    enabled: false
+    vars:
+      - name: paths
+        type: text
+        title: Paths
+        description: "Glob patterns of the live copies of the call log files to read, from the live folder of the layout described in the README (live/<cluster>/<node>/CiscoCallManager/calllogs_*~g*.txt). Change only if your folder is elsewhere."
+        multi: true
+        required: true
+        show_user: true
+        default:
+          - /data/live/*/*/CiscoCallManager/calllogs_*~g*.txt
+      - name: timezone
+        type: text
+        title: Time zone of the nodes
+        description: The time zone of the CUCM nodes whose call logs this policy reads, as an IANA ID such as Europe/Berlin or an offset such as +01:00. It must equal the setting of the call log stream, or the time of a line depends on which copy is stored first. Call log lines carry no zone.
+        multi: false
+        required: true
+        show_user: true
+        default: UTC
+      - name: preserve_original_event
+        type: bool
+        title: Preserve original event
+        description: Keep the raw record in event.original. The call log stream makes the copy, because the records of this stream are routed to it. Without this setting event.original is removed after parsing. message follows the call log stream and is set only on the header record of a file. A record that fails to parse keeps event.original. The field is not indexed but stored in the source, so it adds to the storage of the stream.
+        multi: false
+        required: true
+        show_user: true
+        default: false
+      - name: tags
+        type: text
+        title: Tags
+        description: Tags that the Agent adds to every event of this stream.
+        multi: true
+        required: false
+        show_user: false
+      - name: processors
+        type: yaml
+        title: Processors
+        description: Agent processors for this stream, a YAML list. They run on the Agent after the processors of the integration and before the ingest pipeline, so a processor that changes message also changes event.original.
+        multi: false
+        required: false
+        show_user: false

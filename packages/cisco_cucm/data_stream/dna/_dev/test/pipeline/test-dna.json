@@ -1,0 +1,17 @@
+{
+    "events": [
+        {
+            "message": "Digit analysis: analysis results\n|PretransformCallingPartyNumber=15555550101\n|CallingPartyNumber=15555550101\n|DialingPartition=PT_Lab\n|DialingPattern=5555XXX\n|FullyQualifiedCalledPartyNumber=5555100\n|DialingPatternRegularExpression=(5555[0-9][0-9][0-9])\n|DialingWhere=\n|PotentialMatches=NoPotentialMatchesExist\n|PretransformDigitString=5555100\n|CollectedDigits=5555100\n|UnconsumedDigits=\n|RouteBlockFlag=RouteThisPattern\n|VoiceMailbox=\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        }
+    ]
+}

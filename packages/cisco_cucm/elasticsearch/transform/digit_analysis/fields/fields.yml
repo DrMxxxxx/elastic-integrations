@@ -1,0 +1,114 @@
+# Destination mappings of the index logs-cisco_cucm_latest.digit_analysis. The destination template has dynamic: false, so every
+# field that the transform writes must be listed here. Only what the digit analysis panel and the call link read is copied
+# from the dna stream (see data_stream/dna/fields/fields.yml for the meaning of the values).
+- name: '@timestamp'
+  type: date
+  description: Time of the first record of the digit analysis, the earliest @timestamp of its records.
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: cluster
+      type: keyword
+      description: Cluster name of the digit analysis.
+    - name: node
+      type: keyword
+      description: Node name of the digit analysis.
+    - name: call_identifier
+      type: long
+      description: Call Identifier (CI) of the digit analysis request. The same name and type as in the streams sip and cdr. Not set if the request had no CI.
+    - name: sdl
+      type: group
+      fields:
+        - name: signal_number
+          type: long
+          description: SDL signal number of the digit analysis. With cluster, node and hour it is the key of the document.
+    - name: dna_hour
+      type: date
+      description: Hour of the records (date histogram of 1 hour). With cluster, node and signal number it is the key of the document. Not cisco_cucm.dna.hour, because a transform cannot write cisco_cucm.dna as an object and below it a group field.
+    - name: dna
+      type: group
+      fields:
+        - name: request
+          type: group
+          fields:
+            - name: calling
+              type: keyword
+              description: Calling number of the request.
+            - name: dialed
+              type: keyword
+              description: Dialed number of the request.
+        - name: match
+          type: group
+          fields:
+            - name: calling
+              type: keyword
+              description: Calling number of the match line.
+            - name: fully_qualified_calling
+              type: keyword
+              description: Fully qualified calling number of the match line.
+            - name: dialed
+              type: keyword
+              description: Dialed digits of the match line.
+        - name: match_mode
+          type: keyword
+          description: How CUCM matched the number, from the star_DaReq line; numeric (as a number), sip_url (as a SIP URI) or other (any other wording).
+        - name: partition_search_space_ordered
+          type: keyword
+          ignore_above: 8191
+          description: Partitions of the calling search space as one text with the ":" separators, in the search order. Longer than 8191 characters is not indexed.
+        - name: tod_filtered_partition_search_space_ordered
+          type: keyword
+          ignore_above: 8191
+          description: Partitions that remain after the time-of-day filter, as one text with the ":" separators, in order. Longer than 8191 characters is not indexed.
+        - name: dialing_pattern
+          type: keyword
+          description: Value of DialingPattern.
+        - name: dialing_partition
+          type: keyword
+          description: Value of DialingPartition.
+        - name: pattern_type
+          type: keyword
+          description: Value of PatternType.
+        - name: callable_end_point_name
+          type: keyword
+          description: Value of CallableEndPointName.
+        - name: route_block_flag
+          type: keyword
+          description: Value of RouteBlockFlag.
+        - name: potential_matches
+          type: keyword
+          description: Value of PotentialMatches.
+        - name: pretransform_calling_party_number
+          type: keyword
+          description: Value of PretransformCallingPartyNumber.
+        - name: calling_party_number
+          type: keyword
+          description: Value of CallingPartyNumber.
+        - name: pretransform_digit_string
+          type: keyword
+          description: Value of PretransformDigitString.
+        - name: collected_digits
+          type: keyword
+          description: Value of CollectedDigits.
+        - name: translation_pattern_details
+          type: group
+          description: Second block of a record that translated the number. Not set if the record has one block.
+          fields:
+            - name: dialing_pattern
+              type: keyword
+              description: Value of DialingPattern.
+            - name: dialing_partition
+              type: keyword
+              description: Value of DialingPartition.
+            - name: pretransform_digit_string
+              type: keyword
+              description: Value of PretransformDigitString.
+            - name: collected_digits
+              type: keyword
+              description: Value of CollectedDigits.
+            - name: pretransform_calling_party_number
+              type: keyword
+              description: Value of PretransformCallingPartyNumber.
+            - name: calling_party_number
+              type: keyword
+              description: Value of CallingPartyNumber.

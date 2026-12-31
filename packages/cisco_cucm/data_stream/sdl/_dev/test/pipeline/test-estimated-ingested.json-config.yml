@@ -1,0 +1,10 @@
+# Without event.created the reference time is the ingest time, which is the clock of the test run. The date of
+# @timestamp therefore varies from run to run, and only its time of day, which must be the line time as UTC, is fixed here.
+# The date itself is tested against the clock in test_mappings.py (SdlReferenceTime).
+# elastic-package v0.128.0 panics when a case config without `fields` meets a common config with a list in `fields`,
+# so the case config repeats the common value.
+fields:
+  tags:
+    - preserve_original_event
+dynamic_fields:
+  "@timestamp": '^[0-9]{4}-[0-9]{2}-[0-9]{2}T13:00:01[.]123Z$'

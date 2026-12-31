@@ -1,0 +1,50 @@
+# Runs as the installing user (_meta.run_as_kibana_system: false), because kibana_system has no privileges on the cisco_cucm
+# indices. Skips the cold and frozen tiers, which are slow searchable storage while dashboards need current data.
+# Latest transform: the latest record of every device, the device inventory. The dashboards read the inventory from here,
+# the source data stream keeps the history. The destination is a lookup index (index.mode: lookup, one shard), so that
+# ES|QL can join it with the calls (LOOKUP JOIN); it maps the device contract and the source fields of source-fields.yml.
+# Error events (cisco_cucm.device.name: _error) stay in the source only. A device that has not been reported for 7 days is
+# removed, so a deleted device leaves the inventory on its own. Only documents of the last hour are read, so the
+# transform does not scan the whole history after a restart.
+description: Latest document per cisco_cucm.cluster, cisco_cucm.device.name of metrics-cisco_cucm.device-*, without error events.
+source:
+  index:
+    - "metrics-cisco_cucm.device-*"
+  query:
+    bool:
+      filter:
+        - range:
+            "@timestamp":
+              gte: "now-1h"
+      must_not:
+        - exists:
+            field: error.message
+        - term:
+            cisco_cucm.device.name: "_error"
+        - terms:
+            _tier: [data_frozen, data_cold]
+dest:
+  index: "metrics-cisco_cucm_latest.device-1"
+  aliases:
+    - alias: "metrics-cisco_cucm_latest.device"
+      move_on_creation: true
+latest:
+  unique_key:
+    - cisco_cucm.cluster
+    - cisco_cucm.device.name
+  sort: "@timestamp"
+frequency: 30s
+sync:
+  time:
+    field: event.ingested
+    delay: 30s
+retention_policy:
+  time:
+    field: "@timestamp"
+    max_age: 7d
+settings:
+  unattended: true
+_meta:
+  managed: true
+  run_as_kibana_system: false
+  fleet_transform_version: 0.1.1

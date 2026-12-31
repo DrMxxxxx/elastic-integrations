@@ -1,0 +1,95 @@
+{
+    "events": [
+        {
+            "message": "Digit Analysis: star_DaReq: Matching Legacy Numeric",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000050.005",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "Digit Analysis: star_DaReq: Matching SIP URL, Numeric User",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000051.005",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "Digit Analysis: star_DaReq: Matching SIP URL, digits=5550100",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000052.005",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "Digit Analysis: star_DaReq: Matching legacy numeric, digits=5550100",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000053.005",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "Digit Analysis: star_DaReq: Matching ",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000054.005",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "Digit Analysis: star_DaReq: Matching Legacy Numeric, Matching SIP URL, Numeric User, user=+15550100",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000055.005",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        },
+        {
+            "message": "Digit Analysis: star_DaReq: Matching SIP URL, Numeric User, Matching Legacy Numeric, digits=5550100",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "40000056.005",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T10:15:02.120Z"
+        }
+    ]
+}

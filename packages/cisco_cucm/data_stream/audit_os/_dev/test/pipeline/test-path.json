@@ -1,0 +1,81 @@
+{
+    "events": [
+        {
+            "message": "type=EOE msg=audit(1763114400.123:1): pid=1",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.1"
+                }
+            }
+        },
+        {
+            "message": "type=EOE msg=audit(1763114400.123:1): pid=1",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log~1a2b3c4d"
+                }
+            }
+        },
+        {
+            "message": "type=EOE msg=audit(1763114400.123:1): pid=1",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.12~0f0f0f0f"
+                }
+            }
+        },
+        {
+            "message": "type=EOE msg=audit(1763114400.123:1): pid=1",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab2/cucm2.example.com/CiscoAuditLogs/2026-11-13/vos/vos-audit.log.3"
+                }
+            }
+        },
+        {
+            "message": "type=EOE msg=audit(1763114400.123:1): pid=1",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/var/data/logs/east/cucm3/CiscoAuditLogs/2026-11-14/vos/vos-audit.log.4"
+                }
+            }
+        },
+        {
+            "message": "type=EOE msg=audit(1763114400.123:1): pid=1",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos/deeper/er/vos-audit.log.5"
+                }
+            }
+        },
+        {
+            "message": "type=EOE msg=audit(1763114400.123:1): pid=1",
+            "event": {
+                "created": "2026-11-14T10:00:00.000Z"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoAuditLogs/2026-11-14/vos-audit.log.6"
+                }
+            }
+        }
+    ]
+}

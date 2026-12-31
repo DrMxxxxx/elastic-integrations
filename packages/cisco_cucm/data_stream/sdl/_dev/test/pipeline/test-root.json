@@ -1,0 +1,114 @@
+{
+    "events": [
+        {
+            "message": "00001234.001 |13:00:01.123 |AppInfo  |SIPTcp - wait_SdlReadRsp: Incoming SIP TCP message from 192.0.2.20 on port 5060 index 1 with 300 bytes:\n[1,NET]\nINVITE sip:+15555550100@192.0.2.10:5060 SIP/2.0\nVia: SIP/2.0/TCP 192.0.2.20:5060;branch=z9hG4bKa\nVia: SIP/2.0/TCP 192.0.2.21:5060;branch=z9hG4bKb\nFrom: <sip:+15555550101@192.0.2.20>;tag=1\nTo: <sip:+15555550100@192.0.2.10>\nCall-ID: abc@192.0.2.20\nCSeq: 101 INVITE\nUser-Agent: Example/1.0\nContent-Type: application/sdp\nContent-Length: 12\n\nv=0\no=- 1 1\n",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "00001234.001 |13:00:01.123 |AppInfo  |Digit analysis: analysis results\n|PretransformCallingPartyNumber=15555550101\n|CallingPartyNumber=15555550101\n|DialingPartition=PT_Lab\n|DialingPattern=5555XXX\n|FullyQualifiedCalledPartyNumber=5555100\n|DialingPatternRegularExpression=(5555[0-9][0-9][0-9])\n|DialingWhere=\n|PotentialMatches=NoPotentialMatchesExist\n|PretransformDigitString=5555100\n|CollectedDigits=5555100\n|UnconsumedDigits=\n|RouteBlockFlag=RouteThisPattern\n|VoiceMailbox=\n",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "00001234.001 |13:00:01.123 |AppInfo  |EnvProcessCdr::write CDR record (cdr)1,2,12345,16777216,1793966400,,,,\"15555550101\",,,,,,,,,,,,,,,,,,,,,\"5555100\",\"5555100\",,,,,,,,,,,,,,,,,0,1793966460,,\"00000000-0000-0000-0000-000000000001\",,,,,60,\"SEP000000000001\",\"SEP000000000002\",,,,,,,,,,,,,,,,,,,,,,,\"192.0.2.20\",\"192.0.2.21\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,,,,,,,,,,,,,,,,,,,",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "00001234.001 |13:00:01.123 |SdlSig  |some internal record",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "00001234.001 |13:00:01.123 |AppInfo  |a CTI record",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCTIManager/2026-11-07/SDL001_200_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "00001234.001 |23:59:59.900 |AppInfo  |midnight, read after the day changed",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "event": {
+                "created": "2026-11-07T23:00:30.000Z"
+            }
+        },
+        {
+            "message": "00001234.001 |00:00:10.000 |AppInfo  |midnight, read before the day changed in UTC",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "event": {
+                "created": "2026-11-07T23:00:30.000Z"
+            }
+        },
+        {
+            "message": "00000001.000 |13:00:00.000 |FileHead |UTC:+01:00,Date: 2026/11/07,HostName: cucm1.example.invalid",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "00001234.010 |13:00:02.000 |SdlSig   |line one of an internal record\nline two\n|third line starts with a bar",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "00001234.011 |13:00:03.250 |AppInfo   |ordinary text, with a comma\nand a second line",
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL001_100_000001.txt~h20261107T130000000+0100.gz"
+                }
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z"
+            }
+        }
+    ]
+}

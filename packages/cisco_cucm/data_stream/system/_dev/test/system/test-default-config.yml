@@ -1,0 +1,36 @@
+service: cucm-ast-mock
+input: cel
+policy_template: cisco_cucm
+vars:
+  publisher_url: https://{{Hostname}}:{{Port}}
+  cluster_name: example-cluster
+  username: example-user
+  password: example-pass
+  http_timeout: 20s
+  # TEST ONLY, never a recommendation (a real setup never uses verification_mode `none`): the mock makes a new self-signed certificate every
+  # time it starts (see _dev/deploy/docker), so there is no CA to trust and no stable fingerprint to pin. The
+  # default of the package is `full`.
+  ssl: |
+    verification_mode: none
+# No `nodes`: the stream finds the node list itself with GetClusterInfoList. The mock names two nodes by HostName, and
+# the session on the mock (the publisher) holds the counters of both. Poll 1 opens the PerfMon session and sets up
+# the first node (one member action per poll) and publishes nothing. Poll 2 collects and discards the first sample of
+# that node (the percentage counters need two samples) and sets up the second node. Poll 3 publishes the first node and
+# discards the first sample of the second, and poll 4 publishes both. The mock has five groups of counters per node
+# (Processor/_Total, Memory, Partition/Active, Cisco CallManager, the replication object; Cisco SIP has no instance), so
+# poll 3 gives 5 documents and poll 4 gives 10: 15 in all. The interval of the stream is fixed at 30s, so the fifteenth
+# document comes about 90s after the first poll. A program that loses its cursor between the polls would open a new
+# session in every poll and never publish (stays at 0); a program that does not discard the first sample per node would
+# give more; an error (unreachable mock, rejected credentials, a counter reply that is not understood) gives error
+# documents and never reaches 15 good ones.
+wait_for_data_timeout: 5m
+assert:
+  hit_count: 15
+  fields_present:
+    - cisco_cucm.cluster
+    - cisco_cucm.node
+    - cisco_cucm.system.object
+    - cisco_cucm.perfmon.server
+    - event.created
+    - event.ingested
+    - event.kind

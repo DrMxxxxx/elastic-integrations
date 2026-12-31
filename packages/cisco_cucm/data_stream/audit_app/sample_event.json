@@ -1,0 +1,110 @@
+{
+    "@timestamp": "2026-01-15T10:00:00.000Z",
+    "agent": {
+        "ephemeral_id": "7cb27243-3ea0-42d5-9410-2291afd456dd",
+        "id": "875046e3-f4c1-4e77-bdfc-4d9bdf039a9f",
+        "name": "elastic-agent-30782",
+        "type": "filebeat",
+        "version": "9.6.0"
+    },
+    "cisco_cucm": {
+        "audit_app": {
+            "app_id": "Cisco Tomcat",
+            "audit_category": "AdministrativeEvent",
+            "audit_details": "User admin logged in",
+            "cluster_id": "cluster1",
+            "component_id": "Cisco CUCM Administration",
+            "compulsory_event": "No",
+            "correlation_id": "c-1",
+            "event_status": "Success",
+            "node_id": "cucm-pub",
+            "resource_accessed": "CUCMAdmin",
+            "severity": 6
+        },
+        "cluster": "cluster1",
+        "log_dir": "AuditApp",
+        "node": "cucm-pub",
+        "service": "CiscoAuditLogs"
+    },
+    "data_stream": {
+        "dataset": "cisco_cucm.audit_app",
+        "namespace": "43163",
+        "type": "logs"
+    },
+    "ecs": {
+        "version": "9.3.0"
+    },
+    "elastic_agent": {
+        "id": "875046e3-f4c1-4e77-bdfc-4d9bdf039a9f",
+        "snapshot": false,
+        "version": "9.6.0"
+    },
+    "event": {
+        "action": "UserLoggedIn",
+        "agent_id_status": "verified",
+        "category": [
+            "authentication"
+        ],
+        "dataset": "cisco_cucm.audit_app",
+        "ingested": "2026-12-23T10:39:51Z",
+        "kind": "event",
+        "module": "cisco_cucm",
+        "outcome": "success",
+        "timezone": "UTC",
+        "type": [
+            "start"
+        ]
+    },
+    "file": {
+        "name": "Audit00000012.log"
+    },
+    "host": {
+        "architecture": "x86_64",
+        "containerized": false,
+        "hostname": "elastic-agent-30782",
+        "ip": [
+            "192.0.2.101",
+            "192.0.2.102"
+        ],
+        "mac": [
+            "00-00-5E-00-53-01",
+            "00-00-5E-00-53-02"
+        ],
+        "name": "elastic-agent-30782",
+        "os": {
+            "family": "",
+            "kernel": "6.18.58.1-microsoft-standard-WSL2",
+            "name": "Wolfi",
+            "platform": "wolfi",
+            "type": "linux",
+            "version": "20230201"
+        }
+    },
+    "input": {
+        "type": "filestream"
+    },
+    "log": {
+        "file": {
+            "device_id": "51",
+            "inode": "32088147345100041",
+            "path": "/tmp/service_logs/logs/cluster1/cucm-pub/CiscoAuditLogs/2026-01-16/AuditApp/Audit00000012~a20260115T220000000_1f40-1.log"
+        },
+        "offset": 0
+    },
+    "message": "10:00:00.000 |LogMessage UserID : admin  ClientAddress : 192.0.2.10  Severity : 6  EventType : UserLoggedIn  ResourceAccessed: CUCMAdmin  EventStatus : Success  CompulsoryEvent : No  AuditCategory : AdministrativeEvent  ComponentID : Cisco CUCM Administration  CorrelationID : c-1  AuditDetails : User admin logged in  App ID: Cisco Tomcat  Cluster ID: cluster1  Node ID: cucm-pub",
+    "related": {
+        "ip": [
+            "192.0.2.10"
+        ],
+        "user": [
+            "admin"
+        ]
+    },
+    "source": {
+        "address": "192.0.2.10",
+        "ip": "192.0.2.10"
+    },
+    "user": {
+        "name": "admin"
+    }
+}

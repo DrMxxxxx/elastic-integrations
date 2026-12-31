@@ -1,0 +1,31 @@
+- name: cisco_cucm
+  type: group
+  fields:
+    - name: cluster
+      type: keyword
+      description: Cluster name, taken from the file path.
+    - name: node
+      type: keyword
+      description: Node name, taken from the file path.
+    - name: service
+      type: keyword
+      description: CUCM service, taken from the file path.
+    - name: log_dir
+      type: keyword
+      description: Folder of the file on the node below the log root of its service, taken from the part of the file path between the day folder and the file name. Missing when the file lies directly in the day folder.
+    - name: unconverted_fields
+      type: keyword
+      description: Fields whose value could not be converted to the mapped type. The value was removed, and the record has the tag cucm_value_not_converted.
+    - name: audit_os
+      type: group
+      fields:
+        - name: node
+          type: keyword
+          description: Value of the node= prefix that the audit daemon puts before the record when it is configured to name the host. Not set when the line has no such prefix. The node that wrote the file is cisco_cucm.node.
+        - name: serial
+          type: long
+          description: Serial number of the audit event, the number after the colon in msg=audit(<time>:<serial>). Not set if the line has no audit header or the number does not fit a long.
+        - name: fields
+          type: flattened
+          ignore_above: 1024
+          description: The key=value pairs of the line after the audit header, as written. Values in single quotes, such as msg, are objects with their own pairs. Pairs after the separator character U+001D (added by the audit daemon) are in the same object, and the first occurrence of a key wins. Text without a valid key is skipped. Values are not decoded, so a hexadecimal value stays hexadecimal. Not set if the line has no pairs.

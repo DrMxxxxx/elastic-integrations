@@ -1,0 +1,212 @@
+{
+    "events": [
+        {
+            "message": "Digit analysis: placeholder-on-alternate-matches-gives-no-tag\n|CallingPartyNumber=111\n|AlternateMatches=Information not available\n|CollectedDigits=5\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "Digit analysis: placeholder-on-translation-pattern-details-gives-no-tag-and-still-switches\n|CallingPartyNumber=111\n|TranslationPatternDetails=Information not available\n|CallingPartyNumber=222\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "Digit analysis: placeholder-on-alternate-matches-opens-no-block\n|AlternateMatches=Information not available\n{\nPartition=P1\n}\n|CollectedDigits=5\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "Digit analysis: placeholder-with-one-word-and-with-one-letter\n|AlternateMatches=n/a\n|CallingPartyNumber=111\n|AlternateMatches=x\n|TranslationPatternDetails=y\n|CollectedDigits=5\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "Digit analysis: placeholder-before-a-real-block-does-not-hide-the-block\n|AlternateMatches=Information not available\n|AlternateMatches=\n{\nPartition=PT_Lab\n{\n<\nPattern=5555XXX\n>\n}\n}\n|CollectedDigits=5\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "Digit analysis: placeholder-with-padding-and-a-bracketed-uuid\n|AlternateMatches=   Information not available   \n|TranslationPatternDetails=[0123abcd-0123-0123-0123-0123456789ab]\n|CollectedDigits=5\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "Digit analysis: structural-character-open-brace-on-alternate-matches-is-an-anomaly\n|CallingPartyNumber=111\n|AlternateMatches=a{b\n|TranslationPatternDetails=\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "Digit analysis: structural-character-open-brace-on-translation-pattern-details-is-an-anomaly\n|CallingPartyNumber=111\n|TranslationPatternDetails=a{b\n|CallingPartyNumber=222\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "Digit analysis: structural-character-close-brace-on-alternate-matches-is-an-anomaly\n|CallingPartyNumber=111\n|AlternateMatches=a}b\n|TranslationPatternDetails=\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "Digit analysis: structural-character-close-brace-on-translation-pattern-details-is-an-anomaly\n|CallingPartyNumber=111\n|TranslationPatternDetails=a}b\n|CallingPartyNumber=222\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "Digit analysis: structural-character-less-than-on-alternate-matches-is-an-anomaly\n|CallingPartyNumber=111\n|AlternateMatches=a<b\n|TranslationPatternDetails=\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "Digit analysis: structural-character-less-than-on-translation-pattern-details-is-an-anomaly\n|CallingPartyNumber=111\n|TranslationPatternDetails=a<b\n|CallingPartyNumber=222\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "Digit analysis: structural-character-greater-than-on-alternate-matches-is-an-anomaly\n|CallingPartyNumber=111\n|AlternateMatches=a>b\n|TranslationPatternDetails=\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "Digit analysis: structural-character-greater-than-on-translation-pattern-details-is-an-anomaly\n|CallingPartyNumber=111\n|TranslationPatternDetails=a>b\n|CallingPartyNumber=222\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "Digit analysis: structural-character-equals-on-alternate-matches-is-an-anomaly\n|CallingPartyNumber=111\n|AlternateMatches=a=b\n|TranslationPatternDetails=\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        },
+        {
+            "message": "Digit analysis: structural-character-equals-on-translation-pattern-details-is-an-anomaly\n|CallingPartyNumber=111\n|TranslationPatternDetails=a=b\n|CallingPartyNumber=222\n",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "service": "CiscoCallManager",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                }
+            },
+            "@timestamp": "2026-11-07T12:00:01.123Z"
+        }
+    ]
+}

@@ -1,0 +1,109 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "device": {
+                    "class": "Phone",
+                    "firmware": "LOAD-A",
+                    "ip": "192.0.2.11",
+                    "key": "example-cluster|SEP0000000000A1",
+                    "model": "Example Phone 100",
+                    "name": "SEP0000000000A1",
+                    "status": "Registered",
+                    "status_reason": 0,
+                    "status_time": "2026-11-06T21:20:00Z",
+                    "user": "user-a"
+                },
+                "node": "node-a"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "related": {
+                "ip": [
+                    "192.0.2.11"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "device": {
+                    "class": "Phone",
+                    "firmware": "LOAD-B",
+                    "ip": "2001:db8::2",
+                    "key": "example-cluster|SEP0000000000A2",
+                    "model": "Example Phone 100",
+                    "name": "SEP0000000000A2",
+                    "status": "Unregistered",
+                    "status_reason": 13,
+                    "status_time": "2026-11-06T21:25:00Z",
+                    "user": "user-b"
+                },
+                "node": "node-a"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "related": {
+                "ip": [
+                    "2001:db8::2"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.000Z",
+            "cisco_cucm": {
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "device": {
+                    "class": "SIP",
+                    "key": "example-cluster|TRUNK_A",
+                    "model": "Example SIP Trunk",
+                    "name": "TRUNK_A",
+                    "status": "code_3",
+                    "status_time": "2026-11-06T21:25:00Z"
+                },
+                "node": "node-b"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

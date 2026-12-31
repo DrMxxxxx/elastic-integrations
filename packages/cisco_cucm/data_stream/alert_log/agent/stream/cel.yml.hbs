@@ -1,0 +1,444 @@
+config_version: 2
+{{#if alerts_via_syslog}}
+# Alerts come by syslog: the program below makes no request and publishes nothing, and it runs once a day.
+interval: 24h
+{{/if}}
+{{#unless alerts_via_syslog}}
+interval: {{escape_string interval}}
+{{/unless}}
+resource.url: {{escape_string publisher_url}}
+resource.timeout: {{escape_string http_timeout}}
+{{#if ssl}}
+resource.ssl: {{ssl}}
+{{/if}}
+resource.tracer.enabled: {{enable_request_tracer}}
+resource.tracer.filename: "../../logs/cel/http-request-trace-*.ndjson"
+resource.tracer.maxbackups: 5
+{{#if proxy_url}}
+resource.proxy_url: {{escape_string proxy_url}}
+{{/if}}
+# No retry: in the CEL input, max_attempts is the number of retries, and 1 (or unset) switches the
+# retry client off. One retry cannot be configured. The fallback server is the second try, and
+# a request lasts at most two timeouts.
+resource.retry.max_attempts: 1
+# AST is not throttled by CUCM, so the input protects the publisher itself: one request per second.
+resource.rate_limit.limit: 1
+resource.rate_limit.burst: 1
+# Largest accepted reply: 8 MiB (8 * 1024 * 1024 bytes). One page holds a few hundred short entries.
+resource.max_body_size: 8388608
+# One execution reads one page, and one run reads at most max_pages pages.
+max_executions: {{max_pages}}
+{{#contains "forwarded" tags}}
+# Keeps the Agent from adding the host.name of its own host to events that come from CUCM.
+publisher_pipeline.disable_host: true
+{{/contains}}
+{{#if tags}}
+tags:
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{/if}}
+# The ID of a document comes from the entry itself: the same entry read again, after a lost
+# cursor or a switch to the fallback server, gets the same ID and cannot be stored twice. Error
+# events have no raw entry (they have error.code) and get an ID from Elasticsearch. The hash covers
+# the raw fields that exist.
+processors:
+- fingerprint:
+    fields:
+      - cisco_cucm.cluster
+      - cisco_cucm.raw.alert_log.node
+      - cisco_cucm.raw.alert_log.name
+      - cisco_cucm.raw.alert_log.timestamp
+      - cisco_cucm.raw.alert_log.description
+    target_field: "@metadata._id"
+    method: sha256
+    ignore_missing: true
+    when:
+      not:
+        has_fields: ['error.code']
+{{#if processors}}
+{{processors}}
+{{/if}}
+# The credentials are given to the input and never enter the state, so no state field can hold a
+# secret. The cursor holds only values of the reply (server, node ID, logger start, state ID).
+# redact is set with no field to redact, so the Agent does not warn about a missing redact
+# configuration.
+redact:
+  fields: ~
+auth.basic.user: {{escape_string username}}
+auth.basic.password: {{password}}
+# The patterns of the program. The reply must be a host name, an IPv4 address or a bracketed IPv6
+# address, and an optional port from 1 to 65535, after https://. Path, query and user information do not match.
+regexp:
+  https_origin: '^https://(([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)(\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)*|\[[0-9A-Fa-f:.]+\])(:([1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?$'
+state:
+  publisher_url: {{escape_string publisher_url}}
+{{#if fallback_url}}
+  fallback_url: {{escape_string fallback_url}}
+{{/if}}
+  interval: {{escape_string interval}}
+  cluster: {{escape_string cluster_name}}
+  max_pages: {{max_pages}}
+{{#if alerts_via_syslog}}
+program: |-
+  // The switch Alerts via syslog is on. No request, no event; the state is kept for the switch back.
+  state.drop("cursor").with({"events": [], "want_more": false})
+{{else}}
+program: |-
+  // Alert log of the cluster from AstIsapi.dll?GetAlertLog, one document per entry, with paging.
+  // The program reads CUCM only, with GET. It is a map of constants, then a chain of steps. Each step
+  // adds keys to the working map s, and the last step returns the state of the input, so s never
+  // reaches it. The steps are chained, not nested, because the CEL code style of the Elastic integration
+  // skills caps the nesting of .as( at 5.
+  // One execution reads one page; the input runs the next execution while want_more is true.
+  {
+    "operation": "GetAlertLog",
+    "endpoint": "/ast/AstIsapi.dll?GetAlertLog",
+    "initial_query": "&IsInitialRequest=1&StateInfo=",
+    "follow_query": "&",
+    "root": "GetAlertLogReply",
+    "list": "AlertLogList",
+    "entry": "AlertLog",
+    "state_info": "StateInfo",
+    // The cursor of the previous page: the server that issued it, and the three attributes of the
+    // StateInfo element of the reply. A cursor is used only if it has all four and its server
+    // is the one asked.
+    "cursor_keys": ["server", "NodeId", "LoggerStartTime", "StateId"],
+    "state_info_keys": ["NodeId", "LoggerStartTime", "StateId"],
+    // Key under cisco_cucm.raw.alert_log -> attribute of an entry.
+    "attribute": {
+      "name": "Name",
+      "timestamp": "TimeStamp",
+      "severity": "Severity",
+      "node": "Node",
+      "description": "Description",
+      "sent_to": "AlertSentTo",
+      "group_id": "AlertGroupID",
+    },
+    // Text for a non-zero ReturnCode, from the error list of RTMT. A code not in the list keeps only
+    // its number. The same list is in every AST program; call-guard.sh compares them.
+    "return_code_text": {
+      "1": "not found",
+      "2": "invalid request",
+      "3": "internal error",
+      "4": "not configured",
+      "5": "configuration error",
+      "6": "no connection",
+      "7": "node not responding",
+      "8": "max items exceeded",
+      "9": "invalid node name",
+      "10": "AMC data collector not ready",
+      "11": "remote RISDC down",
+      "12": "remote RISDC not ready",
+      "13": "collection disabled",
+      "14": "AMC service down",
+      "15": "AMC version mismatch",
+      "16": "node unreachable",
+      "17": "servM not reachable",
+      "18": "server in upgrade",
+      "50": "ISAPI error",
+      "51": "ISAPI error",
+      "52": "ISAPI error",
+      "53": "ISAPI error",
+      "54": "ISAPI error",
+      "70": "Alert Manager error",
+      "71": "Alert Manager error",
+      "72": "Alert Manager error",
+      "73": "Alert Manager error",
+      "74": "Alert Manager error",
+      "75": "Alert Manager error",
+      "76": "Alert Manager error",
+      "77": "Alert Manager error",
+      "78": "Alert Manager error",
+      "79": "Alert Manager error",
+      "80": "Alert Manager error",
+      "81": "Alert Manager error",
+      "100": "PDH error",
+      "101": "add counter error",
+      "127": "unknown",
+    },
+    "min_interval": "30s",
+    // Largest max_pages, so that a wrong value cannot make a poll read pages without end.
+    "max_pages_limit": 100,
+    "min_status_retry": 500,
+    "invalid_utf8_tag": "cucm_invalid_utf8",
+    "replacement": "�",
+  }.as(c,
+    // 1. Settings. A trailing slash is tolerated and removed; anything else after the port is not.
+    // A stored cursor is used only if it is a map with all four keys and a text or number value for each; any other value counts as no cursor.
+    // dyn() only here: s has the type of its first literal, and with() would not accept the list bad or give back a type that later steps can extend.
+    state.?cursor.orValue(dyn({})).as(stored,
+      dyn(
+        {
+          "publisher": state.publisher_url.trim_suffix("/"),
+          "fallback": state.?fallback_url.orValue("").trim_suffix("/"),
+          "cursor": (
+            type(stored) == map && c.cursor_keys.all(key, key in stored && type(stored[key]) in [string, int, uint, double, bool])
+          ) ? stored : dyn({}),
+        }
+      )
+    ).as(s,
+      // A setting that fails its check is named in bad, and then no request is made. The cursor values come
+      // from a server, so they are XML-escaped inside the StateInfo element and the whole element is
+      // URL-encoded, never inserted raw.
+      dyn(
+        s.with(
+          {
+            "bad": [
+              s.publisher.re_match("https_origin") ? "" : "publisher_url",
+              (s.fallback != "" && !s.fallback.re_match("https_origin")) ? "fallback_url" : "",
+              (try(duration(state.interval) >= duration(c.min_interval)) == true) ? "" : "interval",
+              (try(int(state.max_pages) >= 1 && int(state.max_pages) <= c.max_pages_limit) == true) ? "" : "max_pages",
+            ].filter(name, name != ""),
+            "escaped": c.state_info_keys.map(key,
+              string(s.cursor[?key].orValue(dyn(""))).replace_all("&", "&amp;").replace_all("<", "&lt;").replace_all(">", "&gt;").replace_all("\"", "&quot;").replace_all("'", "&apos;")
+            ),
+          }
+        )
+      )
+    ).as(s,
+      s.with(
+        {
+          "initial_path": c.endpoint + c.initial_query,
+          "follow_path": c.endpoint + c.follow_query + {
+            "IsInitialRequest": ["0"],
+            "StateInfo": [
+              "<StateInfo NodeId=\"" + s.escaped[0] + "\" LoggerStartTime=\"" + s.escaped[1] + "\" StateId=\"" + s.escaped[2] + "\"/>",
+            ],
+          }.format_query().replace_all("+", "%20"),
+        }
+      )
+    ).as(s,
+      // 2. Requests. A follow-up page goes only to the server that issued the cursor; the other server
+      // starts again with the initial page. The publisher is asked first, then the fallback.
+      s.with(
+        {
+          "requests": (size(s.bad) > 0) ?
+            dyn([])
+          :
+            dyn(
+              [
+                {
+                  "operation": c.operation,
+                  "root": c.root,
+                  "servers": ([{"name": "publisher", "origin": s.publisher}] + ((s.fallback == "") ? dyn([]) : dyn([{"name": "fallback", "origin": s.fallback}]))).map(server,
+                    {"name": server.name, "url": server.origin + ((s.cursor[?"server"].orValue("") == server.name) ? s.follow_path : s.initial_path)}
+                  ),
+                },
+              ]
+            ),
+        }
+      )
+    ).as(s,
+      // 3. Fetch and check, once per request. A transport error is turned into a string by try. Only a
+      // transport error, a timeout or HTTP 5xx tries the next server; 4xx and AST errors never do.
+      // The result of a request is its server, the codes, the first problem and whether the server
+      // could not be reached (transport error, timeout or HTTP 5xx).
+      s.with(
+        {
+          "results": s.requests.map(r,
+            dyn({"first": try(get(r.servers[0].url))}).as(a,
+              a.with({"first_failed": type(a.first) == string || a.first.StatusCode >= c.min_status_retry})
+            ).as(a,
+              a.with({"second": (a.first_failed && size(r.servers) > 1) ? try(get(r.servers[1].url)) : dyn(null)})
+            ).as(a,
+              // The server whose reply is checked: the first one unless it failed, then the second one
+              // unless it failed too. When only the first failed and there is no second one, its HTTP
+              // reply is kept, so that it is reported as the HTTP error.
+              a.with(
+                {
+                  "chosen": !a.first_failed ?
+                    {"server": r.servers[0].name, "reply": a.first}
+                  : (a.second != dyn(null) && type(a.second) != string && a.second.StatusCode < c.min_status_retry) ?
+                    {"server": r.servers[1].name, "reply": a.second}
+                  : (a.second == dyn(null) && type(a.first) != string) ?
+                    {"server": r.servers[0].name, "reply": a.first}
+                  :
+                    dyn(null),
+                }
+              )
+            ).as(a,
+              // Bytes that are not UTF-8 become U+FFFD; the reply differs from the original exactly when
+              // that happened.
+              a.with({"text": (a.chosen == dyn(null)) ? dyn(null) : a.chosen.reply.Body.to_valid_utf8(c.replacement)})
+            ).as(a,
+              a.with(
+                {
+                  "invalid_utf8": a.chosen != dyn(null) && bytes(a.text) != a.chosen.reply.Body,
+                  "unreachable": a.chosen == dyn(null) || a.chosen.reply.StatusCode >= c.min_status_retry,
+                  "decoded": (a.chosen != dyn(null) && a.chosen.reply.StatusCode == 200) ? try(a.text.decode_xml()) : dyn(null),
+                }
+              )
+            ).as(a,
+              a.with(
+                {
+                  "root": (type(a.decoded) == map && has(a.decoded.doc) && r.root in a.decoded.doc) ?
+                    ((type(a.decoded.doc[r.root]) == map) ? (a.decoded.doc[r.root]) : {})
+                  :
+                    dyn(null),
+                }
+              )
+            ).as(a,
+              a.with(
+                {
+                  "return_code": (a.root == dyn(null)) ? "0" : string(a.root[?"ReturnCode"].orValue("0")),
+                  "error_code": (a.root == dyn(null)) ? "0" : string(a.root[?"ErrorCode"].orValue("0")),
+                  "error_text": (a.root == dyn(null)) ? "" : string(a.root[?"ErrorMessage"].orValue("")),
+                }
+              )
+            ).as(a,
+              a.with(
+                {
+                  // The message of a ReturnCode, built in one place. A code that is not in the list keeps only its number.
+                  "coded": r.operation + ": ReturnCode=" + a.return_code + (c.return_code_text[?a.return_code].optMap(t, " (" + t + ")")).orValue("") + " ErrorCode=" + a.error_code + ((a.error_text == "") ? "" : (" " + a.error_text)),
+                  // One text per server that was asked, in the order asked.
+                  "attempts": ([a.first] + ((a.second == dyn(null)) ? dyn([]) : dyn([a.second]))).transformList(i, x, true,
+                    r.servers[i].name + ": " + ((type(x) == string) ? x : ("HTTP " + string(x.StatusCode)))
+                  ),
+                }
+              )
+            ).as(a,
+              // The first problem of the whole reply, or dyn(null).
+              a.with(
+                {
+                  "problem": (a.chosen == dyn(null)) ?
+                    {"code": "request_error", "message": r.operation + ": " + a.attempts.join("; ")}
+                  : (a.chosen.reply.StatusCode != 200) ?
+                    {"code": "http_error", "message": r.operation + ": HTTP " + string(a.chosen.reply.StatusCode)}
+                  : (type(a.decoded) == string) ?
+                    {"code": "ast_error", "message": r.operation + ": reply is not valid XML: " + a.decoded}
+                  : (a.root == dyn(null)) ?
+                    {"code": "ast_error", "message": r.operation + ": unexpected root element"}
+                  : (a.return_code != "0" || a.error_code != "0") ?
+                    {"code": "ast_error", "message": a.coded}
+                  :
+                    dyn(null),
+                }
+              )
+            ).as(a,
+              {
+                "server": (a.chosen == dyn(null)) ? "" : a.chosen.server,
+                "invalid_utf8": a.invalid_utf8,
+                "unreachable": a.unreachable,
+                "decoded": a.decoded,
+                "root": a.root,
+                "return_code": a.return_code,
+                "error_code": a.error_code,
+                "error_text": a.error_text,
+                "problem": a.problem,
+              }
+            )
+          ),
+        }
+      )
+    ).as(s,
+      // 4. Check. Bad settings are the problem when no request was made.
+      s.with(
+        {
+          "result": (size(s.bad) > 0) ?
+            dyn(
+              {
+                "server": "",
+                "invalid_utf8": false,
+                "unreachable": false,
+                "problem": {"code": "config_error", "message": c.operation + ": invalid setting: " + s.bad.join(", ")},
+              }
+            )
+          :
+            s.results[0],
+        }
+      )
+    ).as(s,
+      // 5. Documents. A single entry is a map and is wrapped; a missing wrapper or entry gives no document.
+      // The poll time is not put in "@timestamp": the input publishes the event with its own timestamp,
+      // and a second "@timestamp" key would be a duplicate key in the JSON. The pipeline sets @timestamp
+      // from the entry's own time, and from this one for an error event. The tag goes on every document
+      // of the page, error events included.
+      s.with(
+        {
+          "documents": (
+            (s.result.problem != dyn(null)) ?
+              dyn(
+                [
+                  {
+                    "event": {"created": now},
+                    "cisco_cucm": {
+                      "cluster": state.cluster,
+                      ?"ast": (s.result.server == "") ? optional.none() : optional.of({"server": s.result.server}),
+                    },
+                    "error": {"code": s.result.problem.code, "message": s.result.problem.message},
+                  },
+                ]
+              )
+            :
+              (
+                (type(s.result.root[?c.list].orValue("")) == map && c.entry in s.result.root[c.list]) ?
+                  (s.result.root[c.list][c.entry])
+                :
+                  []
+              ).as(found,
+                ((type(found) == map) ? [found] : ((type(found) == list) ? found : [])).map(entry,
+                  type(entry) == map,
+                  {
+                    "event": {"created": now},
+                    "cisco_cucm": {
+                      "cluster": state.cluster,
+                      "ast": {"server": s.result.server},
+                      "raw": {
+                        "alert_log": {
+                          ?"name": entry[?c.attribute.name],
+                          ?"timestamp": entry[?c.attribute.timestamp],
+                          ?"severity": entry[?c.attribute.severity],
+                          ?"node": entry[?c.attribute.node],
+                          ?"description": entry[?c.attribute.description],
+                          ?"sent_to": entry[?c.attribute.sent_to],
+                          ?"group_id": entry[?c.attribute.group_id],
+                        },
+                      },
+                    },
+                  }
+                )
+              )
+          ).map(document, s.result.invalid_utf8 ? dyn(document).with({"tags": [c.invalid_utf8_tag]}) : dyn(document)),
+          // The next cursor is the StateInfo of a good reply, if it is complete. A page without entries
+          // publishes nothing, so the input does not store the cursor: it stays in the state only.
+          "next_cursor": (s.result.problem != dyn(null)) ?
+            dyn(null)
+          :
+            s.result.root[?c.state_info].orValue(dyn({})).as(info,
+              (type(info) == map && c.state_info_keys.all(key, key in info)) ?
+                dyn(
+                  {
+                    "server": s.result.server,
+                    "NodeId": string(info.NodeId),
+                    "LoggerStartTime": string(info.LoggerStartTime),
+                    "StateId": string(info.StateId),
+                  }
+                )
+              :
+                dyn(null)
+            ),
+        }
+      )
+    ).as(s,
+      // 6. Result. The state (URLs, interval, cluster, max_pages) is kept, because the next execution starts
+      // from it. The old cursor is dropped from it: the input keeps the cursor itself and takes a new one
+      // only from "cursor", a single object that the input stores when it publishes the last event of the
+      // page. An error clears the cursor that was used. A good reply without a new cursor keeps the old one.
+      // More pages are asked for only while this one had entries and a complete next cursor: a page with
+      // entries but no usable StateInfo would otherwise ask for the initial page again and again.
+      state.drop("cursor").with(
+        {
+          "events": s.documents,
+          "want_more": s.result.problem == dyn(null) && size(s.documents) > 0 &&
+          s.next_cursor != dyn(null),
+          ?"cursor": (s.result.problem != dyn(null)) ?
+            ((size(s.cursor) > 0) ? optional.of(dyn({})) : optional.none())
+          : (s.next_cursor != dyn(null)) ?
+            optional.of(s.next_cursor)
+          : (size(s.cursor) > 0) ? optional.of(s.cursor) : optional.none(),
+        }
+      )
+    )
+  )
+{{/if}}

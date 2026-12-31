@@ -1,0 +1,192 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-11T12:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "At Thu Dec 03 08:03:52 CET 2026 on node , the following CoreDumpFileFound events generated: \nTotalCoresFound : 1\nAppID : Cisco Log Partition Monitoring Tool\nClusterID : \nNodeID : cucm2.example.com\n TimeStamp : Thu Dec 03 08:02:59 CET 2026",
+                    "display_name": "CoreDumpFileFound",
+                    "enabled": 1,
+                    "group": "System",
+                    "last_cleared": "2023-11-14T22:15:00Z",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "CoreDumpFileFound",
+                    "node": "cucm2.example.com",
+                    "triggered": 1,
+                    "within_safe_range": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "cucm2.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T12:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T12:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Cluster-wide alert text.\nAppID : Example Tool\nClusterID : example-cluster",
+                    "display_name": "Example Service:EXAMPLECATALOG:ExampleAlarm",
+                    "enabled": 1,
+                    "group": "System",
+                    "last_cleared": "2023-11-14T22:15:00Z",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "Example Service:EXAMPLECATALOG:ExampleAlarm",
+                    "triggered": 1,
+                    "within_safe_range": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T12:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T12:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "EmptyDetailAlert",
+                    "enabled": 1,
+                    "group": "System",
+                    "last_cleared": "2023-11-14T22:15:00Z",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "EmptyDetailAlert",
+                    "triggered": 1,
+                    "within_safe_range": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T12:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T12:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Service down.\nNodeID : cucm-sub1.example.com\nNodeID : cucm-sub2.example.com",
+                    "display_name": "CriticalServiceDown",
+                    "enabled": 1,
+                    "group": "System",
+                    "last_cleared": "2023-11-14T22:15:00Z",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "CriticalServiceDown",
+                    "node": "cucm-sub1.example.com",
+                    "triggered": 1,
+                    "within_safe_range": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster",
+                "node": "cucm-sub1.example.com"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T12:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T12:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "display_name": "LowAvailableVirtualMemory",
+                    "enabled": 1,
+                    "group": "System",
+                    "last_cleared": "2023-11-14T22:15:00Z",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "LowAvailableVirtualMemory",
+                    "triggered": 1,
+                    "within_safe_range": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T12:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-11T12:00:00.000Z",
+            "cisco_cucm": {
+                "alert": {
+                    "description": "Text.\nNodeID : \n TimeStamp : Thu Dec 03 08:02:59 CET 2026",
+                    "display_name": "EmptyNodeLine",
+                    "enabled": 1,
+                    "group": "System",
+                    "last_cleared": "2023-11-14T22:15:00Z",
+                    "last_triggered": "2023-11-14T22:13:20Z",
+                    "name": "EmptyNodeLine",
+                    "triggered": 1,
+                    "within_safe_range": 0
+                },
+                "ast": {
+                    "server": "publisher"
+                },
+                "cluster": "example-cluster"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-11T12:00:00.000Z",
+                "kind": "metric",
+                "module": "cisco_cucm"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

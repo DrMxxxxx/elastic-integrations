@@ -1,0 +1,252 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 777,
+                    "node_id": 5,
+                    "process_id": 100,
+                    "sequence": "40000030.005",
+                    "signal_number": 40000030,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "data_stream": {
+                "dataset": "cisco_cucm.dna",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "40000030.005 |10:15:02.120 |AppInfo  |Digit Analysis: star_DaReq: Matching Legacy Numeric, digits=5550100"
+            },
+            "file": {
+                "name": "SDL005_100_000777.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "message": "Digit Analysis: star_DaReq: Matching Legacy Numeric, digits=5550100",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 777,
+                    "node_id": 5,
+                    "process_id": 100,
+                    "sequence": "40000031.005",
+                    "signal_number": 40000031,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "data_stream": {
+                "dataset": "cisco_cucm.dna",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "40000031.005 |10:15:02.120 |AppInfo  |Digit Analysis: star_DaReq: Matching SIP URL, Numeric User, user=+15550100"
+            },
+            "file": {
+                "name": "SDL005_100_000777.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "message": "Digit Analysis: star_DaReq: Matching SIP URL, Numeric User, user=+15550100",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 777,
+                    "node_id": 5,
+                    "process_id": 100,
+                    "sequence": "40000032.005",
+                    "signal_number": 40000032,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "data_stream": {
+                "dataset": "cisco_cucm.dna",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "40000032.005 |10:15:02.120 |AppInfo  |Digit Analysis: star_DaReq: Matching Legacy Numeric, EnvProcessCdr::x CDR digits=5550100"
+            },
+            "file": {
+                "name": "SDL005_100_000777.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "message": "Digit Analysis: star_DaReq: Matching Legacy Numeric, EnvProcessCdr::x CDR digits=5550100",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 777,
+                    "node_id": 5,
+                    "process_id": 100,
+                    "sequence": "40000033.005",
+                    "signal_number": 40000033,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "data_stream": {
+                "dataset": "cisco_cucm.dna",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "40000033.005 |10:15:02.120 |AppInfo  |Digit Analysis: star_DaReq: Matching Legacy Numeric, digits=5550100"
+            },
+            "file": {
+                "name": "SDL005_100_000777.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "message": "Digit Analysis: star_DaReq: Matching Legacy Numeric, digits=5550100",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 777,
+                    "node_id": 5,
+                    "process_id": 100,
+                    "sequence": "40000034.005",
+                    "signal_number": 40000034,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "40000034.005 |10:15:02.120 |AppInfo  |Digit Analysis: star_DaReq: something else digits=5550100"
+            },
+            "file": {
+                "name": "SDL005_100_000777.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "message": "Digit Analysis: star_DaReq: something else digits=5550100",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        },
+        {
+            "@timestamp": "2026-11-07T10:15:02.120Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "file_number": 777,
+                    "node_id": 5,
+                    "process_id": 100,
+                    "sequence": "40000035.005",
+                    "signal_number": 40000035,
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "ecs": {
+                "version": "9.3.0"
+            },
+            "event": {
+                "created": "2026-11-07T12:00:00.000Z",
+                "kind": "event",
+                "module": "cisco_cucm",
+                "original": "40000035.005 |10:15:02.120 |AppInfo  |Digit Analysis: DaReq: Matching Legacy Numeric, digits=5550100"
+            },
+            "file": {
+                "name": "SDL005_100_000777.txt"
+            },
+            "log": {
+                "file": {
+                    "path": "/data/logs/lab/cucm1/CiscoCallManager/2026-11-07/SDL005_100_000777.txt"
+                }
+            },
+            "message": "Digit Analysis: DaReq: Matching Legacy Numeric, digits=5550100",
+            "tags": [
+                "preserve_original_event",
+                "cucm_timestamp_estimated"
+            ]
+        }
+    ]
+}

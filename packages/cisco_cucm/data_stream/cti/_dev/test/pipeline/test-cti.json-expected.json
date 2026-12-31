@@ -1,0 +1,23 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-11-07T12:00:01.123Z",
+            "cisco_cucm": {
+                "cluster": "lab",
+                "node": "cucm1",
+                "sdl": {
+                    "sequence": "00001234.001",
+                    "type": "AppInfo"
+                },
+                "service": "CiscoCallManager"
+            },
+            "event": {
+                "action": "cti-record"
+            },
+            "message": "a CTI record",
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

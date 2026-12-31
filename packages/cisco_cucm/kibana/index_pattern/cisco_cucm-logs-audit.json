@@ -1,0 +1,18 @@
+{
+    "attributes": {
+        "allowHidden": false,
+        "fieldAttrs": "{\"@timestamp\":{\"customLabel\":\"Time\"},\"cisco_cucm.node\":{\"customLabel\":\"Node\"},\"user.name\":{\"customLabel\":\"User\"},\"event.action\":{\"customLabel\":\"Action\"},\"event.outcome\":{\"customLabel\":\"Outcome\"},\"message\":{\"customLabel\":\"Message\"}}",
+        "fieldFormatMap": "{}",
+        "fields": "[]",
+        "name": "CUCM audit",
+        "runtimeFieldMap": "{}",
+        "sourceFilters": "[]",
+        "timeFieldName": "@timestamp",
+        "title": "logs-cisco_cucm.audit_*"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "id": "cisco_cucm-logs-audit",
+    "references": [],
+    "type": "index-pattern",
+    "typeMigrationVersion": "8.0.0"
+}

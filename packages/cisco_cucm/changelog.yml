@@ -1,0 +1,6 @@
+- version: "0.1.0"
+  changes:
+    # The PR number 1 is a placeholder: the publish pipeline replaces it with the real number.
+    - description: "Initial release of the Cisco Unified Communications Manager (CUCM) integration."
+      type: enhancement
+      link: https://github.com/DrMxxxxx/elastic-integrations/pull/1

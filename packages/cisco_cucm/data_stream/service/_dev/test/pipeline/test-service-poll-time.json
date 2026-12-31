@@ -1,0 +1,44 @@
+{
+    "events": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-time",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "Example Service A",
+                        "status": "1",
+                        "elapsed": "1"
+                    }
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "event": {
+                "created": "2026-11-11T11:30:00.250+01:00"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "node": "node-time",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "service": {
+                        "name": "Example Service B",
+                        "status": "1",
+                        "elapsed": "2"
+                    }
+                }
+            }
+        }
+    ]
+}

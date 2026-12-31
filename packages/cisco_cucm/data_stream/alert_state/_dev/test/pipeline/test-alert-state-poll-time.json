@@ -1,0 +1,55 @@
+{
+    "events": [
+        {
+            "@timestamp": "2026-11-11T10:00:00.700Z",
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "TimeFromEventCreated"
+                    }
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-11T11:00:00.700Z",
+            "event": {
+                "created": "2026-11-11T11:30:00.250+01:00"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "TimeWithOffset"
+                    }
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-11-11T11:49:25.500Z",
+            "event": {
+                "created": "2026-11-11T11:49:25.393001616Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "TimeWithNanoseconds"
+                    }
+                }
+            }
+        }
+    ]
+}

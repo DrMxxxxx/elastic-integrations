@@ -1,0 +1,40 @@
+{
+    "events": [
+        {
+            "message": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_RTMT-3-RTMT_ALERT: %[AlertName=CallProcessingNodeCpuPegging][AlertDetail=Line one#012Line two][AppID=Cisco AMC Service][ClusterID=StandAloneCluster][NodeID=cucm1]: RTMT Alert",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_RTMT-3-RTMT_ALERT: %[AlertName=LowDiskSpace][NodeID=cucm1]: RTMT Alert",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_RTMT-3-RTMT_ALERT: %[AlertDetail=a#012b#012c][NodeID=cucm1]: RTMT Alert",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_RTMT-3-RTMT_ALERT: %[AlertDetail=#012x#012][NodeID=cucm1]: RTMT Alert",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_RTMT-3-RTMT_ALERT: %[NodeID=cucm1]: RTMT Alert",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        },
+        {
+            "message": "<187>25: cucm1.example.com: Nov 18 2026 10:15:30.123 UTC :  %UC_CALLMANAGER-3-Test: %[AlertName=x][AlertDetail=y#012z][NodeID=cucm1]: d",
+            "event": {
+                "created": "2026-11-18T12:00:00.000Z"
+            }
+        }
+    ]
+}

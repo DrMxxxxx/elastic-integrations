@@ -1,0 +1,413 @@
+config_version: 2
+interval: {{escape_string interval}}
+resource.url: {{escape_string publisher_url}}
+resource.timeout: {{escape_string http_timeout}}
+{{#if ssl}}
+resource.ssl: {{ssl}}
+{{/if}}
+resource.tracer.enabled: {{enable_request_tracer}}
+resource.tracer.filename: "../../logs/cel/http-request-trace-*.ndjson"
+resource.tracer.maxbackups: 5
+{{#if proxy_url}}
+resource.proxy_url: {{escape_string proxy_url}}
+{{/if}}
+# No retry: in the CEL input, max_attempts is the number of retries, and 1 (or unset) switches the
+# retry client off. One retry cannot be configured. The fallback server is the second try, and
+# a poll lasts at most two timeouts.
+resource.retry.max_attempts: 1
+# AST is not throttled by CUCM, so the input protects the publisher itself: one request per second.
+resource.rate_limit.limit: 1
+resource.rate_limit.burst: 1
+# Largest accepted reply: 8 MiB (8 * 1024 * 1024 bytes). The reply holds about 80 services per node.
+resource.max_body_size: 8388608
+# One run per interval and no paging.
+max_executions: 1
+{{#contains "forwarded" tags}}
+# Keeps the Agent from adding the host.name of its own host to events that come from CUCM.
+publisher_pipeline.disable_host: true
+{{/contains}}
+{{#if tags}}
+tags:
+{{#each tags}}
+  - {{escape_string this}}
+{{/each}}
+{{/if}}
+{{#if processors}}
+processors:
+{{processors}}
+{{/if}}
+# The credentials are given to the input and never enter the state, so no state field can hold a
+# secret. redact is set with no field to redact, so the Agent does not warn about a missing redact
+# configuration.
+redact:
+  fields: ~
+auth.basic.user: {{escape_string username}}
+auth.basic.password: {{password}}
+# The patterns of the program. A URL is https:// and a host name, an IPv4 address or a bracketed IPv6
+# address, and an optional port from 1 to 65535; path, query and user information do not match.
+regexp:
+  https_origin: '^https://(([A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)(\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)*|\[[0-9A-Fa-f:.]+\])(:([1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?$'
+  port_suffix: ':[0-9]{1,5}$'
+state:
+  publisher_url: {{escape_string publisher_url}}
+{{#if fallback_url}}
+  fallback_url: {{escape_string fallback_url}}
+{{/if}}
+  interval: {{escape_string interval}}
+  cluster: {{escape_string cluster_name}}
+program: |-
+  // Service status of every node of the cluster from the AST summary of the publisher
+  // (GetPreCannedInfo, item getServiceInfoRequest), one document per node and service.
+  // The program reads CUCM only, with GET. It is a map of constants, then a chain of steps. Each step
+  // adds keys to the working map s, and the last step returns the state of the input, so s never
+  // reaches it. The steps are chained, not nested, because the CEL code style of the Elastic integration
+  // skills caps the nesting of .as( at 5.
+  {
+    "operation": "GetPreCannedInfo",
+    "endpoint": "/ast/ASTIsapi.dll?GetPreCannedInfo&Items=getServiceInfoRequest",
+    "root": "PreCannedReplies",
+    "reply": "getServiceInfoReply",
+    "item": "getServiceInfoRequest",
+    // Text for a non-zero ReturnCode, from the error list of RTMT. A code not in the list keeps only
+    // its number. The same list is in every AST program; call-guard.sh compares them.
+    "return_code_text": {
+      "1": "not found",
+      "2": "invalid request",
+      "3": "internal error",
+      "4": "not configured",
+      "5": "configuration error",
+      "6": "no connection",
+      "7": "node not responding",
+      "8": "max items exceeded",
+      "9": "invalid node name",
+      "10": "AMC data collector not ready",
+      "11": "remote RISDC down",
+      "12": "remote RISDC not ready",
+      "13": "collection disabled",
+      "14": "AMC service down",
+      "15": "AMC version mismatch",
+      "16": "node unreachable",
+      "17": "servM not reachable",
+      "18": "server in upgrade",
+      "50": "ISAPI error",
+      "51": "ISAPI error",
+      "52": "ISAPI error",
+      "53": "ISAPI error",
+      "54": "ISAPI error",
+      "70": "Alert Manager error",
+      "71": "Alert Manager error",
+      "72": "Alert Manager error",
+      "73": "Alert Manager error",
+      "74": "Alert Manager error",
+      "75": "Alert Manager error",
+      "76": "Alert Manager error",
+      "77": "Alert Manager error",
+      "78": "Alert Manager error",
+      "79": "Alert Manager error",
+      "80": "Alert Manager error",
+      "81": "Alert Manager error",
+      "100": "PDH error",
+      "101": "add counter error",
+      "127": "unknown",
+    },
+    "min_interval": "30s",
+    // service_latest drops a document after 15 minutes without a poll; 5m keeps the latest status through one failed poll (2 x 5m) plus the transform delay (30s sync delay + 30s frequency).
+    "max_interval": "5m",
+    "min_status_retry": 500,
+    "invalid_utf8_tag": "cucm_invalid_utf8",
+    "replacement": "�",
+    // The node name of an event when the publisher URL fails the check (it may hold user information).
+    "unknown_host": "unknown",
+  }.as(c,
+    // 1. Settings. A trailing slash is tolerated and removed; anything else after the port is not.
+    // A setting that fails its check is named in bad, and then no request is made.
+    // dyn() only here: s has the type of its first literal, and with() would not accept the list bad or give back a type that later steps can extend.
+    dyn(
+      {
+        "publisher": state.publisher_url.trim_suffix("/"),
+        "fallback": state.?fallback_url.orValue("").trim_suffix("/"),
+      }
+    ).as(s,
+      dyn(
+        s.with(
+          {
+            "bad": [
+              s.publisher.re_match("https_origin") ? "" : "publisher_url",
+              (s.fallback != "" && !s.fallback.re_match("https_origin")) ? "fallback_url" : "",
+              (try(duration(state.interval) >= duration(c.min_interval) && duration(state.interval) <= duration(c.max_interval)) == true) ? "" : "interval",
+            ].filter(name, name != ""),
+          }
+        )
+      )
+    ).as(s,
+      // 2. Requests. The host of the publisher names the events of the whole reply. A URL that fails
+      // the check may hold user information, so its host never becomes a node name.
+      s.with(
+        {
+          "publisher_host": ("publisher_url" in s.bad) ?
+            c.unknown_host
+          :
+            s.publisher.trim_prefix("https://").re_replace_all("port_suffix", ""),
+          "requests": (size(s.bad) > 0) ?
+            dyn([])
+          :
+            dyn(
+              [
+                {
+                  "operation": c.operation,
+                  "root": c.root,
+                  "servers": [{"name": "publisher", "url": s.publisher + c.endpoint}] + ((s.fallback == "") ? dyn([]) : dyn([{"name": "fallback", "url": s.fallback + c.endpoint}])),
+                },
+              ]
+            ),
+        }
+      )
+    ).as(s,
+      // 3. Fetch and check, once per request. A transport error is turned into a string by try. Only a
+      // transport error, a timeout or HTTP 5xx tries the next server; 4xx and AST errors never do.
+      // The result of a request is its server, the AST reply, the codes and the first problem.
+      s.with(
+        {
+          "results": s.requests.map(r,
+            dyn({"first": try(get(r.servers[0].url))}).as(a,
+              a.with({"first_failed": type(a.first) == string || a.first.StatusCode >= c.min_status_retry})
+            ).as(a,
+              a.with({"second": (a.first_failed && size(r.servers) > 1) ? try(get(r.servers[1].url)) : dyn(null)})
+            ).as(a,
+              // The server whose reply is checked: the first one unless it failed, then the second one
+              // unless it failed too. When only the first failed and there is no second one, its HTTP
+              // reply is kept, so that it is reported as the HTTP error.
+              a.with(
+                {
+                  "chosen": !a.first_failed ?
+                    {"server": r.servers[0].name, "reply": a.first}
+                  : (a.second != dyn(null) && type(a.second) != string && a.second.StatusCode < c.min_status_retry) ?
+                    {"server": r.servers[1].name, "reply": a.second}
+                  : (a.second == dyn(null) && type(a.first) != string) ?
+                    {"server": r.servers[0].name, "reply": a.first}
+                  :
+                    dyn(null),
+                }
+              )
+            ).as(a,
+              // Bytes that are not UTF-8 become U+FFFD; the reply differs from the original exactly when
+              // that happened.
+              a.with({"text": (a.chosen == dyn(null)) ? dyn(null) : a.chosen.reply.Body.to_valid_utf8(c.replacement)})
+            ).as(a,
+              a.with(
+                {
+                  "invalid_utf8": a.chosen != dyn(null) && bytes(a.text) != a.chosen.reply.Body,
+                  "decoded": (a.chosen != dyn(null) && a.chosen.reply.StatusCode == 200) ? try(a.text.decode_xml()) : dyn(null),
+                }
+              )
+            ).as(a,
+              a.with(
+                {
+                  "root": (type(a.decoded) == map && has(a.decoded.doc) && r.root in a.decoded.doc) ?
+                    ((type(a.decoded.doc[r.root]) == map) ? (a.decoded.doc[r.root]) : {})
+                  :
+                    dyn(null),
+                }
+              )
+            ).as(a,
+              a.with(
+                {
+                  "return_code": (a.root == dyn(null)) ? "0" : string(a.root[?"ReturnCode"].orValue("0")),
+                  "error_code": (a.root == dyn(null)) ? "0" : string(a.root[?"ErrorCode"].orValue("0")),
+                  "error_text": (a.root == dyn(null)) ? "" : string(a.root[?"ErrorMessage"].orValue("")),
+                  "reply": (a.root != dyn(null) && c.reply in a.root && type(a.root[c.reply]) == map) ? (a.root[c.reply]) : dyn(null),
+                }
+              )
+            ).as(a,
+              a.with(
+                {
+                  "reply_code": (a.reply == dyn(null)) ? "0" : string(a.reply[?"ReturnCode"].orValue("0")),
+                  "reply_text": (a.reply == dyn(null)) ? "" : string(a.reply[?"ErrorMessage"].orValue("")),
+                }
+              )
+            ).as(a,
+              // The messages of the two ReturnCodes, built in one place. A code that is not in the list
+              // keeps only its number.
+              a.with(
+                {
+                  "coded": [
+                    {"scope": c.operation, "code": a.return_code, "tail": " ErrorCode=" + a.error_code + ((a.error_text == "") ? "" : (" " + a.error_text))},
+                    {"scope": c.item, "code": a.reply_code, "tail": (a.reply_text == "") ? "" : (" " + a.reply_text)},
+                  ].map(i, i.scope + ": ReturnCode=" + i.code + c.return_code_text[?i.code].optMap(t, " (" + t + ")").orValue("") + i.tail),
+                  // One text per server that was asked, in the order asked.
+                  "attempts": ([a.first] + ((a.second == dyn(null)) ? dyn([]) : dyn([a.second]))).transformList(i, x, true,
+                    r.servers[i].name + ": " + ((type(x) == string) ? x : ("HTTP " + string(x.StatusCode)))
+                  ),
+                }
+              )
+            ).as(a,
+              // The first problem of the whole reply, or dyn(null).
+              a.with(
+                {
+                  "problem": (a.chosen == dyn(null)) ?
+                    {"code": "request_error", "message": r.operation + ": " + a.attempts.join("; ")}
+                  : (a.chosen.reply.StatusCode != 200) ?
+                    {"code": "http_error", "message": r.operation + ": HTTP " + string(a.chosen.reply.StatusCode)}
+                  : (type(a.decoded) == string) ?
+                    {"code": "ast_error", "message": r.operation + ": reply is not valid XML: " + a.decoded}
+                  : (a.root == dyn(null)) ?
+                    {"code": "ast_error", "message": r.operation + ": unexpected root element"}
+                  : (a.return_code != "0" || a.error_code != "0") ?
+                    {"code": "ast_error", "message": a.coded[0]}
+                  : (a.reply == dyn(null)) ?
+                    {"code": "ast_error", "message": c.item + ": no " + c.reply}
+                  : (a.reply_code != "0") ?
+                    {"code": "ast_error", "message": a.coded[1]}
+                  :
+                    dyn(null),
+                }
+              )
+            ).as(a,
+              {
+                "server": (a.chosen == dyn(null)) ? "" : a.chosen.server,
+                "reply": a.reply,
+                "invalid_utf8": a.invalid_utf8,
+                "decoded": a.decoded,
+                "root": a.root,
+                "return_code": a.return_code,
+                "error_code": a.error_code,
+                "error_text": a.error_text,
+                "problem": a.problem,
+              }
+            )
+          ),
+        }
+      )
+    ).as(s,
+      // 4. Check. Bad settings are the problem when no request was made.
+      s.with(
+        {
+          "result": (size(s.bad) > 0) ?
+            dyn(
+              {
+                "server": "",
+                "reply": dyn(null),
+                "invalid_utf8": false,
+                "problem": {"code": "config_error", "message": c.operation + ": invalid setting: " + s.bad.join(", ")},
+              }
+            )
+          :
+            s.results[0],
+        }
+      )
+    ).as(s,
+      // 5. Split. A single Host or Service is a map and is wrapped. Each host has its own check.
+      s.with(
+        {
+          "hosts": ((s.result.problem == dyn(null) && "Host" in s.result.reply) ? s.result.reply.Host : dyn([])).as(found,
+            ((type(found) == map) ? [found] : ((type(found) == list) ? found : [])).map(host, type(host) == map,
+              {
+                "name": ("Name" in host && type(host.Name) == string) ? host.Name : "",
+                "code": string(host[?"ReturnCode"].orValue("0")),
+                "text": string(host[?"ErrorMessage"].orValue("")),
+                // A service without a name is left out: the name is the dimension of the time series.
+                "services": (("Service" in host) ? host.Service : dyn([])).as(listed,
+                  ((type(listed) == map) ? [listed] : ((type(listed) == list) ? listed : [])).filter(entry,
+                    type(entry) == map && "ServiceName" in entry && type(entry.ServiceName) == string &&
+                    entry.ServiceName != ""
+                  )
+                ),
+              }
+            )
+          ),
+        }
+      )
+    ).as(s,
+      // 6. Problems: the one of the whole reply, or one per host that has no name or a ReturnCode that
+      // is not 0.
+      s.with(
+        {
+          "problems": (s.result.problem != dyn(null)) ?
+            dyn([s.result.problem.with({"node": s.publisher_host})])
+          :
+            dyn(
+              s.hosts.map(host, host.name == "" || host.code != "0",
+                {
+                  "code": "ast_error",
+                  "node": (host.name == "") ? s.publisher_host : host.name,
+                  "message": (host.name == "") ?
+                    (c.item + ": host entry without Name")
+                  :
+                    c.item + ": host " + host.name + " ReturnCode=" + host.code + (c.return_code_text[?host.code].optMap(t, " (" + t + ")")).orValue("") + ((host.text == "") ? "" : (" " + host.text)),
+                }
+              )
+            ),
+        }
+      )
+    ).as(s,
+      // 7. Error events. At most one error event per node and poll (a second one would be a duplicate in
+      // the time series: same node, same service "_error", same timestamp). The problems are grouped
+      // by node in order of first appearance, the codes are listed once in that order (a string for one
+      // code, a list for several), the messages are joined with "; ". The poll time is not put in
+      // "@timestamp": the input publishes the event with its own timestamp, and a second "@timestamp"
+      // key would be a duplicate key in the JSON. The pipeline copies event.created to @timestamp.
+      s.with(
+        {
+          "errors": s.problems.transformList(i, p, !front(s.problems, i).exists(y, y.node == p.node), p).map(first,
+            s.problems.filter(p, p.node == first.node).as(own,
+              own.transformList(i, p, !front(own, i).exists(y, y.code == p.code), p.code).as(codes,
+                {
+                  "event": {"created": now},
+                  "cisco_cucm": {
+                    "cluster": state.cluster,
+                    "node": first.node,
+                    "service": {"name": "_error"},
+                    ?"ast": (s.result.server == "") ? optional.none() : optional.of({"server": s.result.server}),
+                  },
+                  "error": {"code": (size(codes) == 1) ? dyn(codes[0]) : dyn(codes), "message": own.map(p, p.message).join("; ")},
+                }
+              )
+            )
+          ),
+        }
+      )
+    ).as(s,
+      // 8. Service documents. One per service of every host that has a name and a ReturnCode of 0, and none
+      // when the whole reply has a problem.
+      s.with(
+        {
+          "services": (s.result.problem != dyn(null)) ?
+            dyn([])
+          :
+            s.hosts.map(host,
+              host.name != "" && host.code == "0",
+              host.services.map(entry,
+                {
+                  "event": {"created": now},
+                  "cisco_cucm": {
+                    "cluster": state.cluster,
+                    "node": host.name,
+                    "ast": {"server": s.result.server},
+                    "raw": {
+                      "service": {
+                        "name": entry.ServiceName,
+                        ?"status": entry[?"ServiceStatus"],
+                        ?"elapsed": entry[?"ElapsedTime"],
+                        ?"timestamp": s.result.reply[?"Timestamp"],
+                      },
+                    },
+                  },
+                }
+              )
+            ).flatten(),
+        }
+      )
+    ).as(s,
+      // 9. Result. The tag goes on every document of the poll, error events included. No cursor, and
+      // the state (URLs, interval, cluster) is kept, because the next poll starts from it.
+      state.with(
+        {
+          "events": s.result.invalid_utf8 ?
+            dyn((s.errors + s.services).map(document, dyn(document).with({"tags": [c.invalid_utf8_tag]})))
+          :
+            dyn(s.errors + s.services),
+          "want_more": false,
+        }
+      )
+    )
+  )

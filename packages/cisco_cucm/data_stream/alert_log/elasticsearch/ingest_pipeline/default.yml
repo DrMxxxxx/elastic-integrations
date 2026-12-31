@@ -1,0 +1,217 @@
+---
+description: Converts the alert log of CUCM (GetAlertLog).
+processors:
+  - set:
+      tag: set_ecs_version
+      field: ecs.version
+      value: "9.3.0"
+  - set:
+      tag: set_event_module
+      field: event.module
+      value: cisco_cucm
+  - set:
+      tag: set_event_kind
+      field: event.kind
+      value: event
+  - script:
+      tag: check_entry_time
+      description: >-
+        The raw time must be digits only, at most max_digits long, and at most the last millisecond of
+        the year 9999. Otherwise it is removed, and the date processor below takes the failure path
+        (the date processor alone would store a time like +540678-...).
+      lang: painless
+      if: ctx.cisco_cucm?.raw?.alert_log?.timestamp != null
+      params:
+        max_epoch_millis: 253402300799999
+        max_digits: 15
+      source: |
+        def value = ctx.cisco_cucm.raw.alert_log.timestamp;
+        boolean valid = value instanceof String && value.length() > 0 && value.length() <= params.max_digits;
+        if (valid) {
+          for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (c < (char) '0' || c > (char) '9') {
+              valid = false;
+            }
+          }
+        }
+        if (valid && Long.parseLong(value) > params.max_epoch_millis) {
+          valid = false;
+        }
+        if (!valid) {
+          ctx.cisco_cucm.raw.alert_log.remove('timestamp');
+        }
+  - date:
+      tag: entry_time_to_timestamp
+      description: >-
+        The time of the alert is the TimeStamp of the entry, epoch milliseconds. A value that
+        is missing or does not convert gives the time of the poll (event.created), adds the tag cucm_value_not_converted and the
+        field name to cisco_cucm.unconverted_fields.
+      field: cisco_cucm.raw.alert_log.timestamp
+      formats:
+        - UNIX_MS
+      target_field: '@timestamp'
+      if: ctx.cisco_cucm?.raw?.alert_log != null
+      on_failure:
+        - append:
+            tag: entry_time_to_timestamp_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: entry_time_to_timestamp_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: cisco_cucm.alert_log.timestamp
+            allow_duplicates: false
+        - date:
+            tag: entry_time_to_timestamp_date_to_timestamp
+            description: The entry has no usable time, so the time of the poll is used. If that is missing or malformed too, the time of the Agent stays (the entry's own failure is already tagged).
+            field: event.created
+            formats:
+              - ISO8601
+            target_field: '@timestamp'
+            ignore_failure: true
+  - date:
+      tag: poll_time_to_timestamp
+      description: >-
+        An error event has no entry and takes the time of the poll, which the program sends in
+        event.created. A missing or malformed value keeps the time of the Agent, adds the tag
+        cucm_value_not_converted and the field name to cisco_cucm.unconverted_fields.
+      field: event.created
+      formats:
+        - ISO8601
+      target_field: '@timestamp'
+      if: ctx.error?.code != null
+      on_failure:
+        - append:
+            tag: poll_time_to_timestamp_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: poll_time_to_timestamp_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: event.created
+            allow_duplicates: false
+  - rename:
+      tag: rename_alert_name
+      field: cisco_cucm.raw.alert_log.name
+      target_field: cisco_cucm.alert.name
+      if: ctx.cisco_cucm?.raw?.alert_log != null && ctx.cisco_cucm.raw.alert_log.name != null && ctx.cisco_cucm.raw.alert_log.name != ''
+  - set:
+      tag: set_alert_display_name
+      description: >-
+        The display name is the name that all alert sources share (the alert state has the same field), so that
+        one filter finds the alert in every source.
+      field: cisco_cucm.alert.display_name
+      copy_from: cisco_cucm.alert.name
+      ignore_empty_value: true
+      if: ctx.cisco_cucm?.alert?.name != null
+  - rename:
+      tag: rename_alert_node
+      field: cisco_cucm.raw.alert_log.node
+      target_field: cisco_cucm.alert.node
+      if: ctx.cisco_cucm?.raw?.alert_log != null && ctx.cisco_cucm.raw.alert_log.node != null && ctx.cisco_cucm.raw.alert_log.node != ''
+  - rename:
+      tag: rename_alert_description
+      description: CUCM puts a space in front of the text.
+      field: cisco_cucm.raw.alert_log.description
+      target_field: cisco_cucm.alert.description
+      if: ctx.cisco_cucm?.raw?.alert_log != null && ctx.cisco_cucm.raw.alert_log.description != null && ctx.cisco_cucm.raw.alert_log.description != ''
+  - trim:
+      tag: trim_alert_description
+      field: cisco_cucm.alert.description
+      ignore_missing: true
+  - remove:
+      tag: remove_empty_description
+      field: cisco_cucm.alert.description
+      ignore_missing: true
+      if: ctx.cisco_cucm?.alert?.description == ''
+  - grok:
+      tag: grok_alert_node_from_description
+      description: >-
+        An entry without a Node attribute may name the node in its text as "NodeID : <host>". CUCM sends the
+        text without line breaks, so the pattern does not rely on them. A word that only ends in NodeID, like
+        "RemoteNodeID : 2", does not count. Without NodeID, the first "on node <host>" is taken. The host is
+        taken as written (a FQDN), starts and ends with a letter or digit, and is not followed by a letter,
+        digit, hyphen or colon, so that an empty value does not take the next label ("NodeID :  TimeStamp : x").
+        An existing Node wins; no match leaves the node unset.
+      field: cisco_cucm.alert.description
+      patterns:
+        - '\bNodeID[ \t]*:[ \t]*%{NODE_NAME:cisco_cucm.alert.node}(?![A-Za-z0-9-])(?![ \t]*:)'
+        - 'on node[ \t]+%{NODE_NAME:cisco_cucm.alert.node}(?![A-Za-z0-9-])(?![ \t]*:)'
+      pattern_definitions:
+        NODE_NAME: '[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?'
+      ignore_missing: true
+      ignore_failure: true
+      if: ctx.cisco_cucm?.alert?.node == null && ctx.cisco_cucm?.alert?.description != null
+  - set:
+      tag: set_node
+      description: >-
+        The alert log and the syslog share one node field (cisco_cucm.node). An existing value is kept.
+      field: cisco_cucm.node
+      copy_from: cisco_cucm.alert.node
+      override: false
+      ignore_empty_value: true
+      if: ctx.cisco_cucm?.alert?.node != null
+  - rename:
+      tag: rename_alert_group_id
+      field: cisco_cucm.raw.alert_log.group_id
+      target_field: cisco_cucm.alert.group_id
+      if: ctx.cisco_cucm?.raw?.alert_log != null && ctx.cisco_cucm.raw.alert_log.group_id != null && ctx.cisco_cucm.raw.alert_log.group_id != ''
+  - rename:
+      tag: rename_alert_sent_to
+      field: cisco_cucm.raw.alert_log.sent_to
+      target_field: cisco_cucm.alert.sent_to
+      if: ctx.cisco_cucm?.raw?.alert_log != null && ctx.cisco_cucm.raw.alert_log.sent_to != null && ctx.cisco_cucm.raw.alert_log.sent_to != ''
+  - convert:
+      tag: convert_alert_severity
+      field: cisco_cucm.raw.alert_log.severity
+      target_field: cisco_cucm.alert.severity
+      type: long
+      ignore_missing: true
+      on_failure:
+        - append:
+            tag: convert_alert_severity_append_tags
+            field: tags
+            value: cucm_value_not_converted
+            allow_duplicates: false
+        - append:
+            tag: convert_alert_severity_append_unconverted_fields
+            field: cisco_cucm.unconverted_fields
+            value: cisco_cucm.alert.severity
+            allow_duplicates: false
+  - append:
+      tag: append_event_category
+      field: event.category
+      value: host
+      allow_duplicates: false
+      if: ctx.cisco_cucm?.raw?.alert_log != null
+  - append:
+      tag: append_event_type
+      field: event.type
+      value: info
+      allow_duplicates: false
+      if: ctx.cisco_cucm?.raw?.alert_log != null
+  - remove:
+      tag: remove_raw
+      field: cisco_cucm.raw
+      ignore_missing: true
+on_failure:
+  - append:
+      tag: append_pipeline_error_message
+      field: error.message
+      value: >-
+        Processor '{{{ _ingest.on_failure_processor_type }}}'
+        {{{#_ingest.on_failure_processor_tag}}}with tag '{{{ _ingest.on_failure_processor_tag }}}'
+        {{{/_ingest.on_failure_processor_tag}}}in pipeline '{{{ _ingest.pipeline }}}'
+        failed with message '{{{ _ingest.on_failure_message }}}'
+  - set:
+      tag: set_pipeline_error_to_event_kind
+      field: event.kind
+      value: pipeline_error
+  - append:
+      tag: append_preserve_original_event_on_failure
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false

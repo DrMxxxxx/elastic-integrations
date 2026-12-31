@@ -1,0 +1,82 @@
+{
+    "@timestamp": "2026-01-15T08:30:05.100Z",
+    "agent": {
+        "ephemeral_id": "5e45000a-eb4d-4e6f-a9f4-f3e83eb20c22",
+        "id": "9f53ff07-0676-4d3f-8225-cdb8f930926d",
+        "name": "elastic-agent-27573",
+        "type": "filebeat",
+        "version": "9.6.0"
+    },
+    "cisco_cucm": {
+        "cluster": "cluster1",
+        "node": "cucm-pub",
+        "sdl": {
+            "file_number": 1,
+            "node_id": 1,
+            "process_id": 200,
+            "sequence": "00000001.001",
+            "signal_number": 1,
+            "type": "AppInfo"
+        },
+        "service": "CiscoCTIManager"
+    },
+    "data_stream": {
+        "dataset": "cisco_cucm.cti",
+        "namespace": "47246",
+        "type": "logs"
+    },
+    "ecs": {
+        "version": "9.3.0"
+    },
+    "elastic_agent": {
+        "id": "9f53ff07-0676-4d3f-8225-cdb8f930926d",
+        "snapshot": false,
+        "version": "9.6.0"
+    },
+    "event": {
+        "action": "cti-record",
+        "agent_id_status": "verified",
+        "dataset": "cisco_cucm.cti",
+        "ingested": "2026-12-23T10:55:38Z",
+        "kind": "event",
+        "module": "cisco_cucm",
+        "timezone": "+01:00"
+    },
+    "file": {
+        "name": "SDL001_200_000001.txt"
+    },
+    "host": {
+        "architecture": "x86_64",
+        "containerized": false,
+        "hostname": "elastic-agent-27573",
+        "ip": [
+            "192.0.2.101",
+            "192.0.2.102"
+        ],
+        "mac": [
+            "00-00-5E-00-53-01",
+            "00-00-5E-00-53-02"
+        ],
+        "name": "elastic-agent-27573",
+        "os": {
+            "family": "",
+            "kernel": "6.18.58.1-microsoft-standard-WSL2",
+            "name": "Wolfi",
+            "platform": "wolfi",
+            "type": "linux",
+            "version": "20230201"
+        }
+    },
+    "input": {
+        "type": "filestream"
+    },
+    "log": {
+        "file": {
+            "device_id": "51",
+            "inode": "18295873486586383",
+            "path": "/tmp/service_logs/logs/cluster1/cucm-pub/CiscoCTIManager/2026-01-15/SDL001_200_000001~h20260115T093000250+0100.txt"
+        },
+        "offset": 0
+    },
+    "message": "synthetic CTI record"
+}

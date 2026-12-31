@@ -1,0 +1,126 @@
+{
+    "events": [
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "ServerDown",
+                        "display_name": "Server Down",
+                        "group": "System",
+                        "triggered": "1",
+                        "within_safe_range": "0",
+                        "enabled": "1",
+                        "timestamp": "1700000000000",
+                        "cleared_timestamp": "1700000100000"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "CallProcessingNodeCpuPegging",
+                        "display_name": "Call Processing Node CPU Pegging",
+                        "group": "CallManager",
+                        "triggered": "0",
+                        "within_safe_range": "1",
+                        "enabled": "0",
+                        "timestamp": "-1",
+                        "cleared_timestamp": "-1"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "fallback"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "Example Service:EXAMPLECATALOG:ExampleAlarm",
+                        "display_name": "Example Alarm",
+                        "group": "CallManager",
+                        "triggered": "0",
+                        "within_safe_range": "-1",
+                        "enabled": "1",
+                        "timestamp": "-1",
+                        "cleared_timestamp": "1700000000123"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "OnlyTheName"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "EmptyTexts",
+                        "display_name": "",
+                        "group": "",
+                        "triggered": "1"
+                    }
+                }
+            }
+        },
+        {
+            "event": {
+                "created": "2026-11-11T10:00:00.000Z"
+            },
+            "cisco_cucm": {
+                "cluster": "example-cluster",
+                "ast": {
+                    "server": "publisher"
+                },
+                "raw": {
+                    "alert": {
+                        "alert_id": "LargestTime",
+                        "timestamp": "253402300799999",
+                        "cleared_timestamp": "253402300799999"
+                    }
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,133 @@
+format_version: 3.6.5
+name: cisco_cucm
+title: Cisco Unified Communications Manager
+version: 0.1.0
+description: Collect Cisco Unified Communications Manager (CUCM) SDL trace, call log and audit log files and syslog, and metrics and state (alerts, service and device status, performance counters).
+type: integration
+categories:
+  - network
+conditions:
+  kibana:
+    version: "^9.6.0"
+  elastic:
+    subscription: basic
+icons:
+  - src: /img/cucm-logo.svg
+    title: CUCM logo
+    size: 64x64
+    type: image/svg+xml
+policy_templates:
+  - name: cisco_cucm
+    title: Cisco CUCM
+    description: Collect CUCM log files from a local folder, metrics and state over HTTPS, and remote syslog.
+    data_streams:
+      - audit_app
+      - audit_os
+      - calllog
+      - calllog_live
+      - sdl
+      - alert_state
+      - alert_log
+      - system
+      - service
+      - device
+      - syslog
+    inputs:
+      - type: filestream
+        input_group: logs
+        title: "Logs: SDL trace, call log and audit log files"
+        description: Read SDL trace files, CallManager call log files and audit log files (operating system and application audit) from a folder in the file layout described in the README. The Agent deletes each file after reading it.
+      - type: udp
+        input_group: logs
+        title: "Logs: syslog over UDP"
+        description: Listen for syslog messages that CUCM sends over UDP. The listener is not authenticated.
+      - type: tcp
+        input_group: logs
+        title: "Logs: syslog over TCP"
+        description: Listen for syslog messages that CUCM sends over TCP, with octet counting or newline framing (RFC 6587). The listener is not authenticated.
+      - type: cel
+        input_group: metrics
+        title: "Metrics: CUCM metrics and state over HTTPS"
+        description: Poll CUCM over HTTPS with two interfaces, CUCM metrics (alerts, alert log, node list, service status, device list) and PerfMon SOAP (system counters). Every request goes to the publisher, or to the fallback while the publisher is unreachable. The calls only read.
+        vars:
+          - name: publisher_url
+            type: text
+            title: Publisher URL
+            description: HTTPS address of the publisher, host and optional port only, for example https://cucm-pub.example.com. No path, query or user name. A single trailing slash is removed.
+            multi: false
+            required: true
+            show_user: true
+          - name: fallback_url
+            type: text
+            title: Fallback URL
+            description: HTTPS address of a subscriber, host and optional port only. CUCM metrics requests (alerts, alert log, node list, service status, device list) go to it once per poll if the publisher is down or answers with a server error (5xx). The system stream moves its PerfMon session to it after three polls in a row in which the publisher does not answer, and back when the publisher answers again. Leave empty for no fallback.
+            multi: false
+            required: false
+            show_user: true
+          - name: nodes
+            type: text
+            title: Nodes
+            description: PerfMon host names of the nodes that the system stream monitors, one per entry, as GetClusterInfoList names them in HostName (host name, IPv4 address or bracketed IPv6 address without scheme, path or port). They are names in the PerfMon requests to the publisher, not addresses that are called. At most 32 entries are used. Leave empty to find the nodes of the cluster automatically. The service stream does not use this list.
+            multi: true
+            required: false
+            show_user: true
+          - name: cluster_name
+            type: text
+            title: Cluster name
+            description: Name of the cluster. It is stored as cisco_cucm.cluster.
+            multi: false
+            required: true
+            show_user: true
+          - name: username
+            type: text
+            title: Username
+            description: A CUCM account that may read the CUCM metrics and state.
+            multi: false
+            required: true
+            show_user: true
+          - name: password
+            type: password
+            title: Password
+            description: Password of the CUCM account.
+            multi: false
+            required: true
+            show_user: true
+            secret: true
+          - name: http_timeout
+            type: text
+            title: HTTP timeout
+            description: Time to wait for one reply.
+            multi: false
+            required: true
+            show_user: false
+            default: 20s
+          - name: ssl
+            type: yaml
+            title: SSL configuration
+            description: TLS settings for the connection, see the SSL options of the Agent. The default verifies the certificate and the host name.
+            multi: false
+            required: false
+            show_user: false
+            default: |
+              verification_mode: full
+          - name: proxy_url
+            type: text
+            title: Proxy URL
+            description: URL of a proxy for the requests to CUCM, for example http://proxy.example.com:3128. Leave empty to connect directly.
+            multi: false
+            required: false
+            show_user: false
+vars:
+  - name: alerts_via_syslog
+    type: bool
+    title: Alerts via syslog
+    description: "On: RTMT alerts are expected by syslog, and the alert log is not polled. CUCM must send RTMT alerts to the syslog listener of this integration. Off: alerts are read through the API (the input Metrics: CUCM metrics and state over HTTPS), and RTMT alerts received by syslog are dropped. If you run several CUCM policies, use the same setting in all of them."
+    multi: false
+    required: false
+    show_user: true
+    default: false
+source:
+  license: Apache-2.0
+owner:
+  github: DrMxxxxx
+  type: community
